@@ -7,7 +7,7 @@ import { metersBetween } from './travel';
 /** A raised arc between two points (for train hops we have no street path for). Altitude is meters above ground. */
 export function arcPath(a: LL, b: LL, steps = 40): LLA[] {
   const d = metersBetween(a, b);
-  const peak = Math.min(900, Math.max(60, d * 0.12));
+  const peak = Math.min(900, Math.max(120, d * 0.15));
   return Array.from({ length: steps + 1 }, (_, i) => {
     const t = i / steps;
     return { lat: a.lat + (b.lat - a.lat) * t, lng: a.lng + (b.lng - a.lng) * t, altitude: 4 * peak * t * (1 - t) + 3 };

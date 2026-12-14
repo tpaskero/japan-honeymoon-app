@@ -10,7 +10,9 @@ import s from './TripMap.module.css';
 
 const CAMERA = { range: 1800, tilt: 62, heading: 20 };
 const VER = '#c8361d';
-const INDIGO = '#1f3b66';
+// Route colours: a brighter vermilion and blue than the paper UI, so the lines stand out on the photo map.
+const ROUTE_WALK = '#ff4a26';
+const ROUTE_TRAIN = '#3d7bff';
 const reduced = () => typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches;
 const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
@@ -145,10 +147,10 @@ export default function GoogleMap3D({ onFail }: { onFail: () => void }) {
           const walkish = metersBetween(a, b) < 1200;
           const line = new Polyline3DElement({
             altitudeMode: 'RELATIVE_TO_GROUND',
-            strokeColor: walkish ? VER : INDIGO,
-            strokeWidth: walkish ? 7 : 6,
-            outerColor: '#fff8ef',
-            outerWidth: 0.35,
+            strokeColor: walkish ? ROUTE_WALK : ROUTE_TRAIN,
+            strokeWidth: 14,
+            outerColor: '#ffffff',
+            outerWidth: 0.45,
             drawsOccludedSegments: true,
             path: path.slice(0, 2),
           });
@@ -174,9 +176,9 @@ export default function GoogleMap3D({ onFail }: { onFail: () => void }) {
         if (dead) return;
         let shown = path;
         if (got?.mode === 'WALKING' && got.path && got.path.length >= 2) {
-          shown = got.path.map((p) => ({ lat: p.lat, lng: p.lng, altitude: 3 }));
+          shown = got.path.map((p) => ({ lat: p.lat, lng: p.lng, altitude: 8 }));
           try {
-            line.strokeColor = VER;
+            line.strokeColor = ROUTE_WALK;
             await grow(line, shown, 700, alive);
           } catch (e) {
             warn('walk path', e);
