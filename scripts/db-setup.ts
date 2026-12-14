@@ -9,6 +9,45 @@ import { join } from 'node:path';
 import { Client } from 'pg';
 import { createClient } from '@supabase/supabase-js';
 import { pendingMigrations, memberList, stripSslMode } from '../lib/setup/plan';
+import legacy from '../seed/legacy.json';
+import { transform, type Legacy } from '../seed/transform';
+
+/** Loads the trip from the old site, only into an empty database, so edits are never overwritten. */
+async function seedIfEmpty(db: Client) {
+  const { rows } = await db.query<{ n: number }>('select count(*)::int as n from public.days');
+  if (rows[0].n > 0) return;
+  const t = transform(legacy as unknown as Legacy);
+  await db.query('begin');
+  try {
+    const dayId = new Map<string, string>();
+    for (const d of t.days) {
+      const r = await db.query<{ id: string }>(
+        'insert into public.days (slug, date, city, base, title, energy, sleep, notes) values ($1,$2,$3,$4,$5,$6,$7,$8) returning id',
+        [d.slug, d.date, d.city, d.base, d.title, d.energy, d.sleep, d.notes],
+      );
+      dayId.set(d.slug, r.rows[0].id);
+    }
+    for (const s of t.stops)
+      await db.query(
+        'insert into public.stops (slug, day_id, title, start_time, label, position, notes, map_query) values ($1,$2,$3,$4,$5,$6,$7,$8)',
+        [s.slug, dayId.get(s.day_slug), s.title, s.start_time, s.label, s.position, s.notes, s.map_query],
+      );
+    for (const b of t.bookings)
+      await db.query(
+        'insert into public.bookings (slug, title, status, opens_on, opens_label, notes) values ($1,$2,$3,$4,$5,$6)',
+        [b.slug, b.title, b.status, b.opens_on, b.opens_label, b.notes],
+      );
+    for (const q of t.quests)
+      await db.query('insert into public.quests (slug, title, points, day_id) values ($1,$2,$3,$4)', [
+        q.slug, q.title, q.points, q.day_slug ? dayId.get(q.day_slug) : null,
+      ]);
+    await db.query('commit');
+    console.log(`[db-setup] Imported ${t.days.length} days, ${t.stops.length} stops, ${t.bookings.length} bookings, ${t.quests.length} quests`);
+  } catch (e) {
+    await db.query('rollback');
+    throw e;
+  }
+}
 
 async function main() {
   const dbUrl = process.env.POSTGRES_URL_NON_POOLING;
@@ -38,6 +77,8 @@ async function main() {
         throw e;
       }
     }
+
+    await seedIfEmpty(db);
 
     const members = memberList(process.env.ALLOWED_EMAILS, process.env.MEMBER_NAMES);
     const url = process.env.SUPABASE_URL ?? process.env.NEXT_PUBLIC_SUPABASE_URL;

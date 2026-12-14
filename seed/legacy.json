@@ -1,0 +1,1730 @@
+{
+ "STOPS": [
+  {
+   "k": "tokyo",
+   "n": "Tokyo",
+   "lon": 139.78,
+   "lat": 35.69
+  },
+  {
+   "k": "shibu",
+   "n": "Shibu Onsen",
+   "lon": 138.45,
+   "lat": 36.73
+  },
+  {
+   "k": "kanazawa",
+   "n": "Kanazawa",
+   "lon": 136.65,
+   "lat": 36.56
+  },
+  {
+   "k": "kyoto",
+   "n": "Kyoto",
+   "lon": 135.77,
+   "lat": 35.01
+  },
+  {
+   "k": "osaka",
+   "n": "Osaka",
+   "lon": 135.5,
+   "lat": 34.69
+  },
+  {
+   "k": "hakone",
+   "n": "Hakone",
+   "lon": 139.03,
+   "lat": 35.23
+  },
+  {
+   "k": "nara",
+   "n": "Nara",
+   "lon": 135.83,
+   "lat": 34.68
+  },
+  {
+   "k": "uji",
+   "n": "Uji",
+   "lon": 135.8,
+   "lat": 34.89
+  }
+ ],
+ "QUESTS": [
+  {
+   "id": "taiyaki",
+   "n": "Taiyaki at Guraku",
+   "p": 1,
+   "d": "dec-11"
+  },
+  {
+   "id": "kappabashi",
+   "n": "Kappabashi kitchen street",
+   "p": 3,
+   "d": "dec-11"
+  },
+  {
+   "id": "akiba",
+   "n": "Akihabara games & arcades",
+   "p": 3,
+   "d": "dec-11"
+  },
+  {
+   "id": "purikura",
+   "n": "Purikura photo booth",
+   "p": 3,
+   "d": "dec-11"
+  },
+  {
+   "id": "izakaya",
+   "n": "Tokyo izakaya food tour",
+   "p": 3,
+   "d": "dec-11"
+  },
+  {
+   "id": "hamarikyu",
+   "n": "Matcha at Hama-rikyu",
+   "p": 1,
+   "d": "dec-12"
+  },
+  {
+   "id": "omakase",
+   "n": "Omakase lunch",
+   "p": 5,
+   "d": "dec-12"
+  },
+  {
+   "id": "lights",
+   "n": "Winter illuminations",
+   "p": 3,
+   "d": "dec-12"
+  },
+  {
+   "id": "bvlgari",
+   "n": "Bvlgari bar cocktail",
+   "p": 3,
+   "d": "dec-12"
+  },
+  {
+   "id": "oyaki",
+   "n": "Oyaki in Nagano",
+   "p": 3,
+   "d": "dec-13"
+  },
+  {
+   "id": "soba",
+   "n": "Nagano soba",
+   "p": 3,
+   "d": "dec-13"
+  },
+  {
+   "id": "monkeys",
+   "n": "Snow Monkey Park",
+   "p": 5,
+   "d": "dec-13"
+  },
+  {
+   "id": "shibuonsen",
+   "n": "Private onsen + ryokan dinner",
+   "p": 5,
+   "d": "dec-13"
+  },
+  {
+   "id": "sake",
+   "n": "Nagano sake",
+   "p": 3,
+   "d": "dec-13"
+  },
+  {
+   "id": "bathhop",
+   "n": "Yukata bath-hop",
+   "p": 3,
+   "d": "dec-13"
+  },
+  {
+   "id": "crab",
+   "n": "Kanazawa snow crab",
+   "p": 3,
+   "d": "dec-14"
+  },
+  {
+   "id": "oden",
+   "n": "Kanazawa oden",
+   "p": 1,
+   "d": "dec-14"
+  },
+  {
+   "id": "tenryuji",
+   "n": "Tenryu-ji garden",
+   "p": 3,
+   "d": "dec-15"
+  },
+  {
+   "id": "kiyomizu",
+   "n": "Kiyomizu-dera & Sannenzaka",
+   "p": 3,
+   "d": "dec-15"
+  },
+  {
+   "id": "parfait",
+   "n": "Gion matcha parfait",
+   "p": 3,
+   "d": "dec-15"
+  },
+  {
+   "id": "kyototour",
+   "n": "Gion & Pontocho food tour",
+   "p": 3,
+   "d": "dec-15"
+  },
+  {
+   "id": "inari",
+   "n": "Fushimi Inari at 7:00",
+   "p": 3,
+   "d": "dec-16"
+  },
+  {
+   "id": "byodoin",
+   "n": "Byodo-in, Uji",
+   "p": 3,
+   "d": "dec-16"
+  },
+  {
+   "id": "knife",
+   "n": "Aritsugu knife",
+   "p": 5,
+   "d": "dec-16"
+  },
+  {
+   "id": "ippodo",
+   "n": "Ippodo tea tasting",
+   "p": 3,
+   "d": "dec-16"
+  },
+  {
+   "id": "kabuki",
+   "n": "Kaomise kabuki",
+   "p": 3,
+   "d": "dec-16"
+  },
+  {
+   "id": "todaiji",
+   "n": "Todai-ji",
+   "p": 3,
+   "d": "dec-17"
+  },
+  {
+   "id": "deer",
+   "n": "Nara Park deer",
+   "p": 3,
+   "d": "dec-17"
+  },
+  {
+   "id": "mochi",
+   "n": "Mochi pounding",
+   "p": 1,
+   "d": "dec-17"
+  },
+  {
+   "id": "kakinoha",
+   "n": "Kakinoha-zushi",
+   "p": 3,
+   "d": "dec-17"
+  },
+  {
+   "id": "obanzai",
+   "n": "Kyoto obanzai",
+   "p": 1,
+   "d": "dec-17"
+  },
+  {
+   "id": "crawl",
+   "n": "Osaka food crawl",
+   "p": 3,
+   "d": "dec-18"
+  },
+  {
+   "id": "glico",
+   "n": "Dotonbori & Glico at night",
+   "p": 3,
+   "d": "dec-18"
+  },
+  {
+   "id": "castle",
+   "n": "Osaka Castle",
+   "p": 1,
+   "d": "dec-19"
+  },
+  {
+   "id": "amemura",
+   "n": "Amerikamura thrifting",
+   "p": 3,
+   "d": "dec-19"
+  },
+  {
+   "id": "kitsune",
+   "n": "Kitsune udon",
+   "p": 1,
+   "d": "dec-19"
+  },
+  {
+   "id": "denden",
+   "n": "Den Den Town retro games",
+   "p": 3,
+   "d": "dec-19"
+  },
+  {
+   "id": "kushikatsu",
+   "n": "Shinsekai kushikatsu",
+   "p": 3,
+   "d": "dec-19"
+  },
+  {
+   "id": "wagyu",
+   "n": "Wagyu dinner",
+   "p": 5,
+   "d": "dec-19"
+  },
+  {
+   "id": "gamebar",
+   "n": "Retro game bar",
+   "p": 3,
+   "d": "dec-19"
+  },
+  {
+   "id": "usj",
+   "n": "Universal Studios + Super Nintendo World",
+   "p": 5,
+   "d": "dec-20"
+  },
+  {
+   "id": "fugu",
+   "n": "Fugu course",
+   "p": 3,
+   "d": "dec-20"
+  },
+  {
+   "id": "toji",
+   "n": "To-ji market",
+   "p": 3,
+   "d": "dec-21"
+  },
+  {
+   "id": "hakoneonsen",
+   "n": "Private onsen + ryokan kaiseki",
+   "p": 5,
+   "d": "dec-21"
+  },
+  {
+   "id": "yuzu",
+   "n": "Solstice yuzu bath",
+   "p": 1,
+   "d": "dec-21"
+  },
+  {
+   "id": "fuji",
+   "n": "Fuji at sunrise",
+   "p": 3,
+   "d": "dec-22"
+  },
+  {
+   "id": "openair",
+   "n": "Hakone Open-Air Museum",
+   "p": 3,
+   "d": "dec-22"
+  },
+  {
+   "id": "meiji",
+   "n": "Meiji Jingu",
+   "p": 3,
+   "d": "dec-22"
+  },
+  {
+   "id": "crossing",
+   "n": "Shibuya Crossing",
+   "p": 3,
+   "d": "dec-22"
+  },
+  {
+   "id": "karaoke",
+   "n": "Karaoke",
+   "p": 3,
+   "d": "dec-22"
+  },
+  {
+   "id": "sumo",
+   "n": "Sumo morning practice",
+   "p": 3,
+   "d": "dec-23"
+  },
+  {
+   "id": "tsukiji",
+   "n": "Tsukiji market brunch",
+   "p": 3,
+   "d": "dec-23"
+  },
+  {
+   "id": "tempura",
+   "n": "Tempura Kondo",
+   "p": 5,
+   "d": "dec-23"
+  },
+  {
+   "id": "highfive",
+   "n": "Bar High Five",
+   "p": 3,
+   "d": "dec-23"
+  },
+  {
+   "id": "goldengai",
+   "n": "Golden Gai",
+   "p": 3,
+   "d": "dec-23"
+  },
+  {
+   "id": "benfiddich",
+   "n": "Bar Benfiddich",
+   "p": 3,
+   "d": "dec-23"
+  },
+  {
+   "id": "batting",
+   "n": "Batting cages",
+   "p": 1,
+   "d": "dec-23"
+  },
+  {
+   "id": "hp",
+   "n": "Harry Potter Studio Tour",
+   "p": 5,
+   "d": "dec-24"
+  },
+  {
+   "id": "pokemon",
+   "n": "Pokémon Center Mega Tokyo",
+   "p": 3,
+   "d": "dec-24"
+  },
+  {
+   "id": "shortcake",
+   "n": "Christmas shortcake",
+   "p": 1,
+   "d": "dec-24"
+  },
+  {
+   "id": "shimokita",
+   "n": "Shimokitazawa thrifting",
+   "p": 3,
+   "d": "dec-25"
+  },
+  {
+   "id": "teamlab",
+   "n": "teamLab Borderless",
+   "p": 3,
+   "d": "dec-25"
+  },
+  {
+   "id": "yakiniku",
+   "n": "Yoroniku yakiniku",
+   "p": 3,
+   "d": "dec-25"
+  },
+  {
+   "id": "tamago",
+   "n": "Konbini tamago sando",
+   "p": 1,
+   "d": "any"
+  },
+  {
+   "id": "famichiki",
+   "n": "Famichiki vs. Karaage-kun",
+   "p": 1,
+   "d": "any"
+  },
+  {
+   "id": "onigiri",
+   "n": "Onigiri trio",
+   "p": 1,
+   "d": "any"
+  },
+  {
+   "id": "cornsoup",
+   "n": "Vending-machine corn soup",
+   "p": 1,
+   "d": "any"
+  },
+  {
+   "id": "currypan",
+   "n": "Curry pan taste-off",
+   "p": 1,
+   "d": "any"
+  },
+  {
+   "id": "skyview",
+   "n": "Enclosed sky view (Skytree)",
+   "p": 3,
+   "d": "any"
+  }
+ ],
+ "DAYS": [
+  {
+   "k": "dec-10",
+   "dow": "Fri",
+   "title": "Arrive Tokyo",
+   "base": "Asakusa",
+   "stop": "tokyo",
+   "energy": "Low",
+   "sleep": "Asakusa",
+   "items": [
+    [
+     "Landing",
+     "Immigration with Visit Japan Web QR codes, activate the eSIM, withdraw yen at a 7-Eleven, load Suica.",
+     "",
+     []
+    ],
+    [
+     "~17:00",
+     "Train to Asakusa (Haneda ~45 min on Keikyu, Narita ~75 min on Keisei Access Express), check in, shower.",
+     "Asakusa Station",
+     []
+    ],
+    [
+     "19:00",
+     "Short walk to Senso-ji, lit up and nearly empty. Photo moment. Extra energy: Skytree's Christmas lighting and the Skytree Town Christmas Market, 15 min away.",
+     "Senso-ji",
+     [
+      "lights"
+     ]
+    ],
+    [
+     "Dinner",
+     "Tsurujiro monja (closed Wed), Shinsuke izakaya in Yushima (closes 21:00), or Ichiran if you're fading. Nightcap on Asakusa Hoppy Dori.",
+     "Tsurujiro Asakusa",
+     []
+    ],
+    [
+     "22:00",
+     "Bed. Staying up to local bedtime is the fastest jet-lag fix.",
+     "",
+     []
+    ]
+   ],
+   "note": "Most Denver flights land mid-afternoon. This day shifts once flights are booked.",
+   "n": 10,
+   "c": "var(--pink)"
+  },
+  {
+   "k": "dec-11",
+   "dow": "Sat",
+   "title": "Old Tokyo & Akihabara",
+   "base": "Asakusa",
+   "stop": "tokyo",
+   "energy": "High",
+   "sleep": "Asakusa",
+   "items": [
+    [
+     "7:00",
+     "Senso-ji in morning light, no crowds; start the goshuin book. Photo moment.",
+     "Senso-ji",
+     []
+    ],
+    [
+     "8:00",
+     "Breakfast: Misojyu miso-soup set (¥850), Pelican Café toast, or a konbini tamago sando.",
+     "Misojyu Asakusa",
+     [
+      "tamago"
+     ]
+    ],
+    [
+     "9:30",
+     "Nakamise as shops open: Asakusa Unana eel onigiri, taiyaki at Guraku, cheese curry pan at Giraffa (taste-off round 1).",
+     "Nakamise Shopping Street",
+     [
+      "taiyaki",
+      "currypan"
+     ]
+    ],
+    [
+     "10:30",
+     "Kappabashi kitchen street, 10 min walk.",
+     "Kappabashi Dougu Street",
+     [
+      "kappabashi"
+     ]
+    ],
+    [
+     "12:30",
+     "Lunch: Sometaro, Gyukatsu Ichinisan in Akihabara, or Niku-ya-Yokocho all-you-can-eat wagyu.",
+     "Gyukatsu Ichinisan Akihabara",
+     []
+    ],
+    [
+     "13:30",
+     "Akihabara until 17:00: Yodobashi, Lashinbang, Super Potato, arcades, gachapon, purikura.",
+     "Super Potato Akihabara",
+     [
+      "akiba",
+      "purikura"
+     ]
+    ],
+    [
+     "17:15",
+     "Kamiya Bar for a Denki Bran on the way out (cash on 1F).",
+     "Kamiya Bar Asakusa",
+     []
+    ],
+    [
+     "18:00",
+     "Tokyo food tour. Ask the guide for favorites near Asakusa and Ginza.",
+     "",
+     [
+      "izakaya"
+     ]
+    ]
+   ],
+   "note": "You'll wake early from jet lag, so use it.",
+   "n": 11,
+   "c": "var(--pink)"
+  },
+  {
+   "k": "dec-12",
+   "dow": "Sun",
+   "title": "Hama-rikyu & Ginza",
+   "base": "Asakusa",
+   "stop": "tokyo",
+   "energy": "High",
+   "sleep": "Asakusa",
+   "items": [
+    [
+     "9:00",
+     "Tokyo Cruise water bus down the Sumida to Hama-rikyu (~35 min). Matcha and wagashi in the Nakajima teahouse, then walk 15 min to Ginza. Check the winter timetable.",
+     "Hama-rikyu Gardens",
+     [
+      "hamarikyu"
+     ]
+    ],
+    [
+     "10:00",
+     "Ginza browsing as stores open: Grand Seiko boutique, Itoya, Uniqlo, GU, MUJI. Scout today, buy on Dec 23.",
+     "Grand Seiko Boutique Ginza",
+     []
+    ],
+    [
+     "11:30",
+     "The day's splurge: Sushi Arai (confirm Sunday lunch when booking; ¥60–80k each with drinks) or Tenichi Honten tempura.",
+     "Sushi Arai Ginza",
+     [
+      "omakase"
+     ]
+    ],
+    [
+     "13:30",
+     "Walk car-free Chuo-dori. Dessert: Shiseido Parlour, Matcha Meijin or Ginza Kimuraya.",
+     "Shiseido Parlour Ginza",
+     []
+    ],
+    [
+     "16:00",
+     "Hotel break. Ship big bags to Kyoto and pack overnight bags.",
+     "",
+     []
+    ],
+    [
+     "18:00",
+     "Marunouchi illuminations from Tokyo Station, past HIBIYA Magic Time. Zopf curry pan at GranSta for taste-off round 2.",
+     "Marunouchi Naka-dori",
+     [
+      "lights"
+     ]
+    ],
+    [
+     "19:00",
+     "Seafood Buffet Dining Ginza Happo in GINZA NINE: king crab, sushi, yakiniku, ¥13,000 each with drinks, 2 hrs (TableCheck). Backups: Ginza Lion, Ningyocho Imahan sukiyaki.",
+     "Ginza Happo GINZA NINE",
+     []
+    ],
+    [
+     "Late",
+     "Bvlgari bar nightcap: The Bvlgari Bar (45F, Yaesu) or Bulgari Ginza Tower. Pick one.",
+     "Bvlgari Bar Tokyo",
+     [
+      "bvlgari"
+     ]
+    ]
+   ],
+   "note": "Tsukiji moved to Dec 23 because the Outer Market is closed Sundays.",
+   "n": 12,
+   "c": "var(--pink)"
+  },
+  {
+   "k": "dec-13",
+   "dow": "Mon",
+   "title": "Snow monkeys",
+   "base": "Shibu Onsen",
+   "stop": "shibu",
+   "energy": "Medium, rest night",
+   "sleep": "Shibu Onsen ryokan",
+   "items": [
+    [
+     "8:00",
+     "Ueno → Hokuriku Shinkansen to Nagano (~80 min). Overnight bag only.",
+     "Ueno Station",
+     []
+    ],
+    [
+     "9:40",
+     "Nagano Station: coffee and oyaki to go; optional early soba.",
+     "Nagano Station",
+     [
+      "oyaki",
+      "soba"
+     ]
+    ],
+    [
+     "~11:00",
+     "Nagaden express to Yudanaka (~45 min), taxi to the ryokan, drop bags.",
+     "Yudanaka Station",
+     []
+    ],
+    [
+     "12:30",
+     "Snow Monkey Park on the timed ticket. ~35 min icy trail each way: grippy boots. Monkeys in the steam are a photo moment.",
+     "Jigokudani Monkey Park",
+     [
+      "monkeys"
+     ]
+    ],
+    [
+     "16:00",
+     "Back at the ryokan; private bath before dinner.",
+     "Shibu Onsen",
+     []
+    ],
+    [
+     "18:00",
+     "Ryokan kaiseki.",
+     "",
+     [
+      "shibuonsen"
+     ]
+    ],
+    [
+     "20:00",
+     "Yukata bath-hop with the nine-bath key; lantern street at night. Tamamura Honten for sake if open.",
+     "Tamamura Honten",
+     [
+      "bathhop",
+      "sake"
+     ]
+    ]
+   ],
+   "note": "Last entry to the monkey park is mid-afternoon in winter. Dec 14 morning is the backup try.",
+   "n": 13,
+   "c": "var(--blue)"
+  },
+  {
+   "k": "dec-14",
+   "dow": "Tue",
+   "title": "Kanazawa stop, on to Kyoto",
+   "base": "Kanazawa → Kyoto",
+   "stop": "kanazawa",
+   "energy": "Medium",
+   "sleep": "Kyoto",
+   "items": [
+    [
+     "9:00",
+     "Optional second monkey try only if Dec 13 was quiet; otherwise sleep in and enjoy breakfast.",
+     "",
+     []
+    ],
+    [
+     "~10:30",
+     "Yudanaka → Nagano → Shinkansen to Kanazawa, arrive ~13:00. Station lockers for bags.",
+     "Kanazawa Station",
+     []
+    ],
+    [
+     "13:15",
+     "Omicho Market kaisendon with December snow crab (Omicho Shokudo or Sashimiya), or Mori Mori Sushi Ichiba-kan.",
+     "Omicho Market",
+     [
+      "crab"
+     ]
+    ],
+    [
+     "14:15",
+     "Kenroku-en snow ropes. Photo moment; light goes ~16:30.",
+     "Kenroku-en",
+     []
+    ],
+    [
+     "15:45",
+     "Higashi Chaya teahouse district at dusk; gold-leaf soft serve.",
+     "Higashi Chaya District",
+     []
+    ],
+    [
+     "Early dinner",
+     "Oden Miyuki in Katamachi (opens 16:00, queue early, cash) or Akadama oden (pre-order the kani-men, cash).",
+     "Oden Miyuki Kanazawa",
+     [
+      "oden"
+     ]
+    ],
+    [
+     "~18:30",
+     "Train to Kyoto via Tsuruga (~2 hrs; change at Tsuruga). Bags are waiting at the hotel.",
+     "Kyoto Station",
+     []
+    ]
+   ],
+   "note": "Longest travel day, ~6 hrs of trains. Keep Kanazawa to three stops.",
+   "n": 14,
+   "c": "var(--yellow)"
+  },
+  {
+   "k": "dec-15",
+   "dow": "Wed",
+   "title": "Arashiyama, Higashiyama, Gion",
+   "base": "Kyoto",
+   "stop": "kyoto",
+   "energy": "High",
+   "sleep": "Kyoto",
+   "items": [
+    [
+     "7:00",
+     "Train to Arashiyama; bamboo grove before 8:00 (photoshoot slot option), then Tenryu-ji's garden.",
+     "Arashiyama Bamboo Grove",
+     [
+      "tenryuji"
+     ]
+    ],
+    [
+     "9:00",
+     "% Arabica latte by the river.",
+     "% Arabica Kyoto Arashiyama",
+     []
+    ],
+    [
+     "10:30",
+     "Kiyomizu-dera, then down Sannenzaka through the pottery shops; GOKAGO matcha on the way.",
+     "Kiyomizu-dera",
+     [
+      "kiyomizu"
+     ]
+    ],
+    [
+     "12:30",
+     "The splurge: Kikunoi Honten kaiseki (lunch entry 12:00–12:30).",
+     "Kikunoi Honten",
+     []
+    ],
+    [
+     "14:30",
+     "Kenninji gardens; Saryo Tsujiri matcha parfait. Afternoon photoshoot option ~15:30–16:30 here.",
+     "Saryo Tsujiri Gion",
+     [
+      "parfait"
+     ]
+    ],
+    [
+     "17:30",
+     "Kyoto food tour through Gion and Pontocho.",
+     "Gion-Shijo Station",
+     [
+      "kyototour"
+     ]
+    ],
+    [
+     "Late",
+     "Second dinner if hungry (Gion Duck Noodles, Izuu saba-zushi). Bars: Rocking Chair, L'Escamoteur (cash), Bee's Knees.",
+     "Bar Rocking Chair Kyoto",
+     []
+    ]
+   ],
+   "note": "Many places close Wednesdays (Aritsugu, Menami, Hikiniku to Come); this day avoids them.",
+   "n": 15,
+   "c": "var(--red)"
+  },
+  {
+   "k": "dec-16",
+   "dow": "Thu",
+   "title": "Fushimi Inari, Uji, kabuki",
+   "base": "Kyoto",
+   "stop": "kyoto",
+   "energy": "High",
+   "sleep": "Kyoto",
+   "items": [
+    [
+     "7:00",
+     "Fushimi Inari before the buses; climb 20–30 min past the crowds. Photo moment.",
+     "Fushimi Inari Taisha",
+     [
+      "inari"
+     ]
+    ],
+    [
+     "9:30",
+     "JR Nara Line to Uji (~25 min): Byodo-in, then matcha at Nakamura Tokichi or Itoh Kyuemon.",
+     "Byodo-in",
+     [
+      "byodoin"
+     ]
+    ],
+    [
+     "11:30",
+     "Seiko Udoku mazesoba (booking opens midnight the day before; cash). Then Tamakitei bread (cash).",
+     "Seiko Udoku Uji",
+     []
+    ],
+    [
+     "14:00",
+     "Nishiki Market grazing and Aritsugu knife with engraving before ~17:00.",
+     "Aritsugu Nishiki Market",
+     [
+      "knife"
+     ]
+    ],
+    [
+     "15:30",
+     "Ippodo Tea tasting; Teramachi arcade.",
+     "Ippodo Tea Kyoto",
+     [
+      "ippodo"
+     ]
+    ],
+    [
+     "Evening",
+     "Kaomise kabuki at Minami-za; single-act tickets keep it to ~90 min.",
+     "Minamiza Kyoto",
+     [
+      "kabuki"
+     ]
+    ],
+    [
+     "Late",
+     "Menya Inoichi ramen, Chao Chao Gyoza, Hikiniku to Come (Gion), or Kiyamachi izakaya.",
+     "Menya Inoichi",
+     []
+    ]
+   ],
+   "note": "Thursday is the only day Seiko Udoku and Tamakitei are both open.",
+   "n": 16,
+   "c": "var(--red)"
+  },
+  {
+   "k": "dec-17",
+   "dow": "Fri",
+   "title": "Nara & the Philosopher's Path",
+   "base": "Kyoto",
+   "stop": "kyoto",
+   "energy": "Medium, easy afternoon",
+   "sleep": "Kyoto",
+   "items": [
+    [
+     "8:00",
+     "Kintetsu to Nara (~45 min).",
+     "Kintetsu Nara Station",
+     []
+    ],
+    [
+     "9:00",
+     "Todai-ji before tour groups; Nara Park deer; Kasuga Taisha lanterns.",
+     "Todai-ji",
+     [
+      "todaiji",
+      "deer"
+     ]
+    ],
+    [
+     "11:30",
+     "Nakatanidou mochi pounding.",
+     "Nakatanidou Nara",
+     [
+      "mochi"
+     ]
+    ],
+    [
+     "12:00",
+     "Kakinoha-zushi box or Shizuka kamameshi.",
+     "Shizuka Nara",
+     [
+      "kakinoha"
+     ]
+    ],
+    [
+     "15:00",
+     "Philosopher's Path: Ginkaku-ji first (winter hours end 16:30), then ~2 km south to Nanzen-ji's aqueduct at dusk.",
+     "Ginkaku-ji",
+     []
+    ],
+    [
+     "Dinner",
+     "Kichi Kichi Omurice (seats open 00:00 JST 3 days ahead), Gion Rohan, Hikiniku to Come, or Menami obanzai.",
+     "Kichi Kichi Omurice",
+     [
+      "obanzai"
+     ]
+    ],
+    [
+     "Night",
+     "Kiyamachi bars or Beatle momo. Ship big bags to Osaka tonight if you'd rather not carry them.",
+     "",
+     []
+    ]
+   ],
+   "note": "Wiped from Nara? Swap the Path for a nap and Demachi Futaba mame-mochi.",
+   "n": 17,
+   "c": "var(--red)"
+  },
+  {
+   "k": "dec-18",
+   "dow": "Sat",
+   "title": "To Osaka, Dotonbori",
+   "base": "Osaka",
+   "stop": "osaka",
+   "energy": "Medium",
+   "sleep": "Osaka",
+   "items": [
+    [
+     "Morning",
+     "Slow Kyoto breakfast (Inoda Coffee, Amam Dacotan, Weekenders), check out.",
+     "Inoda Coffee Honten",
+     []
+    ],
+    [
+     "11:00",
+     "JR Special Rapid to Osaka (~30 min); drop bags at the hotel.",
+     "Osaka Station",
+     []
+    ],
+    [
+     "12:00",
+     "La Cime (the Osaka splurge), Komugi to Ikiru Michi ramen, or graze Kuromon Market.",
+     "Kuromon Market",
+     []
+    ],
+    [
+     "14:00",
+     "Doguyasuji kitchen street; Uncle Rikuro cheesecake from the oven; Wanaka takoyaki.",
+     "Sennichimae Doguyasuji",
+     []
+    ],
+    [
+     "18:00",
+     "Osaka food tour, then Dotonbori and the Glico sign after dark along the Midosuji Illumination. Photo moment.",
+     "Dotonbori",
+     [
+      "crawl",
+      "glico"
+     ]
+    ],
+    [
+     "Late",
+     "Hozenji Yokocho, Ura-Namba standing bars, Bar Nayuta, or Takoume oden.",
+     "Hozenji Yokocho",
+     []
+    ]
+   ],
+   "note": "Osaka is an eating city; plan around stomachs, not sights.",
+   "n": 18,
+   "c": "var(--violet)"
+  },
+  {
+   "k": "dec-19",
+   "dow": "Sun",
+   "title": "Castle, thrifting, Shinsekai",
+   "base": "Osaka",
+   "stop": "osaka",
+   "energy": "Medium",
+   "sleep": "Osaka",
+   "items": [
+    [
+     "9:00",
+     "Osaka Castle grounds; coffee at Ourlog or matcha at OBRA.",
+     "Osaka Castle",
+     [
+      "castle"
+     ]
+    ],
+    [
+     "11:00",
+     "Amerikamura vintage.",
+     "Amerikamura",
+     [
+      "amemura"
+     ]
+    ],
+    [
+     "12:30",
+     "Kitsune udon at Dotonbori Imai or Usami-tei Matsubaya; or Onigiri Gorichan, Salmon Kat (cash).",
+     "Dotonbori Imai",
+     [
+      "kitsune"
+     ]
+    ],
+    [
+     "14:00",
+     "Den Den Town retro games and figures.",
+     "Den Den Town",
+     [
+      "denden"
+     ]
+    ],
+    [
+     "16:00",
+     "Shinsekai and Tsutenkaku at dusk; Yaekatsu kushikatsu (cash). Then the Tenshiba Christmas Market next door.",
+     "Yaekatsu Shinsekai",
+     [
+      "kushikatsu"
+     ]
+    ],
+    [
+     "Dinner",
+     "Yakiniku Horumon Mansen, booked by phone.",
+     "Yakiniku Horumon Mansen",
+     [
+      "wagyu"
+     ]
+    ],
+    [
+     "Night",
+     "Space Station retro game bar in Amerikamura, or Tenma standing bars.",
+     "Space Station Osaka",
+     [
+      "gamebar"
+     ]
+    ]
+   ],
+   "note": "Mansen is closed Mondays, which is why it's tonight.",
+   "n": 19,
+   "c": "var(--violet)"
+  },
+  {
+   "k": "dec-20",
+   "dow": "Mon",
+   "title": "Universal Studios Japan",
+   "base": "Osaka",
+   "stop": "osaka",
+   "energy": "High",
+   "sleep": "Osaka",
+   "items": [
+    [
+     "~8:00",
+     "Rope drop with Express Pass; Super Nintendo World and Wizarding World timed entries first.",
+     "Universal Studios Japan",
+     [
+      "usj"
+     ]
+    ],
+    [
+     "All day",
+     "In the park. Monday is the quietest day of the week.",
+     "",
+     []
+    ],
+    [
+     "Dinner",
+     "Fugu course at Genpin, or Yakiniku Horumon Sora in Tsuruhashi.",
+     "Genpin Fugu Shinsaibashi",
+     [
+      "fugu"
+     ]
+    ],
+    [
+     "Before bed",
+     "Ship big bags to the Shibuya hotel; pack an overnight bag for Hakone.",
+     "",
+     []
+    ]
+   ],
+   "note": "Open time varies; check the USJ app the week before.",
+   "n": 20,
+   "c": "var(--violet)"
+  },
+  {
+   "k": "dec-21",
+   "dow": "Tue",
+   "title": "To-ji market, Hakone",
+   "base": "Hakone",
+   "stop": "hakone",
+   "energy": "Low, rest night",
+   "sleep": "Hakone ryokan",
+   "items": [
+    [
+     "7:30",
+     "Shinkansen Shin-Osaka → Kyoto (15 min); station locker for overnight bags.",
+     "Kyoto Station",
+     []
+    ],
+    [
+     "8:00",
+     "To-ji Shimai-Kobo, the year's last and biggest temple market; street food is breakfast.",
+     "To-ji Temple",
+     [
+      "toji"
+     ]
+    ],
+    [
+     "11:00",
+     "Hikari to Odawara (Nozomi skips it). Seat E for the Fuji side.",
+     "Odawara Station",
+     []
+    ],
+    [
+     "13:30",
+     "Hakone Tozan up. Lunch: Tamura Ginkatsutei tofu katsu in Gora (EPARK ticket online from 10:00) or Hatsuhana soba.",
+     "Tamura Ginkatsutei Gora",
+     []
+    ],
+    [
+     "15:00",
+     "Ryokan check-in; private open-air bath before sundown.",
+     "",
+     [
+      "hakoneonsen"
+     ]
+    ],
+    [
+     "18:00",
+     "Ryokan kaiseki; ask about a winter-solstice yuzu bath.",
+     "",
+     [
+      "yuzu"
+     ]
+    ]
+   ],
+   "note": "No ropeway: it's left out for the heights.",
+   "n": 21,
+   "c": "var(--teal)"
+  },
+  {
+   "k": "dec-22",
+   "dow": "Wed",
+   "title": "Hakone morning, Shibuya",
+   "base": "Shibuya",
+   "stop": "tokyo",
+   "energy": "Medium",
+   "sleep": "Shibuya",
+   "items": [
+    [
+     "6:45",
+     "Sunrise Fuji check from the room. Photo moment. Ryokan breakfast.",
+     "",
+     [
+      "fuji"
+     ]
+    ],
+    [
+     "9:00",
+     "Hakone Open-Air Museum and its footbath.",
+     "Hakone Open-Air Museum",
+     [
+      "openair"
+     ]
+    ],
+    [
+     "11:30",
+     "Romancecar to Shinjuku (~75 min), or Shinkansen Odawara → Shinagawa.",
+     "Hakone-Yumoto Station",
+     []
+    ],
+    [
+     "14:00",
+     "Shibuya check-in; forwarded bags are waiting.",
+     "",
+     []
+    ],
+    [
+     "15:00",
+     "Meiji Jingu before dusk, then Takeshita Street.",
+     "Meiji Jingu",
+     [
+      "meiji"
+     ]
+    ],
+    [
+     "Dinner",
+     "Menchirashi carbonara udon, Harajuku Gyozarou (cash), or Maisen tonkatsu.",
+     "Maisen Aoyama",
+     []
+    ],
+    [
+     "Night",
+     "Shibuya Crossing at street level, The SG Club or Nonbei Yokocho, then karaoke.",
+     "Shibuya Scramble Crossing",
+     [
+      "crossing",
+      "karaoke"
+     ]
+    ]
+   ],
+   "note": "Hikiniku to Come Shibuya is closed Wednesdays; it's on Dec 25 instead.",
+   "n": 22,
+   "c": "var(--pink)"
+  },
+  {
+   "k": "dec-23",
+   "dow": "Thu",
+   "title": "Sumo, Tsukiji, Ginza, Shinjuku",
+   "base": "Shibuya",
+   "stop": "tokyo",
+   "energy": "High",
+   "sleep": "Shibuya",
+   "items": [
+    [
+     "7:30",
+     "Sumo stable morning practice in Ryogoku (via tour); sit silently on the floor.",
+     "Ryogoku Kokugikan",
+     [
+      "sumo"
+     ]
+    ],
+    [
+     "10:30",
+     "Tsukiji Outer Market brunch: tamagoyaki, tuna, uni, scallops, oysters.",
+     "Tsukiji Outer Market",
+     [
+      "tsukiji"
+     ]
+    ],
+    [
+     "12:15",
+     "Ginza buying afternoon: the Grand Seiko, scouted gifts, Itoya, Mitsukoshi depachika. Bring passports for tax-free.",
+     "Grand Seiko Boutique Ginza",
+     []
+    ],
+    [
+     "16:00",
+     "Have stores deliver bags to the hotel; keep the watch on you. Coffee at Café de l'Ambre (cash).",
+     "Cafe de l'Ambre Ginza",
+     []
+    ],
+    [
+     "17:00",
+     "Tempura Kondo, famous for vegetable tempura.",
+     "Tempura Kondo Ginza",
+     [
+      "tempura"
+     ]
+    ],
+    [
+     "19:15",
+     "Bar High Five, 5 min walk.",
+     "Bar High Five Ginza",
+     [
+      "highfive"
+     ]
+    ],
+    [
+     "20:45",
+     "Shinjuku: Golden Gai, Bar Benfiddich, batting cages, Nagi niboshi ramen at midnight.",
+     "Golden Gai Shinjuku",
+     [
+      "goldengai",
+      "benfiddich",
+      "batting"
+     ]
+    ]
+   ],
+   "note": "Backup dinner if Kondo falls through: Sushi Shiogama-ko in Ginza.",
+   "n": 23,
+   "c": "var(--pink)"
+  },
+  {
+   "k": "dec-24",
+   "dow": "Fri",
+   "title": "Harry Potter & Christmas Eve",
+   "base": "Shibuya",
+   "stop": "tokyo",
+   "energy": "High",
+   "sleep": "Shibuya",
+   "items": [
+    [
+     "8:30",
+     "Train to Toshimaen (~40 min).",
+     "Warner Bros. Studio Tour Tokyo",
+     []
+    ],
+    [
+     "9:30",
+     "Harry Potter Studio Tour until ~14:00; Butterbeer and lunch inside.",
+     "Warner Bros. Studio Tour Tokyo",
+     [
+      "hp"
+     ]
+    ],
+    [
+     "14:30",
+     "Optional: Ikebukuro's Pokémon Center Mega Tokyo and animate.",
+     "Pokemon Center Mega Tokyo",
+     [
+      "pokemon"
+     ]
+    ],
+    [
+     "16:00",
+     "Hotel rest; pick up a Christmas strawberry shortcake.",
+     "",
+     [
+      "shortcake"
+     ]
+    ],
+    [
+     "18:30",
+     "Christmas Eve dinner: undecided, up to $200 each. Book the day reservations open.",
+     "",
+     []
+    ],
+    [
+     "After",
+     "Christmas lights near dinner: Roppongi Hills Keyakizaka, Tokyo Midtown, Yebisu Garden Place, or Marunouchi. Photo moment.",
+     "Roppongi Hills Keyakizaka",
+     []
+    ]
+   ],
+   "note": "Keep the afternoon light. Christmas Eve is peak party season in Japan.",
+   "n": 24,
+   "c": "var(--pink)"
+  },
+  {
+   "k": "dec-25",
+   "dow": "Sat",
+   "title": "Thrift & teamLab",
+   "base": "Shibuya",
+   "stop": "tokyo",
+   "energy": "Medium",
+   "sleep": "Shibuya",
+   "items": [
+    [
+     "9:30",
+     "Gotoku-ji lucky-cat temple.",
+     "Gotokuji Temple",
+     []
+    ],
+    [
+     "10:30",
+     "Shimokitazawa: Treasure Factory Style, New York Joe; Shiro-Hige cream puffs one stop away.",
+     "Shimokitazawa",
+     [
+      "shimokita"
+     ]
+    ],
+    [
+     "12:30",
+     "Hikiniku to Come Shibuya (TableCheck), Kalpasi curry, pizza marumo, or Henry's Burger (cashless).",
+     "Hikiniku to Come Shibuya",
+     []
+    ],
+    [
+     "14:30",
+     "Omotesando: Onitsuka Tiger Nippon Made, Momotaro Jeans; coffee at Café Kitsuné.",
+     "Onitsuka Tiger Omotesando",
+     []
+    ],
+    [
+     "16:30",
+     "Hotel break; start packing (knives in checked bags).",
+     "",
+     []
+    ],
+    [
+     "18:00",
+     "Azabudai Hills Christmas Market, teamLab Borderless, then Yoroniku Azabudai Hills. Bar Centifolia for a last cocktail.",
+     "teamLab Borderless Azabudai Hills",
+     [
+      "teamlab",
+      "yakiniku"
+     ]
+    ]
+   ],
+   "note": "teamLab at night is the last photo moment of the trip.",
+   "n": 25,
+   "c": "var(--pink)"
+  },
+  {
+   "k": "dec-26",
+   "dow": "Sun",
+   "title": "Fly home",
+   "base": "Shibuya → airport",
+   "stop": "tokyo",
+   "energy": "Low",
+   "sleep": "Home",
+   "items": [
+    [
+     "Morning",
+     "Last konbini breakfast, final pack.",
+     "",
+     [
+      "onigiri"
+     ]
+    ],
+    [
+     "Airport",
+     "Leave 3.5 hrs before departure (Haneda ~45 min, Narita ~90 min). Tax-free refund counter before security; spend leftover coins.",
+     "",
+     []
+    ]
+   ],
+   "note": "Knives and liquids go in checked bags.",
+   "n": 26,
+   "c": "var(--pink)"
+  }
+ ],
+ "LEGS": [
+  {
+   "c": "tokyo",
+   "when": "Dec 10–13",
+   "nights": 3,
+   "name": "Tokyo, Asakusa",
+   "theme": "Senso-ji, Kappabashi, Akihabara, Ginza",
+   "hotel": "The Gate Hotel Kaminarimon",
+   "st": "Leaning",
+   "opts": "Cash, about $300 a night. Alternative: Asakusa Tobu.",
+   "move": "Arrive Haneda → Keikyu straight to Asakusa (~45 min); Narita → Keisei Access Express (~75 min)."
+  },
+  {
+   "c": "shibu",
+   "when": "Dec 13–14",
+   "nights": 1,
+   "name": "Shibu Onsen",
+   "theme": "Snow monkeys, yukata bath-hop",
+   "hotel": "Kanaguya or a similar ryokan",
+   "st": "Leaning",
+   "opts": "Must have a private or reservable bath.",
+   "move": "Ueno → Hokuriku Shinkansen → Nagano → Nagaden to Yudanaka → taxi (~3.5 hrs). Big bags forwarded to Kyoto on Dec 12."
+  },
+  {
+   "c": "kanazawa",
+   "when": "Dec 14",
+   "nights": 0,
+   "name": "Kanazawa (day stop)",
+   "theme": "Kenroku-en snow ropes, Omicho, Higashi Chaya",
+   "hotel": "No overnight",
+   "st": "",
+   "opts": "Overnight bag in a Kanazawa Station locker.",
+   "move": "Nagano → Shinkansen to Kanazawa, then Shinkansen to Tsuruga and Thunderbird to Kyoto (~6 hrs of trains in total)."
+  },
+  {
+   "c": "kyoto",
+   "when": "Dec 14–18",
+   "nights": 4,
+   "name": "Kyoto",
+   "theme": "Temples, kaiseki, Kaomise kabuki, Nara, Uji",
+   "hotel": "The Ritz-Carlton, Kyoto",
+   "st": "Tentative",
+   "opts": "Latest pick, cash. Earlier options: Park Hyatt Kyoto, Hotel The Mitsui Kyoto.",
+   "move": "Arrive from Kanazawa by Thunderbird the evening of Dec 14; bags already there."
+  },
+  {
+   "c": "osaka",
+   "when": "Dec 18–21",
+   "nights": 3,
+   "name": "Osaka",
+   "theme": "Street food, thrifting, Universal Studios",
+   "hotel": "W Osaka",
+   "st": "Leaning",
+   "opts": "Marriott points.",
+   "move": "JR Special Rapid from Kyoto (~30 min)."
+  },
+  {
+   "c": "hakone",
+   "when": "Dec 21–22",
+   "nights": 1,
+   "name": "Hakone",
+   "theme": "Fuji views, private onsen, solstice yuzu bath",
+   "hotel": "Undecided",
+   "st": "Undecided",
+   "opts": "Hakone Ginyu or Kinnotake Tonosawa (private open-air bath) vs. Hyatt Regency Hakone.",
+   "move": "Shinkansen to Kyoto for To-ji market, Hikari to Odawara (seat E), Hakone Tozan (~4.5 hrs incl. market). Big bags forwarded to Shibuya on Dec 20."
+  },
+  {
+   "c": "tokyo",
+   "when": "Dec 22–26",
+   "nights": 4,
+   "name": "Tokyo, Shibuya",
+   "theme": "Sumo, Ginza, Harry Potter, Christmas Eve, teamLab",
+   "hotel": "Undecided",
+   "st": "Undecided",
+   "opts": "Hyatt House Shibuya vs. Park Hyatt Tokyo.",
+   "move": "Romancecar to Shinjuku, or Shinkansen Odawara → Shinagawa (~1.5–2 hrs). Home Dec 26 by limousine bus or train."
+  }
+ ],
+ "BOOK": [
+  {
+   "id": "gate",
+   "iso": "2026-12-10",
+   "lab": "Open now",
+   "n": "Asakusa hotel, Dec 10–13",
+   "note": "The Gate Hotel Kaminarimon, cash (~1 year out). Alt: Asakusa Tobu."
+  },
+  {
+   "id": "ana-out",
+   "iso": "2026-12-18",
+   "lab": "Fri Dec 18, 5 PM",
+   "n": "Outbound award seats, Thu Dec 9",
+   "note": "Likely ANA. Trent direct; Lindsey via Virgin Atlantic, or both via Virgin on Trent's Amex. Aeroplan ruled out. Book in the name on Lindsey's current passport."
+  },
+  {
+   "id": "hakone",
+   "iso": "2026-12-20",
+   "lab": "Sun Dec 20, ~5 PM",
+   "n": "Hakone ryokan, Dec 21",
+   "note": "Hakone Ginyu opens one year ahead. Still deciding Ginyu vs. Kinnotake Tonosawa vs. Hyatt Regency Hakone."
+  },
+  {
+   "id": "shibuya",
+   "iso": "2026-12-21",
+   "lab": "Mon Dec 21",
+   "n": "Tokyo-Shibuya hotel, Dec 22–26",
+   "note": "Hyatt House Shibuya opens 12 months out for general members. Still deciding vs. Park Hyatt Tokyo."
+  },
+  {
+   "id": "kyoto",
+   "iso": "2026-12-29",
+   "lab": "~Tue Dec 29",
+   "n": "Kyoto hotel, Dec 14–18",
+   "note": "The Ritz-Carlton, Kyoto, cash (tentative). Marriott opens ~50 weeks out."
+  },
+  {
+   "id": "wosaka",
+   "iso": "2027-01-02",
+   "lab": "Sat Jan 2, 2027",
+   "n": "W Osaka, Dec 18–21",
+   "note": "Marriott points, 50 weeks out."
+  },
+  {
+   "id": "ana-ret",
+   "iso": "2027-01-04",
+   "lab": "Mon Jan 4, 2027",
+   "n": "Return award seats, Sun Dec 26",
+   "note": "ANA return window."
+  },
+  {
+   "id": "virgin",
+   "iso": "2027-01-08",
+   "lab": "~Jan 8 / Jan 25, 2027",
+   "n": "Virgin Atlantic award option",
+   "note": "If Lindsey (or both) books through Virgin."
+  },
+  {
+   "id": "kanaguya",
+   "iso": "2027-06-15",
+   "lab": "~Mid-June 2027",
+   "n": "Shibu Onsen ryokan, Dec 13",
+   "note": "Kanaguya-type, private bath. Check Kanaguya's own site sooner."
+  },
+  {
+   "id": "photo",
+   "iso": "2027-08-15",
+   "lab": "~Aug–Sep 2027",
+   "n": "Kyoto couples photographer, Dec 15",
+   "note": "Flytographer (from $325/30 min) or Cindy Bissig (from ~¥20,000/hr). Slot: ~7:15 bamboo grove or ~15:30 Gion."
+  },
+  {
+   "id": "monkeys",
+   "iso": "2027-09-13",
+   "lab": "Mon Sep 13, 2027, 9 AM",
+   "n": "Snow Monkey Park timed tickets, Dec 13",
+   "note": "90 days out on Webket. Mandatory in winter."
+  },
+  {
+   "id": "rest-early",
+   "iso": "2027-09-15",
+   "lab": "Sep–Nov 2027",
+   "n": "Restaurants, 1–3 months out",
+   "note": "Sushi Arai Dec 12, Kikunoi Dec 15, Mansen Dec 19 (phone), Genpin Dec 20, Tempura Kondo Dec 23, Hikiniku to Come + Yoroniku Dec 25, Ginza Happo Dec 12 (TableCheck)."
+  },
+  {
+   "id": "kabuki",
+   "iso": "2027-10-01",
+   "lab": "Fall 2027",
+   "n": "Kaomise kabuki, Dec 16",
+   "note": "Minami-za; single-act tickets."
+  },
+  {
+   "id": "usj",
+   "iso": "2027-10-20",
+   "lab": "~Wed Oct 20, 2027",
+   "n": "USJ tickets + Express Pass, Dec 20",
+   "note": "About 2 months out. Pick a pass with Super Nintendo World + Wizarding World."
+  },
+  {
+   "id": "xmas",
+   "iso": "2027-10-25",
+   "lab": "When it opens",
+   "n": "Christmas Eve dinner",
+   "note": "Undecided, up to $200 each. Book the day reservations open."
+  },
+  {
+   "id": "tours",
+   "iso": "2027-11-10",
+   "lab": "A few weeks out",
+   "n": "Food tours: Tokyo Dec 11, Kyoto Dec 15, Osaka Dec 18",
+   "note": ""
+  },
+  {
+   "id": "trains",
+   "iso": "2027-11-13",
+   "lab": "~1 month out",
+   "n": "Shinkansen seats",
+   "note": "Hokuriku legs on the JR East app, Tokaido on SmartEX. Seat E on Dec 21."
+  },
+  {
+   "id": "hp",
+   "iso": "2027-12-01",
+   "lab": "Not published",
+   "n": "Harry Potter Studio Tour, Dec 24 morning",
+   "note": "Non-refundable. Check the site monthly from summer 2027."
+  },
+  {
+   "id": "lastmin",
+   "iso": "2027-12-12",
+   "lab": "Days before",
+   "n": "Seiko Udoku Dec 16, Kichi Kichi Dec 17",
+   "note": "Seiko Udoku opens midnight the day before; Kichi Kichi premium seats 00:00 JST 3 days ahead."
+  }
+ ],
+ "PREP": [
+  [
+   "Apps",
+   "<ul><li>Google Maps with offline maps</li><li>Suica in Apple Wallet</li><li>JR East app (Hokuriku), SmartEX (Tokaido)</li><li>Tabelog, OMAKASE, TableCheck</li><li>Google Translate with offline Japanese</li><li>USJ app, Klook, Visit Japan Web</li><li>An eSIM: Airalo, Ubigi or Saily</li></ul>"
+  ],
+  [
+   "Money",
+   "<ul><li>Cards for hotels and stores; yen for small restaurants, markets, shrines and lockers</li><li>A backup card kept separately</li><li>Passports on you for tax-free</li><li>Budget $8–10k for two before flights and big gifts; plan estimate ~$10.5k with points</li></ul>"
+  ],
+  [
+   "Packing",
+   "<ul><li>Layers and grippy boots for the icy monkey trail</li><li>Slip-on shoes, hole-free socks</li><li>Coin purse, foldable duffel</li><li>One nice outfit each</li><li>Knife-safe wrap for checked bags</li><li>Type A plugs, 100V</li></ul>"
+  ],
+  [
+   "Bags on the move",
+   "<ul><li>Dec 12: forward big bags Asakusa → Kyoto</li><li>Dec 20: forward big bags Osaka → Shibuya</li><li>About ¥2,000–3,000 a bag, next day, from any front desk</li><li>Confirm each hotel will hold bags</li></ul>"
+  ],
+  [
+   "Etiquette",
+   "<ul><li>Quiet on trains, no calls</li><li>No tipping</li><li>Carry a small trash bag</li><li>Wash before any onsen</li><li>Sumimasen, arigatou gozaimasu, onegaishimasu</li></ul>"
+  ],
+  [
+   "Emergency",
+   "<ul><li>Police 110</li><li>Ambulance and fire 119</li><li>Japan Visitor Hotline 050-3816-2787</li><li>Travel insurance with medical</li><li>Prescriptions in original packaging; check Japan's rules first</li></ul>"
+  ],
+  [
+   "Cash only",
+   "<p>Sometaro, Kamiya Bar 1F, Café de l'Ambre, Shinsuke 1F, Tamakitei, Seiko Udoku, Demachi Futaba, L'Escamoteur, Akadama, Oden Miyuki, Salmon Kat, Yaekatsu, Harajuku Gyozarou, Kitchen Nankai.</p>"
+  ],
+  [
+   "Cashless only",
+   "<p>Hikiniku to Come (Kyoto), Henry's Burger, Ginza Kagari, AFURI Ebisu, Glitch, Ramen Break Beats.</p>"
+  ],
+  [
+   "Still undecided",
+   "<ul><li>Kyoto hotel (Ritz-Carlton is the tentative pick)</li><li>Tokyo-Shibuya hotel</li><li>Hakone ryokan</li><li>Flight program and routing</li><li>Christmas Eve restaurant</li><li>Photographer and slot</li><li>Which Bvlgari bar</li><li>DisneySea (no free day), Kitan In, Nintendo Museum lottery</li></ul>"
+  ],
+  [
+   "Watch-outs",
+   "<ul><li>Dec 14 is ~6 hrs of trains; keep Kanazawa to three stops</li><li>Monkeys don't bathe every day; Dec 13 afternoon is the main shot</li><li>Wednesday closures cluster on Dec 15 and Dec 22</li><li>Heights: Shibuya Sky and the Hakone Ropeway are out; Skytree is enclosed</li><li>New Year closures start right after Dec 26</li></ul>"
+  ]
+ ]
+}
