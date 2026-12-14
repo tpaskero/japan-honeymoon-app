@@ -6,7 +6,13 @@ import { isAllowedEmail } from '@/lib/auth/allowed';
 import { defaultTab } from '@/lib/trip-time';
 
 export async function proxy(request: NextRequest) {
-  const { pathname } = request.nextUrl;
+  const { pathname, searchParams } = request.nextUrl;
+  // A sign-in link lands on the Site URL with ?code=…; hand it to the callback.
+  if (searchParams.has('code') && pathname !== '/auth/callback') {
+    const to = new URL('/auth/callback', request.url);
+    to.searchParams.set('code', searchParams.get('code')!);
+    return NextResponse.redirect(to);
+  }
   const env = supabaseEnv();
   if (!env) {
     // Database not connected yet: only the sign-in page (which explains this) is reachable.

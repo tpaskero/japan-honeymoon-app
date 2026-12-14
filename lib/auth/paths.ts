@@ -1,4 +1,4 @@
-const PUBLIC_EXACT = new Set(['/login', '/manifest.webmanifest', '/apple-icon.png', '/favicon.ico', '/robots.txt']);
+const PUBLIC_EXACT = new Set(['/login', '/auth/callback', '/manifest.webmanifest', '/apple-icon.png', '/favicon.ico', '/robots.txt']);
 const PUBLIC_PREFIX = ['/icons/', '/map/', '/_next/'];
 
 /** Paths anyone may load without signing in: the sign-in page and static app assets. */
