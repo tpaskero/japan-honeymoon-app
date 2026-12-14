@@ -1,0 +1,46 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
+<style>
+*{box-sizing:border-box;margin:0}body{width:390px;height:844px;overflow:hidden;font-family:"Zen Kaku Gothic New",-apple-system,sans-serif;color:#1b2333;background:#f3f5f7}
+.sky{position:absolute;inset:0 0 auto 0;height:300px;background:linear-gradient(180deg,#1c3d6e 0%,#4f78a8 34%,#e9b7a3 74%,#f6dcc9 100%)}
+.map{position:absolute;top:150px;left:0;right:0;height:330px;background:url('https://vgbujcuwptvheqijyjbe.supabase.co/storage/v1/object/public/hmac-uploads/projects/e7b62921-fb12-4f5b-842b-0d926b4fc90f/content-assets/map-asakusa-3d-light/map-light.jpg') center 40%/cover;filter:saturate(.55) contrast(1.15) sepia(.25) hue-rotate(-8deg);-webkit-mask:linear-gradient(180deg,transparent 0,#000 70px,#000 85%,transparent)}
+.sb{position:absolute;top:14px;left:28px;right:24px;display:flex;justify-content:space-between;color:#fff;font:600 15px -apple-system}
+.top{position:absolute;top:52px;left:20px;right:20px;display:flex;justify-content:space-between;align-items:flex-start;color:#fff}
+.place{font-size:13px;font-weight:500;letter-spacing:.02em;opacity:.92}.place b{display:block;font-size:24px;font-weight:700;letter-spacing:0}
+.slip{display:flex;align-items:center;min-height:96px;width:44px;background:#f7efe2;border:2px solid #c8361d;outline:1px solid #f7efe2;outline-offset:2px;padding:8px 7px;writing-mode:vertical-rl;font-family:"Shippori Mincho B1";font-weight:800;font-size:19px;color:#1b2333;line-height:1.15;box-shadow:0 6px 14px rgba(10,20,40,.3)}
+.slip small{font-size:11px;color:#c8361d;font-family:"Zen Kaku Gothic New";font-weight:700;margin-top:6px}
+.pin{position:absolute;display:flex;align-items:center;gap:6px;background:#fff;border-radius:999px;padding:3px 10px 3px 3px;font-size:12.5px;font-weight:700;box-shadow:0 4px 10px rgba(20,30,50,.25)}
+.pin i{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;color:#fff;font-style:normal;font-size:11px}
+.sheet{position:absolute;left:0;right:0;bottom:0;height:400px;background:#fbfaf7;border-radius:26px 26px 0 0;box-shadow:0 -8px 30px rgba(20,30,50,.18);padding:10px 20px 0}
+.grab{width:38px;height:5px;border-radius:9px;background:#d5d8de;margin:0 auto 12px}
+.title{font-family:"Shippori Mincho B1";font-weight:800;font-size:27px;letter-spacing:-.01em;line-height:1.1}
+.meta{font-size:13px;color:#5b6577;margin-top:3px}
+.next{margin-top:12px;background:#1c3d6e;color:#fff;border-radius:18px;padding:13px 14px;display:grid;grid-template-columns:46px 1fr;gap:12px}
+.st{width:46px;height:46px;border-radius:50%;border:2px solid #fff;display:grid;place-items:center;font-family:"Shippori Mincho B1";font-weight:800;font-size:18px;background:#c8361d}
+.next b{font-size:17px;display:block}.next span{font-size:12.5px;opacity:.82}
+.lv{font-size:11.5px;font-weight:700;letter-spacing:.06em;color:#f6c9b4}
+.acts{grid-column:1/3;display:flex;gap:8px;margin-top:4px}.acts a{flex:1;text-align:center;border-radius:999px;padding:9px;font-weight:700;font-size:14px;text-decoration:none}
+.go{background:#c8361d;color:#fff}.tx{background:rgba(255,255,255,.14);color:#fff}
+.row{display:grid;grid-template-columns:46px 1fr auto;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid #e7e4dc}
+.row .st{width:34px;height:34px;font-size:14px;margin:0 6px;background:#fff;color:#1c3d6e;border-color:#1c3d6e}
+.row b{font-size:15px;display:block}.row span{font-size:12px;color:#5b6577}
+.done .st{background:#c8361d;color:#fff;border-color:#c8361d}.done b{text-decoration:line-through;color:#8a91a0}
+.bk{font-size:11px;font-weight:700;color:#2f7d4f;background:#e3f1e8;padding:2px 8px;border-radius:999px}
+nav{position:absolute;left:12px;right:12px;bottom:12px;height:58px;background:#1b2333;border-radius:999px;display:flex;align-items:center;justify-content:space-around;color:#aeb6c4;font-size:10.5px;font-weight:700}
+nav a{color:inherit;text-decoration:none;display:flex;flex-direction:column;align-items:center;gap:3px}nav a.on{color:#fff}nav svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+nav a.on svg{stroke:#f08a6c}
+</style></head><body>
+<div class="sky"></div><div class="map"></div>
+<div class="sb"><span>9:18</span><span>5G</span></div>
+<div class="top"><div class="place">Sat Dec 11 · 8° clear<b>Asakusa</b>sunrise 6:41 · sunset 4:29</div><div class="slip">浅草<small>二</small></div></div>
+<div class="pin" style="top:250px;left:150px"><i style="background:#c8361d">2</i>Kappabashi</div>
+<div class="pin" style="top:318px;left:238px"><i style="background:#1c3d6e">H</i>Gate Hotel</div>
+<div class="pin" style="top:212px;left:40px;opacity:.7"><i style="background:#8a91a0">1</i>Senso-ji</div>
+<div class="sheet"><div class="grab"></div>
+<div class="title">Temples, knives &amp; neon</div><div class="meta">Day 2 of 17 · 4 stops · free 14:30–18:00</div>
+<div class="next"><div class="st">2</div><div><div class="lv">LEAVE IN 12 MIN · 9:30</div><b>Kappabashi knife street</b><span>Ginza line, 2 stops · 11 min</span></div>
+<div class="acts"><a class="go" href="#">Directions</a><a class="tx" href="#">Taxi card</a></div></div>
+<div class="row done"><div class="st">1</div><div><b>Senso-ji before the crowds</b><span>Done 8:40</span></div><span></span></div>
+<div class="row"><div class="st">3</div><div><b>Lunch at Asakusa Imahan</b><span>13:00 · sukiyaki</span></div><span class="bk">Booked</span></div>
+</div>
+<nav><a class="on" href="#"><svg viewBox="0 0 24 24"><path d="M12 3v2m0 14v2M3 12h2m14 0h2M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8z"/></svg>Today</a><a href="#"><svg viewBox="0 0 24 24"><path d="M4 5h16v15H4zM4 9h16M8 3v4m8-4v4"/></svg>Plan</a><a href="#"><svg viewBox="0 0 24 24"><path d="M7 3v8a2 2 0 0 0 4 0V3M9 11v10M17 3c-2 2-2 6 0 8v10"/></svg>Food</a><a href="#"><svg viewBox="0 0 24 24"><path d="M4 20h16M6 20V10m12 10V10M3 7h18M5 4h14l-2 3H7z"/></svg>Do</a><a href="#"><svg viewBox="0 0 24 24"><path d="M3 7h18v12H3zM3 11h18M16 15h2"/></svg>Budget</a><a href="#"><svg viewBox="0 0 24 24"><path d="M5 12h.01M12 12h.01M19 12h.01"/></svg>More</a></nav>
+</body></html>
