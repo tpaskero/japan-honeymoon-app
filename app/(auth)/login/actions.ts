@@ -3,8 +3,10 @@ import { redirect } from 'next/navigation';
 import { createServerClient } from '@/lib/supabase/server';
 import { requestCodeFor, verifyCodeFor } from '@/lib/auth/code';
 import { defaultTab } from '@/lib/trip-time';
+import { canSendOwnCode, sendOwnCode } from '@/lib/auth/sendCode';
 
 export async function requestCode(email: string): Promise<{ ok: true }> {
+  if (canSendOwnCode()) return requestCodeFor(String(email), { send: sendOwnCode });
   const supabase = await createServerClient();
   return requestCodeFor(String(email), { send: (args) => supabase.auth.signInWithOtp(args) });
 }
