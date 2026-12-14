@@ -1,5 +1,6 @@
 'use client';
 import { useState, useTransition } from 'react';
+import { useSearchParams } from 'next/navigation';
 import { requestCode, verifyCode } from './actions';
 import s from './login.module.css';
 
@@ -7,7 +8,8 @@ export function LoginForm() {
   const [email, setEmail] = useState('');
   const [code, setCode] = useState('');
   const [step, setStep] = useState<'email' | 'code'>('email');
-  const [error, setError] = useState('');
+  const linkFailed = useSearchParams().get('link') === 'expired';
+  const [error, setError] = useState(linkFailed ? 'That sign-in link didn’t work here. Links only work in the browser where you asked for them, so request a code instead.' : '');
   const [pending, start] = useTransition();
 
   return step === 'email' ? (
@@ -22,6 +24,7 @@ export function LoginForm() {
         });
       }}
     >
+      {error && <p role="alert" className={s.error}>{error}</p>}
       <label className={s.label} htmlFor="email">Email</label>
       <input id="email" className={s.input} type="email" autoComplete="email" inputMode="email" required
         value={email} onChange={(e) => setEmail(e.target.value)} placeholder="you@example.com" />
