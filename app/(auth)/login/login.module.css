@@ -1,0 +1,32 @@
+.page {
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  padding: max(24px, env(safe-area-inset-top)) 20px max(24px, env(safe-area-inset-bottom));
+  background:
+    radial-gradient(120% 80% at 20% 0%, color-mix(in srgb, var(--accent) 35%, transparent), transparent 60%),
+    radial-gradient(100% 70% at 100% 100%, color-mix(in srgb, #2e6bff 30%, transparent), transparent 60%),
+    var(--bg);
+}
+.card { width: min(380px, 100%); padding: 28px 24px; text-align: center; }
+.mark { font-size: 40px; line-height: 1; }
+.title { margin: 12px 0 4px; font-size: 28px; font-weight: 700; letter-spacing: -0.02em; }
+.sub { margin: 0 0 20px; color: var(--mute); }
+.form { display: grid; gap: 10px; text-align: left; }
+.label { font-size: 13px; font-weight: 600; color: var(--mute); }
+.input {
+  height: 48px; padding: 0 14px; border-radius: 14px; font: inherit; font-size: 17px;
+  border: 1px solid color-mix(in srgb, var(--ink) 14%, transparent);
+  background: color-mix(in srgb, var(--bg) 60%, transparent); color: var(--ink);
+}
+.input:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+.code { letter-spacing: 0.4em; text-align: center; font-variant-numeric: tabular-nums; }
+.button {
+  height: 50px; margin-top: 6px; border: 0; border-radius: 999px; font: inherit; font-size: 17px; font-weight: 600;
+  color: #fff; background: linear-gradient(180deg, color-mix(in srgb, var(--accent) 85%, #fff), var(--accent));
+  box-shadow: 0 8px 20px color-mix(in srgb, var(--accent) 35%, transparent), inset 0 1px 0 rgb(255 255 255 / 0.35);
+}
+.button:disabled { opacity: 0.5; }
+.link { border: 0; background: none; color: var(--accent); font: inherit; padding: 8px; }
+.note { margin: 0 0 6px; color: var(--mute); font-size: 15px; }
+.error { margin: 0; color: #d70015; font-size: 15px; }
