@@ -20,7 +20,7 @@
   background: color-mix(in srgb, var(--bg) 60%, transparent); color: var(--ink);
 }
 .input:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
-.code { letter-spacing: 0.4em; text-align: center; font-variant-numeric: tabular-nums; }
+.code { letter-spacing: 0.2em; text-align: center; font-variant-numeric: tabular-nums; }
 .button {
   height: 50px; margin-top: 6px; border: 0; border-radius: 999px; font: inherit; font-size: 17px; font-weight: 600;
   color: #fff; background: linear-gradient(180deg, color-mix(in srgb, var(--accent) 85%, #fff), var(--accent));

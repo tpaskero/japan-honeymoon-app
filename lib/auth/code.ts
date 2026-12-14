@@ -23,7 +23,7 @@ export async function requestCodeFor(email: string, deps: { send: SendFn; allowL
 export async function verifyCodeFor(email: string, code: string, deps: { verify: VerifyFn; allowList?: string }): Promise<{ ok: boolean }> {
   const e = normalizeEmail(email);
   const token = code.replace(/\s+/g, '');
-  if (!isAllowedEmail(e, deps.allowList ?? process.env.ALLOWED_EMAILS) || !/^\d{6}$/.test(token)) return { ok: false };
+  if (!isAllowedEmail(e, deps.allowList ?? process.env.ALLOWED_EMAILS) || !/^\d{6,10}$/.test(token)) return { ok: false };
   try {
     const { error } = await deps.verify({ email: e, token, type: 'email' });
     return { ok: !error };

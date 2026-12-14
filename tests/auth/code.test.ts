@@ -36,3 +36,9 @@ test('verify reports a wrong code', async () => {
   const verify = vi.fn().mockResolvedValue({ error: { message: 'Token has expired or is invalid' } });
   expect(await verifyCodeFor('trent@example.com', '000000', { verify, allowList: LIST })).toEqual({ ok: false });
 });
+
+test('verify accepts the 8-digit codes Supabase sends', async () => {
+  const verify = vi.fn().mockResolvedValue({ error: null });
+  expect(await verifyCodeFor('trent@example.com', '1234 5678', { verify, allowList: LIST })).toEqual({ ok: true });
+  expect(verify).toHaveBeenCalledWith({ email: 'trent@example.com', token: '12345678', type: 'email' });
+});

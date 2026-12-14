@@ -42,12 +42,12 @@ export function LoginForm() {
         });
       }}
     >
-      <p className={s.note}>If {email} is on the trip, a 6-digit code is on its way. Codes last an hour.</p>
+      <p className={s.note}>If {email} is on the trip, a sign-in code is on its way. Codes last an hour.</p>
       <label className={s.label} htmlFor="code">Code</label>
       <input id="code" className={`${s.input} ${s.code}`} inputMode="numeric" autoComplete="one-time-code"
-        pattern="[0-9 ]*" maxLength={7} required autoFocus value={code} onChange={(e) => setCode(e.target.value)} placeholder="123456" />
+        pattern="[0-9 ]*" maxLength={12} required autoFocus value={code} onChange={(e) => setCode(e.target.value)} placeholder="Code from the email" />
       {error && <p role="alert" className={s.error}>{error}</p>}
-      <button className={s.button} disabled={pending || code.replace(/\s/g, '').length !== 6}>{pending ? 'Checking…' : 'Sign in'}</button>
+      <button className={s.button} disabled={pending || code.replace(/\s/g, '').length < 6}>{pending ? 'Checking…' : 'Sign in'}</button>
       <button type="button" className={s.link} onClick={() => { setStep('email'); setCode(''); setError(''); }}>Use a different email</button>
     </form>
   );
