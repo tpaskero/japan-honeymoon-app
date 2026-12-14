@@ -36,7 +36,7 @@ export async function DayBoard({ searchParams }: { searchParams: Promise<{ day?:
           <p className={s.kicker}>{current.day.city}{current.day.energy ? ` · ${current.day.energy} energy` : ''}</p>
           <h1 className={s.title}>{current.day.title}</h1>
           {current.day.sleep && <p className={s.meta}>Sleep: {current.day.sleep}</p>}
-          <StopList dayId={current.day.id} stops={current.stops.map((x) => ({ id: x.id, title: x.title, notes: x.notes, start_time: x.start_time, label: x.label, done_at: x.done_at ?? null, map_query: x.map_query }))} />
+          <StopList dayId={current.day.id} city={current.day.city} stops={current.stops.map((x) => ({ id: x.id, title: x.title, notes: x.notes, start_time: x.start_time, label: x.label, done_at: x.done_at ?? null, map_query: x.map_query }))} />
           {current.day.notes && <p className={s.dayNote}>{current.day.notes}</p>}
         </GlassPanel>
       )}

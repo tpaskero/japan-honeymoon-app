@@ -1,15 +1,18 @@
 'use client';
-import { useOptimistic, useRef, useState, useTransition } from 'react';
+import { Fragment, useEffect, useOptimistic, useRef, useState, useTransition } from 'react';
 import { useRouter } from 'next/navigation';
 import { saveStop, deleteStop, moveStop, setStopDone } from '@/app/(app)/plan/actions';
 import { headline } from './headline';
+import { PlaceCard } from './PlaceCard';
+import { TravelChip } from './TravelChip';
+import { hasGoogleMaps } from '@/lib/maps/config';
+import { directionsUrl } from '@/lib/maps/links';
+import { selectStop, setFocus } from '@/lib/maps/focus';
 import s from './DayBoard.module.css';
 
 export type StopView = { id: string; title: string; notes: string | null; start_time: string | null; label: string | null; done_at: string | null; map_query: string | null };
 
-const mapsUrl = (q: string) => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q + ', Japan')}`;
-
-export function StopList({ dayId, stops }: { dayId: string; stops: StopView[] }) {
+export function StopList({ dayId, city, stops }: { dayId: string; city: string; stops: StopView[] }) {
   const router = useRouter();
   const [pending, start] = useTransition();
   const [editing, setEditing] = useState<StopView | 'new' | null>(null);
@@ -40,8 +43,16 @@ export function StopList({ dayId, stops }: { dayId: string; stops: StopView[] })
       router.refresh();
     });
 
+  // Tell the map behind the plan which stops to pin.
+  const focusKey = view.map((x) => `${x.id}|${x.title}|${x.map_query}|${Boolean(x.done_at)}`).join(',');
+  useEffect(() => {
+    setFocus({ city, stops: view.map((x) => ({ id: x.id, title: x.title, query: x.map_query ?? '', done: Boolean(x.done_at) })) });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [city, focusKey]);
+
   const open = (st: StopView | 'new') => {
     setError('');
+    selectStop(st === 'new' ? null : st.id);
     setEditing(st);
     sheet.current?.showModal();
   };
@@ -58,8 +69,13 @@ export function StopList({ dayId, stops }: { dayId: string; stops: StopView[] })
         {view.map((st, i) => {
           const { head, rest } = headline(st.title, st.notes);
           const done = Boolean(st.done_at);
+          const prev = view.slice(0, i).findLast((x) => x.map_query)?.map_query;
           return (
-            <li key={st.id} className={s.stop} data-done={done || undefined}>
+            <Fragment key={st.id}>
+            {prev && st.map_query && prev !== st.map_query && (
+              <li className={s.hop}><TravelChip from={prev} to={st.map_query} city={city} live={hasGoogleMaps} /></li>
+            )}
+            <li className={s.stop} data-done={done || undefined}>
               <button className={s.check} aria-label={done ? `Mark “${st.title}” not done` : `Mark “${st.title}” done`} aria-pressed={done}
                 onClick={() => run(() => setStopDone(st.id, !done), { id: st.id, done: !done })}>
                 {done ? '✓' : ''}
@@ -70,11 +86,12 @@ export function StopList({ dayId, stops }: { dayId: string; stops: StopView[] })
                 {rest && <span className={s.notes}>{rest}</span>}
               </button>
               <div className={s.side}>
-                {st.map_query && <a className={s.iconBtn} href={mapsUrl(st.map_query)} target="_blank" rel="noreferrer" aria-label={`Directions to ${st.map_query}`}>↗</a>}
+                {st.map_query && <a className={s.iconBtn} href={directionsUrl(st.map_query)} target="_blank" rel="noreferrer" aria-label={`Directions to ${st.map_query}`}>↗</a>}
                 <button className={s.iconBtn} disabled={i === 0 || pending} aria-label="Move up" onClick={() => run(() => moveStop(st.id, dayId, -1), { id: st.id, dir: -1 })}>↑</button>
                 <button className={s.iconBtn} disabled={i === view.length - 1 || pending} aria-label="Move down" onClick={() => run(() => moveStop(st.id, dayId, 1), { id: st.id, dir: 1 })}>↓</button>
               </div>
             </li>
+            </Fragment>
           );
         })}
       </ol>
@@ -103,6 +120,7 @@ export function StopList({ dayId, stops }: { dayId: string; stops: StopView[] })
             <label className={s.label}>Notes
               <textarea name="notes" className={s.textarea} rows={5} defaultValue={cur?.notes ?? ''} />
             </label>
+            {hasGoogleMaps && cur?.map_query && <PlaceCard query={cur.map_query} city={city} />}
             {error && <p role="alert" className={s.error}>{error}</p>}
             <div className={s.row}>
               {cur && (

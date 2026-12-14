@@ -1,0 +1,133 @@
+'use client';
+import { importLibrary, setOptions } from '@googlemaps/js-api-loader';
+import { GOOGLE_MAPS_KEY } from './config';
+import { cityCenter } from './cities';
+import { getCachedPlace, putCachedPlace, placeKey } from './placeCache';
+import { metersBetween, preferredMode } from './travel';
+
+let configured = false;
+function setup() {
+  if (configured) return;
+  // beta channel: 3D maps and Place.isOpen() are newest there.
+  setOptions({ key: GOOGLE_MAPS_KEY, v: 'beta', language: 'en', region: 'JP' });
+  configured = true;
+}
+
+export async function lib<K extends keyof google.maps.ImportLibraryMap>(name: K) {
+  setup();
+  return importLibrary(name);
+}
+
+export type Located = { placeId: string; lat: number; lng: number };
+const inflight = new Map<string, Promise<Located | null>>();
+
+/** Find a stop's place on Google, near its city. Only the place ID and coordinates are kept (30 days). */
+export function locate(query: string, city: string): Promise<Located | null> {
+  const key = placeKey(query, city);
+  const cached = typeof localStorage !== 'undefined' ? getCachedPlace(localStorage, key) : null;
+  if (cached) return Promise.resolve(cached);
+  if (!inflight.has(key)) {
+    inflight.set(key, (async () => {
+      try {
+        const { Place } = await lib('places');
+        const c = cityCenter(city);
+        const { places } = await Place.searchByText({
+          textQuery: query,
+          fields: ['id', 'location'],
+          locationBias: { center: c, radius: 30000 },
+          maxResultCount: 1,
+          region: 'jp',
+        });
+        const p = places[0];
+        const loc = p?.location;
+        if (!p || !loc) return null;
+        const hit = { placeId: p.id, lat: loc.lat(), lng: loc.lng() };
+        putCachedPlace(localStorage, key, hit);
+        return hit;
+      } catch {
+        return null;
+      } finally {
+        inflight.delete(key);
+      }
+    })());
+  }
+  return inflight.get(key)!;
+}
+
+export type PlaceInfo = {
+  name: string;
+  address: string | null;
+  rating: number | null;
+  ratings: number | null;
+  openNow: boolean | null;
+  hoursToday: string | null;
+  mapsUrl: string | null;
+  photo: { url: string; by: string | null; byUrl: string | null } | null;
+};
+
+/** Live details for one place, fetched fresh each time a stop is opened (never stored). */
+export async function placeInfo(placeId: string): Promise<PlaceInfo | null> {
+  try {
+    const { Place } = await lib('places');
+    const place = new Place({ id: placeId });
+    await place.fetchFields({ fields: ['displayName', 'formattedAddress', 'rating', 'userRatingCount', 'regularOpeningHours', 'googleMapsURI', 'photos', 'utcOffsetMinutes'] });
+    let openNow: boolean | null = null;
+    try {
+      openNow = (await place.isOpen()) ?? null;
+    } catch {
+      openNow = null;
+    }
+    const days = place.regularOpeningHours?.weekdayDescriptions ?? [];
+    // weekdayDescriptions starts on Monday; read today in Japan.
+    const jsDay = new Date(new Date().toLocaleString('en-US', { timeZone: 'Asia/Tokyo' })).getDay();
+    const hoursToday = days.length === 7 ? days[(jsDay + 6) % 7] : null;
+    const ph = place.photos?.[0];
+    const by = ph?.authorAttributions?.[0];
+    return {
+      name: place.displayName ?? '',
+      address: place.formattedAddress ?? null,
+      rating: place.rating ?? null,
+      ratings: place.userRatingCount ?? null,
+      openNow,
+      hoursToday,
+      mapsUrl: place.googleMapsURI ?? null,
+      photo: ph ? { url: ph.getURI({ maxHeight: 360 }), by: by?.displayName ?? null, byUrl: by?.uri ?? null } : null,
+    };
+  } catch {
+    return null;
+  }
+}
+
+export type Leg = { mode: 'WALKING' | 'TRANSIT'; ms: number | null; text: string | null; lines: string[] };
+const legCache = new Map<string, Promise<Leg | null>>();
+
+/** Travel time between two found places: walking for short hops, trains otherwise (falls back to walking if Google has no train route). */
+export function travel(a: Located, b: Located): Promise<Leg | null> {
+  const key = `${a.placeId}>${b.placeId}`;
+  if (!legCache.has(key)) {
+    legCache.set(key, (async () => {
+      const { Route } = await lib('routes');
+      const first = preferredMode(metersBetween(a, b));
+      for (const mode of first === 'TRANSIT' ? (['TRANSIT', 'WALKING'] as const) : (['WALKING'] as const)) {
+        try {
+          const { routes } = await Route.computeRoutes({
+            origin: { lat: a.lat, lng: a.lng },
+            destination: { lat: b.lat, lng: b.lng },
+            travelMode: mode,
+            fields: mode === 'TRANSIT' ? ['durationMillis', 'localizedValues', 'legs'] : ['durationMillis', 'localizedValues'],
+          });
+          const r = routes?.[0];
+          if (!r) continue;
+          const lines = mode === 'TRANSIT'
+            ? (r.legs ?? []).flatMap((l) => l.steps ?? []).map((st) => st.transitDetails?.transitLine?.shortName || st.transitDetails?.transitLine?.name || '').filter(Boolean)
+            : [];
+          return { mode, ms: r.durationMillis ?? null, text: r.localizedValues?.duration ?? null, lines: [...new Set(lines)] };
+        } catch {
+          /* try the next mode */
+        }
+      }
+      return null;
+    })());
+  }
+  return legCache.get(key)!;
+}
