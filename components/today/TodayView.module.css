@@ -1,0 +1,14 @@
+.stack{display:grid;gap:14px}
+.hero{border-radius:32px;padding:26px 22px;text-align:center}
+.kicker{margin:0;color:var(--mute);font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.05em}
+.big{margin:4px 0 0;font-size:76px;line-height:1;font-weight:800;letter-spacing:-.04em;color:var(--accent);font-variant-numeric:tabular-nums}
+.sub{margin:6px 0 16px;color:var(--mute)}
+.cta{display:inline-block;padding:12px 22px;border-radius:999px;background:var(--accent);color:#fff;text-decoration:none;font-weight:600}
+.card{border-radius:28px;padding:20px}
+.h2{margin:0 0 6px;font-size:20px}
+.list{list-style:none;margin:0;padding:0}
+.item{display:grid;gap:2px;padding:12px 0;border-top:1px solid light-dark(rgba(0,0,0,.07),rgba(255,255,255,.08))}
+.when{font-size:13px;font-weight:700;color:var(--mute)}
+.when[data-now]{color:var(--green)}
+.what{font-weight:600}
+.note{color:var(--mute);font-size:14px}

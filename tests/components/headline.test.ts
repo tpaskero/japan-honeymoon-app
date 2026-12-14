@@ -1,6 +1,4 @@
-vi.mock('server-only', () => ({}));
-vi.mock('@/lib/supabase/server', () => ({ createServerClient: vi.fn() }));
-import { headline } from '@/components/plan/DayBoard';
+import { headline } from '@/components/plan/headline';
 
 test('rest of the text follows the headline without repeating it', () => {
   expect(headline('Bed', 'Bed. Staying up helps.')).toEqual({ head: 'Bed', rest: 'Staying up helps.' });

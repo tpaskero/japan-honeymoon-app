@@ -4,7 +4,7 @@ import type { DayRow, StopRow, BookingRow, QuestRow } from './types';
 
 type Client = Awaited<ReturnType<typeof createServerClient>>;
 export type Day = DayRow & { id: string; sleep: string | null; notes: string | null };
-export type Stop = StopRow & { id: string; label: string | null; map_query: string | null };
+export type Stop = StopRow & { id: string; label: string | null; map_query: string | null; done_at: string | null };
 
 async function client(c?: Client) {
   return c ?? (await createServerClient());

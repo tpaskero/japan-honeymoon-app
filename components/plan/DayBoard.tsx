@@ -2,14 +2,11 @@ import Link from 'next/link';
 import { getDays, getDay } from '@/lib/data/queries';
 import { GlassPanel } from '@/components/glass/GlassPanel';
 import { japanDate, TRIP } from '@/lib/trip-time';
+import { StopList } from './StopList';
+import { LiveRefresh } from './LiveRefresh';
 import s from './DayBoard.module.css';
 
-/** Splits a stop into a headline and the rest of its text without repeating the headline. */
-export function headline(title: string, notes: string | null): { head: string; rest: string } {
-  if (!notes) return { head: title, rest: '' };
-  if (title.endsWith('…')) return { head: notes, rest: '' };
-  return notes.startsWith(title) ? { head: title, rest: notes.slice(title.length).replace(/^[.;]\s*/, '') } : { head: title, rest: notes };
-}
+const LIVE = ['stops', 'days'];
 
 const dow = (iso: string) => new Date(`${iso}T12:00:00Z`).toLocaleDateString('en-US', { weekday: 'short', timeZone: 'UTC' });
 
@@ -25,6 +22,7 @@ export async function DayBoard({ searchParams }: { searchParams: Promise<{ day?:
 
   return (
     <div className={s.board}>
+      <LiveRefresh tables={LIVE} />
       <nav className={s.chips} aria-label="Trip days">
         {days.map((d) => (
           <Link key={d.date} href={`/plan?day=${d.date}`} className={s.chip} aria-current={d.date === date ? 'date' : undefined} scroll={false}>
@@ -38,20 +36,7 @@ export async function DayBoard({ searchParams }: { searchParams: Promise<{ day?:
           <p className={s.kicker}>{current.day.city}{current.day.energy ? ` · ${current.day.energy} energy` : ''}</p>
           <h1 className={s.title}>{current.day.title}</h1>
           {current.day.sleep && <p className={s.meta}>Sleep: {current.day.sleep}</p>}
-          <ol className={s.stops}>
-            {current.stops.map((st) => {
-              const { head, rest } = headline(st.title, st.notes);
-              return (
-                <li key={st.id} className={s.stop}>
-                  <span className={s.time}>{st.start_time ?? st.label ?? ''}</span>
-                  <div>
-                    <p className={s.stopTitle}>{head}</p>
-                    {rest && <p className={s.notes}>{rest}</p>}
-                  </div>
-                </li>
-              );
-            })}
-          </ol>
+          <StopList dayId={current.day.id} stops={current.stops.map((x) => ({ id: x.id, title: x.title, notes: x.notes, start_time: x.start_time, label: x.label, done_at: x.done_at ?? null, map_query: x.map_query }))} />
           {current.day.notes && <p className={s.dayNote}>{current.day.notes}</p>}
         </GlassPanel>
       )}
