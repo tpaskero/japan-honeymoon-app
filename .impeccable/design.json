@@ -1,0 +1,1031 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-14T14:19:39+00:00",
+  "title": "Design System: Trent & Lindsey in Japan",
+  "extensions": {
+    "colorMeta": {
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "#16213a",
+        "tonalRamp": [
+          "#060b17",
+          "#18233c",
+          "#343f58",
+          "#535e75",
+          "#768095",
+          "#9ca5b7",
+          "#c3cbda",
+          "#ebeff6"
+        ]
+      },
+      "ink-2": {
+        "role": "neutral",
+        "displayName": "Ink 2",
+        "canonical": "#4c5568",
+        "tonalRamp": [
+          "#080b11",
+          "#1d2432",
+          "#384050",
+          "#555e70",
+          "#788092",
+          "#9da5b5",
+          "#c4cbd9",
+          "#ebeef6"
+        ]
+      },
+      "ink-3": {
+        "role": "neutral",
+        "displayName": "Ink 3",
+        "canonical": "#666d7e",
+        "tonalRamp": [
+          "#090b10",
+          "#1f242e",
+          "#3a404d",
+          "#575d6d",
+          "#798091",
+          "#9ea4b4",
+          "#c5cad8",
+          "#ebeef6"
+        ]
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Paper",
+        "canonical": "#f7f4ee",
+        "tonalRamp": [
+          "#0c0b09",
+          "#26241f",
+          "#423f3b",
+          "#605d58",
+          "#83807b",
+          "#a7a49f",
+          "#cdcac4",
+          "#f0eeeb"
+        ]
+      },
+      "card": {
+        "role": "neutral",
+        "displayName": "Card",
+        "canonical": "#fffdf9",
+        "tonalRamp": [
+          "#0c0b0a",
+          "#252421",
+          "#413f3c",
+          "#5f5d5a",
+          "#82807c",
+          "#a6a4a1",
+          "#cccac6",
+          "#efeeec"
+        ]
+      },
+      "rule": {
+        "role": "neutral",
+        "displayName": "Rule",
+        "canonical": "#e6e0d4",
+        "tonalRamp": [
+          "#0d0b07",
+          "#28231a",
+          "#443f35",
+          "#625d53",
+          "#858075",
+          "#aaa499",
+          "#d0cabe",
+          "#f2eee7"
+        ]
+      },
+      "fill": {
+        "role": "neutral",
+        "displayName": "Fill",
+        "canonical": "#ece6da",
+        "tonalRamp": [
+          "#0d0b07",
+          "#28231b",
+          "#443f35",
+          "#625d53",
+          "#858075",
+          "#aaa499",
+          "#d0cabe",
+          "#f2eee7"
+        ]
+      },
+      "dash": {
+        "role": "neutral",
+        "displayName": "Dash",
+        "canonical": "#cfc6b4",
+        "tonalRamp": [
+          "#0c0b08",
+          "#27241d",
+          "#443f37",
+          "#625d52",
+          "#867f72",
+          "#aca494",
+          "#d2cab8",
+          "#f3eee4"
+        ]
+      },
+      "grab": {
+        "role": "neutral",
+        "displayName": "Grabber",
+        "canonical": "#d8d1c3",
+        "tonalRamp": [
+          "#0c0b09",
+          "#26241f",
+          "#433f39",
+          "#615d55",
+          "#858076",
+          "#aaa498",
+          "#d1cabc",
+          "#f2eee6"
+        ]
+      },
+      "free-bg": {
+        "role": "neutral",
+        "displayName": "Free Paper",
+        "canonical": "#fbf8f2",
+        "tonalRamp": [
+          "#0c0b09",
+          "#26241f",
+          "#423f3b",
+          "#605d58",
+          "#82807b",
+          "#a7a49f",
+          "#cdcac4",
+          "#f0eeeb"
+        ]
+      },
+      "indigo": {
+        "role": "secondary",
+        "displayName": "Hiroshige Indigo",
+        "canonical": "#1f3b66",
+        "tonalRamp": [
+          "#020b1c",
+          "#0a2348",
+          "#243f6a",
+          "#445e87",
+          "#6981a7",
+          "#90a6c8",
+          "#b9cce9",
+          "#e5effe"
+        ]
+      },
+      "indigo-wash": {
+        "role": "secondary",
+        "displayName": "Indigo Wash",
+        "canonical": "#e8ecf3",
+        "tonalRamp": [
+          "#0a0b0e",
+          "#212429",
+          "#3d4045",
+          "#5a5e64",
+          "#7d8087",
+          "#a1a5ab",
+          "#c7cbd1",
+          "#eceff3"
+        ]
+      },
+      "sky-indigo": {
+        "role": "secondary",
+        "displayName": "Sky Indigo",
+        "canonical": "#1c3d6e",
+        "tonalRamp": [
+          "#020a1e",
+          "#05224c",
+          "#1e3f70",
+          "#3f5e8c",
+          "#6582ac",
+          "#8ca6cd",
+          "#b6ccee",
+          "#e4efff"
+        ]
+      },
+      "sky-blue": {
+        "role": "secondary",
+        "displayName": "Sky Blue",
+        "canonical": "#4f78a8",
+        "tonalRamp": [
+          "#030c19",
+          "#0a2542",
+          "#224165",
+          "#3b608a",
+          "#5b83b2",
+          "#83a8d3",
+          "#adcef5",
+          "#dff0ff"
+        ]
+      },
+      "sky-dusk": {
+        "role": "secondary",
+        "displayName": "Sky Dusk",
+        "canonical": "#e9b7a3",
+        "tonalRamp": [
+          "#110906",
+          "#311f17",
+          "#51392f",
+          "#745649",
+          "#9c7768",
+          "#c59988",
+          "#efbeaa",
+          "#ffe8dd"
+        ]
+      },
+      "sky-peach": {
+        "role": "secondary",
+        "displayName": "Sky Peach",
+        "canonical": "#f6dcc9",
+        "tonalRamp": [
+          "#0e0a08",
+          "#2a221c",
+          "#483d36",
+          "#685b51",
+          "#8d7d70",
+          "#b4a091",
+          "#ddc5b4",
+          "#fbebe0"
+        ]
+      },
+      "vermilion": {
+        "role": "primary",
+        "displayName": "Seal Vermilion",
+        "canonical": "#c8361d",
+        "tonalRamp": [
+          "#210000",
+          "#540000",
+          "#7e0000",
+          "#aa2209",
+          "#d64b33",
+          "#f77a62",
+          "#ffa790",
+          "#ffded0"
+        ]
+      },
+      "vermilion-ink": {
+        "role": "primary",
+        "displayName": "Deep Vermilion Ink",
+        "canonical": "#a92b15",
+        "tonalRamp": [
+          "#210000",
+          "#530000",
+          "#7c0700",
+          "#a62913",
+          "#c95843",
+          "#eb846f",
+          "#ffaf9c",
+          "#ffe1d6"
+        ]
+      },
+      "on-vermilion": {
+        "role": "primary",
+        "displayName": "On-Vermilion Cream",
+        "canonical": "#fff8ef",
+        "tonalRamp": [
+          "#0d0b07",
+          "#28231d",
+          "#443f38",
+          "#625d55",
+          "#857f77",
+          "#aaa39b",
+          "#d0c9c1",
+          "#f2eee8"
+        ]
+      },
+      "slip-paper": {
+        "role": "neutral",
+        "displayName": "Slip Paper",
+        "canonical": "#f8f0e2",
+        "tonalRamp": [
+          "#0c0b09",
+          "#262420",
+          "#423f3a",
+          "#615d56",
+          "#848077",
+          "#aaa49a",
+          "#d1cabd",
+          "#f3eee6"
+        ]
+      },
+      "moss": {
+        "role": "tertiary",
+        "displayName": "Moss",
+        "canonical": "#2f6b4a",
+        "tonalRamp": [
+          "#000f06",
+          "#002d16",
+          "#144b2f",
+          "#306c4b",
+          "#5a8e6f",
+          "#83b195",
+          "#add6bc",
+          "#e0f5e7"
+        ]
+      },
+      "moss-wash": {
+        "role": "tertiary",
+        "displayName": "Moss Wash",
+        "canonical": "#e4efe6",
+        "tonalRamp": [
+          "#080c09",
+          "#1e2620",
+          "#3a423b",
+          "#576059",
+          "#79837b",
+          "#9da89f",
+          "#c3cec5",
+          "#eaf0eb"
+        ]
+      },
+      "quest-wash": {
+        "role": "tertiary",
+        "displayName": "Quest Wash",
+        "canonical": "#f6e7c8",
+        "tonalRamp": [
+          "#0d0b08",
+          "#28231a",
+          "#453f33",
+          "#645d4d",
+          "#897f6c",
+          "#afa38c",
+          "#d7c9ad",
+          "#f6eedb"
+        ]
+      },
+      "quest-ink": {
+        "role": "tertiary",
+        "displayName": "Quest Ochre",
+        "canonical": "#7a5410",
+        "tonalRamp": [
+          "#140800",
+          "#381d00",
+          "#593800",
+          "#7b5513",
+          "#9d7945",
+          "#bf9f71",
+          "#e2c69d",
+          "#fbecd7"
+        ]
+      },
+      "radio-off": {
+        "role": "neutral",
+        "displayName": "Radio Off",
+        "canonical": "#bdb4a2",
+        "tonalRamp": [
+          "#0d0b08",
+          "#27241c",
+          "#443f36",
+          "#635d51",
+          "#877f71",
+          "#aca493",
+          "#d2cab8",
+          "#f3eee4"
+        ]
+      },
+      "scrim": {
+        "role": "neutral",
+        "displayName": "Scrim",
+        "canonical": "rgba(14,22,40,.42)"
+      },
+      "city-tokyo": {
+        "role": "tertiary",
+        "displayName": "Tokyo",
+        "canonical": "#1f3b66",
+        "tonalRamp": [
+          "#020b1c",
+          "#0a2348",
+          "#243f6a",
+          "#445e87",
+          "#6981a7",
+          "#90a6c8",
+          "#b9cce9",
+          "#e5effe"
+        ]
+      },
+      "city-shibu": {
+        "role": "tertiary",
+        "displayName": "Shibu Onsen",
+        "canonical": "#2a7f84",
+        "tonalRamp": [
+          "#000f10",
+          "#002c2f",
+          "#004a4e",
+          "#186a6f",
+          "#418e93",
+          "#70b2b6",
+          "#9dd7da",
+          "#d8f5f7"
+        ]
+      },
+      "city-kanazawa": {
+        "role": "tertiary",
+        "displayName": "Kanazawa",
+        "canonical": "#a8741a",
+        "tonalRamp": [
+          "#150800",
+          "#3a1c00",
+          "#5c3600",
+          "#7f5300",
+          "#a9751b",
+          "#cb9b55",
+          "#eec286",
+          "#ffebcb"
+        ]
+      },
+      "city-kyoto": {
+        "role": "tertiary",
+        "displayName": "Kyoto",
+        "canonical": "#6b3a5a",
+        "tonalRamp": [
+          "#150510",
+          "#3a142e",
+          "#5b2e4c",
+          "#7b4c6a",
+          "#9d708c",
+          "#c096af",
+          "#e3bed4",
+          "#fce8f3"
+        ]
+      },
+      "dark-ink": {
+        "role": "neutral",
+        "displayName": "Ink (dark)",
+        "canonical": "#ece6da",
+        "tonalRamp": [
+          "#0d0b07",
+          "#28231b",
+          "#443f35",
+          "#625d53",
+          "#858075",
+          "#aaa499",
+          "#d0cabe",
+          "#f2eee7"
+        ],
+        "lightCounterpart": "ink"
+      },
+      "dark-ink-2": {
+        "role": "neutral",
+        "displayName": "Ink 2 (dark)",
+        "canonical": "#b5b0a6",
+        "tonalRamp": [
+          "#0d0b07",
+          "#27241c",
+          "#433f37",
+          "#625d54",
+          "#848076",
+          "#a9a49a",
+          "#cfcac0",
+          "#f1eee8"
+        ],
+        "lightCounterpart": "ink-2"
+      },
+      "dark-ink-3": {
+        "role": "neutral",
+        "displayName": "Ink 3 (dark)",
+        "canonical": "#9a968e",
+        "tonalRamp": [
+          "#0d0b08",
+          "#27241d",
+          "#433f38",
+          "#615d56",
+          "#848078",
+          "#a8a49c",
+          "#cecac2",
+          "#f1eee9"
+        ],
+        "lightCounterpart": "ink-3"
+      },
+      "dark-paper": {
+        "role": "neutral",
+        "displayName": "Paper (dark)",
+        "canonical": "#121722",
+        "tonalRamp": [
+          "#080b11",
+          "#1f242f",
+          "#3b404b",
+          "#595e68",
+          "#7c808a",
+          "#a1a5ad",
+          "#c7cad1",
+          "#edeef2"
+        ],
+        "lightCounterpart": "paper"
+      },
+      "dark-card": {
+        "role": "neutral",
+        "displayName": "Card (dark)",
+        "canonical": "#1a2130",
+        "tonalRamp": [
+          "#080b12",
+          "#1d2433",
+          "#39404e",
+          "#575e6c",
+          "#7a808d",
+          "#9fa5b0",
+          "#c6cbd4",
+          "#eceef3"
+        ],
+        "lightCounterpart": "card"
+      },
+      "dark-rule": {
+        "role": "neutral",
+        "displayName": "Rule (dark)",
+        "canonical": "#2b3344",
+        "tonalRamp": [
+          "#080b12",
+          "#1d2433",
+          "#384051",
+          "#565e6e",
+          "#79808f",
+          "#9ea5b2",
+          "#c5cbd6",
+          "#eceef4"
+        ],
+        "lightCounterpart": "rule"
+      },
+      "dark-indigo": {
+        "role": "secondary",
+        "displayName": "Hiroshige Indigo (dark)",
+        "canonical": "#9db6e0",
+        "tonalRamp": [
+          "#070b13",
+          "#1a2435",
+          "#334056",
+          "#4e5e7a",
+          "#6d81a2",
+          "#8ea6cd",
+          "#b4ccf4",
+          "#e2efff"
+        ],
+        "lightCounterpart": "indigo"
+      },
+      "dark-indigo-wash": {
+        "role": "secondary",
+        "displayName": "Indigo Wash (dark)",
+        "canonical": "#24314a",
+        "tonalRamp": [
+          "#060b16",
+          "#18243a",
+          "#334058",
+          "#515e75",
+          "#758196",
+          "#9aa5b9",
+          "#c2cbdc",
+          "#eaeff7"
+        ],
+        "lightCounterpart": "indigo-wash"
+      },
+      "dark-sky-indigo": {
+        "role": "secondary",
+        "displayName": "Sky Indigo (dark)",
+        "canonical": "#060d1c",
+        "tonalRamp": [
+          "#070b14",
+          "#1c2433",
+          "#38404f",
+          "#565e6c",
+          "#7a808d",
+          "#9fa5b0",
+          "#c6cbd3",
+          "#eceef3"
+        ],
+        "lightCounterpart": "sky-indigo"
+      },
+      "dark-sky-blue": {
+        "role": "secondary",
+        "displayName": "Sky Blue (dark)",
+        "canonical": "#13284a",
+        "tonalRamp": [
+          "#030b1a",
+          "#0f2344",
+          "#2b4061",
+          "#4b5e7e",
+          "#6f819e",
+          "#96a6bf",
+          "#becbe1",
+          "#e8effa"
+        ],
+        "lightCounterpart": "sky-blue"
+      },
+      "dark-sky-dusk": {
+        "role": "secondary",
+        "displayName": "Sky Dusk (dark)",
+        "canonical": "#3d3556",
+        "tonalRamp": [
+          "#0c0916",
+          "#261e3b",
+          "#423a5b",
+          "#5f5878",
+          "#817b99",
+          "#a6a0bb",
+          "#cbc7de",
+          "#efedf8"
+        ],
+        "lightCounterpart": "sky-dusk"
+      },
+      "dark-sky-peach": {
+        "role": "secondary",
+        "displayName": "Sky Peach (dark)",
+        "canonical": "#1d2131",
+        "tonalRamp": [
+          "#090b12",
+          "#1f2333",
+          "#3b3f4f",
+          "#595d6c",
+          "#7c808d",
+          "#a1a4b0",
+          "#c7cad4",
+          "#edeef3"
+        ],
+        "lightCounterpart": "sky-peach"
+      },
+      "dark-vermilion": {
+        "role": "primary",
+        "displayName": "Seal Vermilion (dark)",
+        "canonical": "#e0583d",
+        "tonalRamp": [
+          "#1e0100",
+          "#4e0000",
+          "#761602",
+          "#a1321c",
+          "#d24f36",
+          "#f9795f",
+          "#ffa68d",
+          "#ffddce"
+        ],
+        "lightCounterpart": "vermilion"
+      },
+      "dark-vermilion-ink": {
+        "role": "primary",
+        "displayName": "Deep Vermilion Ink (dark)",
+        "canonical": "#f07a5f",
+        "tonalRamp": [
+          "#1a0401",
+          "#460c01",
+          "#6c2515",
+          "#953f2c",
+          "#c45d46",
+          "#f37e63",
+          "#ffa990",
+          "#ffdecf"
+        ],
+        "lightCounterpart": "vermilion-ink"
+      },
+      "dark-moss": {
+        "role": "tertiary",
+        "displayName": "Moss (dark)",
+        "canonical": "#7cc49a",
+        "tonalRamp": [
+          "#030e07",
+          "#082b1a",
+          "#204933",
+          "#386a4e",
+          "#548f6d",
+          "#72b68e",
+          "#99dcb4",
+          "#d5f9e2"
+        ],
+        "lightCounterpart": "moss"
+      },
+      "dark-moss-wash": {
+        "role": "tertiary",
+        "displayName": "Moss Wash (dark)",
+        "canonical": "#1f3a2b",
+        "tonalRamp": [
+          "#040e08",
+          "#112a1d",
+          "#2d4638",
+          "#4c6456",
+          "#718679",
+          "#97aa9e",
+          "#bfcfc5",
+          "#e9f1ec"
+        ],
+        "lightCounterpart": "moss-wash"
+      },
+      "dark-free-bg": {
+        "role": "neutral",
+        "displayName": "Free Paper (dark)",
+        "canonical": "#161c29",
+        "tonalRamp": [
+          "#080b12",
+          "#1e2431",
+          "#3a404d",
+          "#585e6a",
+          "#7b808b",
+          "#a0a5ae",
+          "#c7cbd3",
+          "#edeef2"
+        ],
+        "lightCounterpart": "free-bg"
+      },
+      "dark-dash": {
+        "role": "neutral",
+        "displayName": "Dash (dark)",
+        "canonical": "#3a4254",
+        "tonalRamp": [
+          "#080b12",
+          "#1d2432",
+          "#384051",
+          "#565e6f",
+          "#798090",
+          "#9ea5b3",
+          "#c5cbd7",
+          "#ebeef5"
+        ],
+        "lightCounterpart": "dash"
+      },
+      "dark-slip-paper": {
+        "role": "neutral",
+        "displayName": "Slip Paper (dark)",
+        "canonical": "#efe5d2",
+        "tonalRamp": [
+          "#0c0b09",
+          "#27241e",
+          "#433f38",
+          "#625d53",
+          "#867f73",
+          "#aba495",
+          "#d2c9b8",
+          "#f4eee3"
+        ],
+        "lightCounterpart": "slip-paper"
+      }
+    },
+    "typographyMeta": {
+      "place": {
+        "displayName": "Place",
+        "purpose": "Place name in the sky band, white."
+      },
+      "day-title": {
+        "displayName": "Day Title",
+        "purpose": "Day title on the sheet."
+      },
+      "stop-title": {
+        "displayName": "Stop Title",
+        "purpose": "Stop name heading an edit sheet."
+      },
+      "name-slip": {
+        "displayName": "Name Slip",
+        "purpose": "Vertical kanji place name in the slip."
+      },
+      "day-numeral": {
+        "displayName": "Day Numeral",
+        "purpose": "Day-of-month on day chips and the laptop rail."
+      },
+      "next-name": {
+        "displayName": "Next Name",
+        "purpose": "Next stop name in the Next block."
+      },
+      "row-title": {
+        "displayName": "Row Title",
+        "purpose": "Stop and list row titles."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Form rows and notes."
+      },
+      "button": {
+        "displayName": "Button",
+        "purpose": "Button labels."
+      },
+      "meta": {
+        "displayName": "Meta",
+        "purpose": "Meta lines, times, section headers."
+      },
+      "sub": {
+        "displayName": "Sub",
+        "purpose": "Second lines of rows."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Tab labels and tags."
+      },
+      "seal-numeral": {
+        "displayName": "Seal Numeral",
+        "purpose": "Numerals inside seals; Gothic only."
+      }
+    },
+    "gradients": [
+      {
+        "name": "sky-band",
+        "value": "linear-gradient(180deg,#1c3d6e 0%,#4f78a8 38%,#e9b7a3 78%,#f6dcc9 100%)",
+        "dark": "linear-gradient(180deg,#060d1c 0%,#13284a 38%,#3d3556 78%,#1d2131 100%)",
+        "purpose": "Top band of each screen only."
+      },
+      {
+        "name": "paper-fade",
+        "value": "linear-gradient(180deg,rgba(247,244,238,0),#f7f4ee 45%)",
+        "dark": "linear-gradient(180deg,rgba(18,23,34,0),#121722 45%)",
+        "purpose": "Behind the floating tab bar."
+      }
+    ],
+    "shadows": [
+      {
+        "name": "sheet-lift",
+        "value": "0 -10px 30px -12px rgba(16,24,48,.3)",
+        "purpose": "Day sheet top edge over the map."
+      },
+      {
+        "name": "tabbar-float",
+        "value": "0 10px 26px -10px rgba(16,24,48,.35)",
+        "purpose": "Floating tab bar."
+      },
+      {
+        "name": "map-pin",
+        "value": "0 6px 14px -4px rgba(16,24,48,.35)",
+        "purpose": "Seal pins on the map (laptop 0 8px 16px -6px rgba(16,24,48,.38))."
+      },
+      {
+        "name": "name-slip",
+        "value": "0 8px 18px -6px rgba(8,18,40,.45)",
+        "purpose": "Name slip over the sky."
+      },
+      {
+        "name": "day-chip",
+        "value": "0 6px 14px -8px rgba(16,24,48,.35)",
+        "purpose": "Trip day chips straddling map and sheet."
+      },
+      {
+        "name": "row-dragging",
+        "value": "0 14px 28px -12px rgba(16,24,48,.4)",
+        "purpose": "A stop row while reordering (border #c9c0ad)."
+      },
+      {
+        "name": "segment-thumb",
+        "value": "0 2px 6px rgba(16,24,48,.15)",
+        "purpose": "Selected segment."
+      }
+    ],
+    "motion": [
+      {
+        "name": "seal-press",
+        "value": "not shipped",
+        "purpose": "Open item: stamp a stop done (scale down then settle at rotate(-6deg)); none under prefers-reduced-motion."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "phone",
+        "value": "390px",
+        "purpose": "Design width; one column."
+      },
+      {
+        "name": "laptop",
+        "value": "1440px",
+        "purpose": "300px days rail, map stage, 440px day panel."
+      }
+    ],
+    "mapFilter": {
+      "light": "saturate(.8) sepia(.12) contrast(1.04)",
+      "dark": "saturate(.7) brightness(.95)",
+      "note": "Mocks filter a screenshot placeholder; the live app uses MapLibre 3D."
+    },
+    "openItems": [
+      "Paper grain raster",
+      "Bokashi pigment edge",
+      "Map toned to print palette in MapLibre",
+      "Seal-press motion on completing a stop",
+      "Reviewed dark renders beyond Today"
+    ]
+  },
+  "components": [
+    {
+      "name": "Seal",
+      "kind": "custom",
+      "refersTo": "seal",
+      "description": "Numbers each stop: upcoming (ink outline), next (vermilion outline, upright), done (filled vermilion, rotated -6deg).",
+      "html": "<div style=\"display:flex;gap:14px;align-items:center\"><span class=\"ds-seal\">3</span><span class=\"ds-seal next\">2</span><span class=\"ds-seal done\">1</span><span class=\"ds-seal lg next\">2</span><span class=\"ds-seal sm done\">1</span></div>",
+      "css": ":host{color-scheme:light dark;--ink:light-dark(#16213a,#ece6da);--ink2:light-dark(#4c5568,#b5b0a6);--ink3:light-dark(#666d7e,#9a968e);--paper:light-dark(#f7f4ee,#121722);--card:light-dark(#fffdf9,#1a2130);--rule:light-dark(#e6e0d4,#2b3344);--fill:light-dark(#ece6da,#2b3344);--indigo:light-dark(#1f3b66,#9db6e0);--indigoWash:light-dark(#e8ecf3,#24314a);--ver:light-dark(#c8361d,#e0583d);--verInk:light-dark(#a92b15,#f07a5f);--moss:light-dark(#2f6b4a,#7cc49a);--mossBg:light-dark(#e4efe6,#1f3a2b);font-family:'Zen Kaku Gothic New',-apple-system,system-ui,sans-serif;color:var(--ink);font-feature-settings:'tnum' 1} .ds-seal{width:34px;height:34px;border-radius:7px;display:inline-grid;place-items:center;font:700 16px/1 'Zen Kaku Gothic New',sans-serif;font-variant-numeric:lining-nums tabular-nums;padding-bottom:.04em;border:1.75px solid var(--ink);color:var(--ink);background:var(--card)} .ds-seal.next{border:2.25px solid var(--ver);color:var(--ver)} .ds-seal.done{background:var(--ver);border-color:var(--ver);color:#fff8ef;transform:rotate(-6deg)} .ds-seal.lg{width:44px;height:44px;font-size:22px;border-radius:9px} .ds-seal.sm{width:26px;height:26px;font-size:13px;border-radius:6px}"
+    },
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The one vermilion action on a screen (Directions, Update today).",
+      "html": "<button class=\"ds-btn ds-primary\"><svg width=\"17\" height=\"17\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m4 11 16-7-7 16-2-7-7-2z\"/></svg>Directions</button>",
+      "css": ":host{color-scheme:light dark;--ink:light-dark(#16213a,#ece6da);--ink2:light-dark(#4c5568,#b5b0a6);--ink3:light-dark(#666d7e,#9a968e);--paper:light-dark(#f7f4ee,#121722);--card:light-dark(#fffdf9,#1a2130);--rule:light-dark(#e6e0d4,#2b3344);--fill:light-dark(#ece6da,#2b3344);--indigo:light-dark(#1f3b66,#9db6e0);--indigoWash:light-dark(#e8ecf3,#24314a);--ver:light-dark(#c8361d,#e0583d);--verInk:light-dark(#a92b15,#f07a5f);--moss:light-dark(#2f6b4a,#7cc49a);--mossBg:light-dark(#e4efe6,#1f3a2b);font-family:'Zen Kaku Gothic New',-apple-system,system-ui,sans-serif;color:var(--ink);font-feature-settings:'tnum' 1} .ds-btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;height:44px;padding:0 18px;border-radius:999px;font:700 15px 'Zen Kaku Gothic New',sans-serif;border:0;cursor:pointer;white-space:nowrap;transition:filter .15s,transform .1s} .ds-btn:focus-visible{outline:2px solid var(--indigo);outline-offset:2px} .ds-btn:active{transform:scale(.98)} .ds-primary{background:var(--ver);color:#fff8ef} .ds-primary:hover{filter:brightness(.94)}"
+    },
+    {
+      "name": "Line Button",
+      "kind": "button",
+      "refersTo": "button-line",
+      "description": "Paired secondary action (Running late).",
+      "html": "<button class=\"ds-btn ds-line\"><svg width=\"17\" height=\"17\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"8\"/><path d=\"M12 8v4l3 2\"/></svg>Running late</button>",
+      "css": ":host{color-scheme:light dark;--ink:light-dark(#16213a,#ece6da);--ink2:light-dark(#4c5568,#b5b0a6);--ink3:light-dark(#666d7e,#9a968e);--paper:light-dark(#f7f4ee,#121722);--card:light-dark(#fffdf9,#1a2130);--rule:light-dark(#e6e0d4,#2b3344);--fill:light-dark(#ece6da,#2b3344);--indigo:light-dark(#1f3b66,#9db6e0);--indigoWash:light-dark(#e8ecf3,#24314a);--ver:light-dark(#c8361d,#e0583d);--verInk:light-dark(#a92b15,#f07a5f);--moss:light-dark(#2f6b4a,#7cc49a);--mossBg:light-dark(#e4efe6,#1f3a2b);font-family:'Zen Kaku Gothic New',-apple-system,system-ui,sans-serif;color:var(--ink);font-feature-settings:'tnum' 1} .ds-btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;height:44px;padding:0 18px;border-radius:999px;font:700 15px 'Zen Kaku Gothic New',sans-serif;border:0;cursor:pointer;white-space:nowrap;transition:filter .15s,transform .1s} .ds-btn:focus-visible{outline:2px solid var(--indigo);outline-offset:2px} .ds-btn:active{transform:scale(.98)} .ds-line{background:transparent;color:var(--ink);border:1.5px solid var(--ink)} .ds-line:hover{background:var(--fill)}"
+    },
+    {
+      "name": "Ink Add Button",
+      "kind": "button",
+      "refersTo": "button-ink",
+      "description": "Small filled add on place rows and the laptop top bar.",
+      "html": "<button class=\"ds-btn ds-ink\"><svg width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 5v14M5 12h14\"/></svg>Add</button>",
+      "css": ":host{color-scheme:light dark;--ink:light-dark(#16213a,#ece6da);--ink2:light-dark(#4c5568,#b5b0a6);--ink3:light-dark(#666d7e,#9a968e);--paper:light-dark(#f7f4ee,#121722);--card:light-dark(#fffdf9,#1a2130);--rule:light-dark(#e6e0d4,#2b3344);--fill:light-dark(#ece6da,#2b3344);--indigo:light-dark(#1f3b66,#9db6e0);--indigoWash:light-dark(#e8ecf3,#24314a);--ver:light-dark(#c8361d,#e0583d);--verInk:light-dark(#a92b15,#f07a5f);--moss:light-dark(#2f6b4a,#7cc49a);--mossBg:light-dark(#e4efe6,#1f3a2b);font-family:'Zen Kaku Gothic New',-apple-system,system-ui,sans-serif;color:var(--ink);font-feature-settings:'tnum' 1} .ds-btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;height:44px;padding:0 18px;border-radius:999px;font:700 15px 'Zen Kaku Gothic New',sans-serif;border:0;cursor:pointer;white-space:nowrap;transition:filter .15s,transform .1s} .ds-btn:focus-visible{outline:2px solid var(--indigo);outline-offset:2px} .ds-btn:active{transform:scale(.98)} .ds-ink{height:34px;padding:0 13px;font-size:13.5px;gap:4px;background:var(--ink);color:var(--paper)} .ds-ink:hover{filter:brightness(1.15)}"
+    },
+    {
+      "name": "Next Block",
+      "kind": "card",
+      "refersTo": "next-block",
+      "description": "Next stop, leave-by countdown, leg, Directions + Running late.",
+      "html": "<div class=\"ds-next\"><div class=\"ds-top\"><span class=\"ds-seal lg next\">2</span><div><b>Kappabashi knife street</b><div class=\"ds-leave\">Leave by 9:30 · <em>in 12 min</em></div><div class=\"ds-how\">Ginza line, 2 stops · 11 min</div></div></div><div class=\"ds-acts\"><button class=\"ds-btn ds-primary\"><svg width=\"17\" height=\"17\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m4 11 16-7-7 16-2-7-7-2z\"/></svg>Directions</button><button class=\"ds-btn ds-line\"><svg width=\"17\" height=\"17\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"8\"/><path d=\"M12 8v4l3 2\"/></svg>Running late</button></div></div>",
+      "css": ":host{color-scheme:light dark;--ink:light-dark(#16213a,#ece6da);--ink2:light-dark(#4c5568,#b5b0a6);--ink3:light-dark(#666d7e,#9a968e);--paper:light-dark(#f7f4ee,#121722);--card:light-dark(#fffdf9,#1a2130);--rule:light-dark(#e6e0d4,#2b3344);--fill:light-dark(#ece6da,#2b3344);--indigo:light-dark(#1f3b66,#9db6e0);--indigoWash:light-dark(#e8ecf3,#24314a);--ver:light-dark(#c8361d,#e0583d);--verInk:light-dark(#a92b15,#f07a5f);--moss:light-dark(#2f6b4a,#7cc49a);--mossBg:light-dark(#e4efe6,#1f3a2b);font-family:'Zen Kaku Gothic New',-apple-system,system-ui,sans-serif;color:var(--ink);font-feature-settings:'tnum' 1} .ds-seal{width:34px;height:34px;border-radius:7px;display:inline-grid;place-items:center;font:700 16px/1 'Zen Kaku Gothic New',sans-serif;font-variant-numeric:lining-nums tabular-nums;padding-bottom:.04em;border:1.75px solid var(--ink);color:var(--ink);background:var(--card)} .ds-seal.next{border:2.25px solid var(--ver);color:var(--ver)} .ds-seal.done{background:var(--ver);border-color:var(--ver);color:#fff8ef;transform:rotate(-6deg)} .ds-seal.lg{width:44px;height:44px;font-size:22px;border-radius:9px} .ds-seal.sm{width:26px;height:26px;font-size:13px;border-radius:6px} .ds-btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;height:44px;padding:0 18px;border-radius:999px;font:700 15px 'Zen Kaku Gothic New',sans-serif;border:0;cursor:pointer;white-space:nowrap;transition:filter .15s,transform .1s} .ds-btn:focus-visible{outline:2px solid var(--indigo);outline-offset:2px} .ds-btn:active{transform:scale(.98)} .ds-primary{background:var(--ver);color:#fff8ef} .ds-line{background:transparent;color:var(--ink);border:1.5px solid var(--ink)} .ds-next{background:var(--card);border:1px solid var(--rule);border-radius:20px;padding:14px;max-width:350px} .ds-top{display:flex;gap:12px;align-items:center} .ds-next b{font-size:18px;line-height:1.25;display:block} .ds-leave{font-size:13.5px;font-weight:500;margin-top:3px} .ds-leave em{font-style:normal;color:var(--verInk);font-weight:700} .ds-how{font-size:12.5px;color:var(--ink2);margin-top:2px} .ds-acts{display:flex;gap:8px;margin-top:12px} .ds-acts .ds-btn{flex:1}"
+    },
+    {
+      "name": "Stop Rows",
+      "kind": "custom",
+      "refersTo": "stop-row",
+      "description": "Done line, stop row with tag, free-time slot; hairline separated.",
+      "html": "<div class=\"ds-list\"><div class=\"ds-row ds-past\"><span class=\"ds-time\">8:00</span><span class=\"ds-seal sm done\">1</span><div class=\"ds-main\"><b>Senso-ji · done 8:40</b></div><span class=\"ds-pts\">+3 pts</span></div><div class=\"ds-row\"><span class=\"ds-time\">13:00</span><span class=\"ds-seal\">3</span><div class=\"ds-main\"><b>Lunch at Asakusa Imahan</b><span>Sukiyaki · 1 h 30</span></div><span class=\"ds-tag\">Booked</span></div><a class=\"ds-free\" href=\"#\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"11\" cy=\"11\" r=\"7\"/><path d=\"m20 20-3.5-3.5\"/></svg><div class=\"ds-main\"><b>Free 2:30 – 6:00</b><span>6 saved places within 15 min</span></div><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m9 6 6 6-6 6\"/></svg></a><div class=\"ds-row\"><span class=\"ds-time\">18:00</span><span class=\"ds-seal\">4</span><div class=\"ds-main\"><b>Hoppy Street izakaya crawl</b><span>Walk 8 min from hotel</span></div></div></div>",
+      "css": ":host{color-scheme:light dark;--ink:light-dark(#16213a,#ece6da);--ink2:light-dark(#4c5568,#b5b0a6);--ink3:light-dark(#666d7e,#9a968e);--paper:light-dark(#f7f4ee,#121722);--card:light-dark(#fffdf9,#1a2130);--rule:light-dark(#e6e0d4,#2b3344);--fill:light-dark(#ece6da,#2b3344);--indigo:light-dark(#1f3b66,#9db6e0);--indigoWash:light-dark(#e8ecf3,#24314a);--ver:light-dark(#c8361d,#e0583d);--verInk:light-dark(#a92b15,#f07a5f);--moss:light-dark(#2f6b4a,#7cc49a);--mossBg:light-dark(#e4efe6,#1f3a2b);font-family:'Zen Kaku Gothic New',-apple-system,system-ui,sans-serif;color:var(--ink);font-feature-settings:'tnum' 1} .ds-seal{width:34px;height:34px;border-radius:7px;display:inline-grid;place-items:center;font:700 16px/1 'Zen Kaku Gothic New',sans-serif;font-variant-numeric:lining-nums tabular-nums;padding-bottom:.04em;border:1.75px solid var(--ink);color:var(--ink);background:var(--card)} .ds-seal.next{border:2.25px solid var(--ver);color:var(--ver)} .ds-seal.done{background:var(--ver);border-color:var(--ver);color:#fff8ef;transform:rotate(-6deg)} .ds-seal.lg{width:44px;height:44px;font-size:22px;border-radius:9px} .ds-seal.sm{width:26px;height:26px;font-size:13px;border-radius:6px} .ds-list{background:var(--paper);padding:8px 20px;max-width:390px} .ds-row{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--rule)} .ds-past{border-top:0;padding:6px 0} .ds-main{flex:1;min-width:0} .ds-main b{display:block;font-size:15.5px;line-height:1.3} .ds-main span{font-size:12.5px;color:var(--ink2)} .ds-past b{font-size:14px;font-weight:500;color:var(--ink3)} .ds-time{width:44px;text-align:right;font-size:13px;font-weight:700;color:var(--ink2)} .ds-pts{font-size:12.5px;font-weight:700;color:var(--moss)} .ds-tag{font-size:11.5px;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--mossBg);color:var(--moss)} .ds-free{display:flex;align-items:center;gap:12px;margin:4px 0;padding:12px 14px;border:1.5px dashed light-dark(#cfc6b4,#3a4254);border-radius:16px;background:light-dark(#fbf8f2,#161c29);color:inherit;text-decoration:none} .ds-free b{font-size:14.5px} .ds-free:focus-visible{outline:2px solid var(--indigo);outline-offset:2px} .ds-free:hover{border-color:var(--ink3)}"
+    },
+    {
+      "name": "Tab Bar",
+      "kind": "nav",
+      "refersTo": "tabbar",
+      "description": "Floating paper pill with Today, Trip, Explore, Quests, Money.",
+      "html": "<nav class=\"ds-tabbar\"><a href=\"#\" class=\"on\"><svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6 7 7M17 17l1.4 1.4M5.6 18.4 7 17M17 7l1.4-1.4\"/><circle cx=\"12\" cy=\"12\" r=\"4\"/></svg>Today</a><a href=\"#\" class=\"\"><svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14\"/></svg>Trip</a><a href=\"#\" class=\"\"><svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"11\" cy=\"11\" r=\"7\"/><path d=\"m20 20-3.5-3.5\"/></svg>Explore</a><a href=\"#\" class=\"\"><svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 3 4 7v5c0 4.5 3.4 8 8 9 4.6-1 8-4.5 8-9V7l-8-4z\"/><path d=\"m9 12 2 2 4-4\"/></svg>Quests</a><a href=\"#\" class=\"\"><svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"3\" y=\"6\" width=\"18\" height=\"13\" rx=\"2\"/><path d=\"M3 10h18M16 15h2\"/></svg>Money</a></nav>",
+      "css": ":host{color-scheme:light dark;--ink:light-dark(#16213a,#ece6da);--ink2:light-dark(#4c5568,#b5b0a6);--ink3:light-dark(#666d7e,#9a968e);--paper:light-dark(#f7f4ee,#121722);--card:light-dark(#fffdf9,#1a2130);--rule:light-dark(#e6e0d4,#2b3344);--fill:light-dark(#ece6da,#2b3344);--indigo:light-dark(#1f3b66,#9db6e0);--indigoWash:light-dark(#e8ecf3,#24314a);--ver:light-dark(#c8361d,#e0583d);--verInk:light-dark(#a92b15,#f07a5f);--moss:light-dark(#2f6b4a,#7cc49a);--mossBg:light-dark(#e4efe6,#1f3a2b);font-family:'Zen Kaku Gothic New',-apple-system,system-ui,sans-serif;color:var(--ink);font-feature-settings:'tnum' 1} .ds-tabbar{width:362px;height:62px;border-radius:999px;background:light-dark(rgba(255,253,249,.94),rgba(26,33,48,.94));border:1px solid var(--rule);box-shadow:0 10px 26px -10px rgba(16,24,48,.35);display:flex;justify-content:space-around;align-items:center;padding:0 6px} .ds-tabbar a{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;font-weight:700;color:var(--ink3);width:62px;padding:6px 0;border-radius:999px;text-decoration:none} .ds-tabbar a.on{color:var(--indigo);background:var(--indigoWash)} .ds-tabbar a:hover{color:var(--ink)} .ds-tabbar a:focus-visible{outline:2px solid var(--indigo);outline-offset:1px}"
+    },
+    {
+      "name": "Segmented Control",
+      "kind": "chip",
+      "refersTo": "segmented",
+      "description": "Delay amounts and Explore filters.",
+      "html": "<div class=\"ds-seg\" role=\"radiogroup\"><button>15 min</button><button class=\"on\" aria-checked=\"true\">30 min</button><button>45 min</button><button>1 hour</button></div>",
+      "css": ":host{color-scheme:light dark;--ink:light-dark(#16213a,#ece6da);--ink2:light-dark(#4c5568,#b5b0a6);--ink3:light-dark(#666d7e,#9a968e);--paper:light-dark(#f7f4ee,#121722);--card:light-dark(#fffdf9,#1a2130);--rule:light-dark(#e6e0d4,#2b3344);--fill:light-dark(#ece6da,#2b3344);--indigo:light-dark(#1f3b66,#9db6e0);--indigoWash:light-dark(#e8ecf3,#24314a);--ver:light-dark(#c8361d,#e0583d);--verInk:light-dark(#a92b15,#f07a5f);--moss:light-dark(#2f6b4a,#7cc49a);--mossBg:light-dark(#e4efe6,#1f3a2b);font-family:'Zen Kaku Gothic New',-apple-system,system-ui,sans-serif;color:var(--ink);font-feature-settings:'tnum' 1} .ds-seg{display:flex;background:var(--fill);border-radius:11px;padding:3px;max-width:354px} .ds-seg button{flex:1;border:0;background:none;padding:8px 0;font:700 14.5px 'Zen Kaku Gothic New',sans-serif;color:var(--ink2);border-radius:9px;cursor:pointer} .ds-seg button.on{background:var(--card);color:var(--ink);box-shadow:0 2px 6px rgba(16,24,48,.15)} .ds-seg button:hover{color:var(--ink)} .ds-seg button:focus-visible{outline:2px solid var(--indigo)}"
+    },
+    {
+      "name": "Form Group",
+      "kind": "input",
+      "refersTo": "form-group",
+      "description": "Grouped rows: value pill, stepper, toggle, destructive row.",
+      "html": "<div class=\"ds-group\"><div class=\"ds-li\">Starts<span class=\"ds-pill\">1:00 PM</span></div><div class=\"ds-li\">How long<span class=\"ds-v\"><b>1 h 30</b><span class=\"ds-step\"><button aria-label=\"Shorter\">−</button><button aria-label=\"Longer\">+</button></span></span></div><div class=\"ds-li\">Booked<button class=\"ds-tog\" role=\"switch\" aria-checked=\"true\" aria-label=\"Booked\"></button></div><a class=\"ds-li ds-danger\" href=\"#\">Remove from this day</a></div>",
+      "css": ":host{color-scheme:light dark;--ink:light-dark(#16213a,#ece6da);--ink2:light-dark(#4c5568,#b5b0a6);--ink3:light-dark(#666d7e,#9a968e);--paper:light-dark(#f7f4ee,#121722);--card:light-dark(#fffdf9,#1a2130);--rule:light-dark(#e6e0d4,#2b3344);--fill:light-dark(#ece6da,#2b3344);--indigo:light-dark(#1f3b66,#9db6e0);--indigoWash:light-dark(#e8ecf3,#24314a);--ver:light-dark(#c8361d,#e0583d);--verInk:light-dark(#a92b15,#f07a5f);--moss:light-dark(#2f6b4a,#7cc49a);--mossBg:light-dark(#e4efe6,#1f3a2b);font-family:'Zen Kaku Gothic New',-apple-system,system-ui,sans-serif;color:var(--ink);font-feature-settings:'tnum' 1} .ds-group{background:var(--card);border:1px solid var(--rule);border-radius:14px;overflow:hidden;max-width:354px} .ds-li{display:flex;align-items:center;justify-content:space-between;min-height:48px;padding:0 14px;font-size:15.5px;border-top:1px solid var(--rule);color:var(--ink);text-decoration:none} .ds-li:first-child{border-top:0} .ds-pill{background:var(--fill);font-weight:700;padding:5px 10px;border-radius:8px;font-size:15px} .ds-v{display:flex;align-items:center;gap:6px} .ds-step{display:flex;border:1px solid var(--rule);border-radius:9px;overflow:hidden} .ds-step button{width:44px;height:32px;border:0;background:none;font-size:20px;color:var(--ink);cursor:pointer} .ds-step button+button{border-left:1px solid var(--rule)} .ds-step button:active{background:var(--fill)} .ds-tog{width:51px;height:31px;border-radius:999px;background:var(--moss);border:0;position:relative;cursor:pointer} .ds-tog::after{content:'';position:absolute;right:2px;top:2px;width:27px;height:27px;border-radius:50%;background:#fff;box-shadow:0 2px 4px rgba(0,0,0,.2)} .ds-tog:focus-visible,.ds-step button:focus-visible{outline:2px solid var(--indigo)} .ds-danger{color:var(--verInk);font-weight:700}"
+    },
+    {
+      "name": "Name Slip",
+      "kind": "custom",
+      "refersTo": "name-slip",
+      "description": "Vertical kanji cartouche on the sky band.",
+      "html": "<div class=\"ds-sky\"><div class=\"ds-slip\">浅草<small>二</small></div></div>",
+      "css": ":host{} .ds-sky{width:180px;height:180px;display:flex;justify-content:flex-end;padding:20px;background:linear-gradient(180deg,#1c3d6e 0%,#4f78a8 38%,#e9b7a3 78%,#f6dcc9 100%)} .ds-slip{writing-mode:vertical-rl;background:#f8f0e2;color:#16213a;font:800 20px 'Shippori Mincho B1',serif;letter-spacing:.06em;padding:10px 8px;border:2px solid #c8361d;outline:1px solid rgba(248,240,226,.8);outline-offset:2px;display:flex;align-items:center;gap:6px;box-shadow:0 8px 18px -6px rgba(8,18,40,.45);height:fit-content} .ds-slip small{font-size:12px;color:#c8361d}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Day as a Single Print",
+    "overview": "Every screen reads top to bottom like one Hiroshige Tōkaidō print: a bokashi sky band with the place name, the real 3D map as the landscape, then a warm paper sheet where the day's route runs as numbered vermilion seals. The first glance always answers \"what's next and when do we leave\": the place, today's title, the Next block with a leave-by time, and one Directions button. Done stops are stamped and collapse into one quiet line; free time points at saved places that are close; a slipping day is fixed in the Running late sheet, with a preview before anything changes.\n\nIt is modern, not antique: a humanist Japanese gothic carries every working line, the Mincho appears only for day titles, stop names in sheets, day numerals and the vertical name slip, and platform patterns (bottom sheets, grouped form rows, segmented controls, a floating tab bar) are kept exactly as people expect them. The map is the place; the paper floats over it and never hides it for long. It rejects the travel-app card feed where every stop is an equal tile, and it replaces the earlier frosted-glass look: surfaces are opaque printed paper, not blur.",
+    "keyCharacteristics": [
+      "Sky band (indigo to dusk peach) at the top of each screen only, never as a section background.",
+      "Warm paper sheets with hairline rules between rows; shadows only on things floating over the map.",
+      "One vermilion, spent on seals and the single primary action per screen.",
+      "Seals are the only stop markers: ink outline (upcoming), vermilion outline upright (next), filled vermilion rotated -6deg (done).",
+      "Two families: Shippori Mincho B1 for titles and numerals of place, Zen Kaku Gothic New for everything else, tabular figures throughout.",
+      "Light and dark follow the phone; dark is a night print (indigo-black paper, cream ink, brighter vermilion)."
+    ],
+    "rules": [
+      {
+        "name": "The One Vermilion Rule",
+        "body": "Vermilion marks seals, the route and the single primary action on a screen, nothing else: no vermilion icons, headings, borders, badges or decoration. If a screen has two vermilion buttons, one of them is wrong.",
+        "section": "colors"
+      },
+      {
+        "name": "The Sky-Only-At-The-Top Rule",
+        "body": "The bokashi gradient lives in the top band of each screen (236px Today, 200px Trip, 190px Explore, 300px laptop stage) and nowhere else.",
+        "section": "colors"
+      },
+      {
+        "name": "The Gothic Numeral Rule",
+        "body": "Seal numerals are always Zen Kaku Gothic New bold with lining figures. Mincho numerals are old-style and sit off-centre in a square.",
+        "section": "typography"
+      },
+      {
+        "name": "The Title-Stands-Alone Rule",
+        "body": "Nothing sits above a title: no eyebrow, kicker or small-caps label. Context (day count, progress, city) goes in a meta line under the title.",
+        "section": "typography"
+      },
+      {
+        "name": "The Hairline Rule",
+        "body": "Rows are separated by a 1px Rule line, never by shadows or by turning each stop into its own card. Only the Next block, form groups and the free-time slot are contained.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** use the three seal states exactly: ink outline upcoming, vermilion outline upright next (one per day), filled vermilion rotated -6deg done.",
+      "**Do** keep vermilion (#c8361d / dark #e0583d) for seals, the route and one primary action per screen.",
+      "**Do** separate rows with 1px Rule (#e6e0d4 / dark #2b3344) hairlines.",
+      "**Do** put the place, title, Next block with leave-by time and Directions in the first viewport of Today.",
+      "**Do** preview every schedule change (\"Your day after this\") before the user commits with one primary button.",
+      "**Do** keep the five tabs Today, Trip, Explore, Quests, Money, with everything else behind \"…\" on Trip.",
+      "**Do** set every surface from tokens in both light and dark (dark follows the phone via `light-dark()` or `prefers-color-scheme`).",
+      "**Do** keep tap targets at 44px or more (buttons 44px, form rows 48px, tabs 62px wide).",
+      "**Do** give icon-only buttons an aria-label and respect reduced motion."
+    ],
+    "donts": [
+      "**Don't** put an eyebrow, kicker or small label above any title.",
+      "**Don't** use vermilion for icons, headings, decorative borders or a second button.",
+      "**Don't** turn each stop into a shadowed card; only the Next block is a contained card.",
+      "**Don't** set seal numerals in Mincho.",
+      "**Don't** use backdrop blur or frosted glass for sheets or the tab bar; surfaces are opaque paper.",
+      "**Don't** run the sky gradient anywhere below the top band.",
+      "**Don't** add a sixth tab or more vermilion to make something feel important.",
+      "**Don't** lighten Ink 3 below #666d7e; it is read outdoors."
+    ]
+  }
+}
