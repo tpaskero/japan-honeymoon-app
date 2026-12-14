@@ -16,7 +16,7 @@ test('trip active window', () => {
 });
 
 test('default tab', () => {
-  expect(defaultTab(new Date('2026-12-14T12:00:00-07:00'))).toBe('/plan');
+  expect(defaultTab(new Date('2026-12-14T12:00:00-07:00'))).toBe('/trip');
   expect(defaultTab(new Date('2027-12-15T09:00:00+09:00'))).toBe('/today');
 });
 

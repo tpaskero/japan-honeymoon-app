@@ -1,24 +1,34 @@
 'use client';
 import { Fragment, useEffect, useOptimistic, useRef, useState, useTransition } from 'react';
 import { useRouter } from 'next/navigation';
-import { saveStop, deleteStop, moveStop, setStopDone } from '@/app/(app)/plan/actions';
+import { saveStop, deleteStop, moveStop, setStopDone, applyLate } from '@/app/(app)/trip/actions';
 import { headline } from './headline';
 import { PlaceCard } from './PlaceCard';
 import { TravelChip } from './TravelChip';
+import { Seal } from '@/components/print/Seal';
+import { Icon } from '@/components/print/Icon';
 import { hasGoogleMaps } from '@/lib/maps/config';
 import { directionsUrl } from '@/lib/maps/links';
 import { selectStop, setFocus } from '@/lib/maps/focus';
-import s from './DayBoard.module.css';
+import { sealStates, shortTime } from '@/lib/plan/print';
+import { pushRest, skipNext, pushWarning } from '@/lib/plan/late';
+import s from './StopList.module.css';
 
 export type StopView = { id: string; title: string; notes: string | null; start_time: string | null; label: string | null; done_at: string | null; map_query: string | null };
+type Change = { id: string; done?: boolean; dir?: -1 | 1; remove?: boolean };
+type Mode = 'trip' | 'today';
 
-export function StopList({ dayId, city, stops }: { dayId: string; city: string; stops: StopView[] }) {
+const doneAt = (iso: string) => new Date(iso).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', timeZone: 'Asia/Tokyo' }).replace(/\s?[AP]M$/, '');
+
+export function StopList({ dayId, city, stops, mode = 'trip' }: { dayId: string; city: string; stops: StopView[]; mode?: Mode }) {
   const router = useRouter();
   const [pending, start] = useTransition();
   const [editing, setEditing] = useState<StopView | 'new' | null>(null);
+  const [late, setLate] = useState(false);
   const [error, setError] = useState('');
   const sheet = useRef<HTMLDialogElement>(null);
-  const [view, setView] = useOptimistic(stops, (cur, change: { id: string; done?: boolean; dir?: -1 | 1; remove?: boolean }) => {
+  const lateSheet = useRef<HTMLDialogElement>(null);
+  const [view, setView] = useOptimistic(stops, (cur, change: Change) => {
     if (change.remove) return cur.filter((x) => x.id !== change.id);
     if (change.dir) {
       const i = cur.findIndex((x) => x.id === change.id);
@@ -30,8 +40,11 @@ export function StopList({ dayId, city, stops }: { dayId: string; city: string; 
     }
     return cur.map((x) => (x.id === change.id ? { ...x, done_at: change.done ? new Date().toISOString() : null } : x));
   });
+  const seals = sealStates(view);
+  const nextIdx = seals.indexOf('next');
+  const next = nextIdx >= 0 ? view[nextIdx] : null;
 
-  const run = (fn: () => Promise<{ ok: boolean; error?: string }>, optimistic?: Parameters<typeof setView>[0], after?: () => void) =>
+  const run = (fn: () => Promise<{ ok: boolean; error?: string }>, optimistic?: Change, after?: () => void) =>
     start(async () => {
       if (optimistic) setView(optimistic);
       const r = await fn();
@@ -52,57 +65,86 @@ export function StopList({ dayId, city, stops }: { dayId: string; city: string; 
 
   const open = (st: StopView | 'new') => {
     setError('');
-    selectStop(st === 'new' ? null : st.id);
     setEditing(st);
+    selectStop(st === 'new' ? null : st.id);
     sheet.current?.showModal();
   };
   const close = () => {
     sheet.current?.close();
     setEditing(null);
   };
-
   const cur = editing && editing !== 'new' ? editing : null;
+  const curIdx = cur ? view.findIndex((x) => x.id === cur.id) : -1;
+  const toggle = (st: StopView) => run(() => setStopDone(st.id, !st.done_at), { id: st.id, done: !st.done_at });
+
+  const prevQuery = (i: number) => view.slice(0, i).findLast((x) => x.map_query)?.map_query ?? null;
+
+  const row = (st: StopView, i: number) => {
+    const { head, rest } = headline(st.title, st.notes);
+    const state = seals[i];
+    const prev = prevQuery(i);
+    return (
+      <Fragment key={st.id}>
+        {mode === 'trip' && prev && st.map_query && prev !== st.map_query && (
+          <li className={s.leg}><TravelChip from={prev} to={st.map_query} city={city} live={hasGoogleMaps} /></li>
+        )}
+        <li className={s.row} data-state={state}>
+          <span className={s.time}>{shortTime(st.start_time) || st.label || ''}</span>
+          <button className={s.sealBtn} onClick={() => toggle(st)} aria-pressed={state === 'done'}
+            aria-label={state === 'done' ? `Mark “${head}” not done` : `Mark “${head}” done`}>
+            <Seal n={i + 1} state={state} />
+          </button>
+          <button className={s.body} onClick={() => open(st)} aria-label={`Edit ${head}`}>
+            <span className={s.title}>{head}</span>
+            {rest && <span className={s.sub}>{rest}</span>}
+          </button>
+        </li>
+      </Fragment>
+    );
+  };
 
   return (
     <>
-      <ol className={s.stops}>
-        {view.map((st, i) => {
-          const { head, rest } = headline(st.title, st.notes);
-          const done = Boolean(st.done_at);
-          const prev = view.slice(0, i).findLast((x) => x.map_query)?.map_query;
-          return (
-            <Fragment key={st.id}>
-            {prev && st.map_query && prev !== st.map_query && (
-              <li className={s.hop}><TravelChip from={prev} to={st.map_query} city={city} live={hasGoogleMaps} /></li>
-            )}
-            <li className={s.stop} data-done={done || undefined}>
-              <button className={s.check} aria-label={done ? `Mark “${st.title}” not done` : `Mark “${st.title}” done`} aria-pressed={done}
-                onClick={() => run(() => setStopDone(st.id, !done), { id: st.id, done: !done })}>
-                {done ? '✓' : ''}
-              </button>
-              <button className={s.stopBody} onClick={() => open(st)} aria-label={`Edit ${st.title}`}>
-                <span className={s.time}>{st.start_time ?? st.label ?? ''}</span>
-                <span className={s.stopTitle}>{head}</span>
-                {rest && <span className={s.notes}>{rest}</span>}
-              </button>
-              <div className={s.side}>
-                {st.map_query && <a className={s.iconBtn} href={directionsUrl(st.map_query)} target="_blank" rel="noreferrer" aria-label={`Directions to ${st.map_query}`}>↗</a>}
-                <button className={s.iconBtn} disabled={i === 0 || pending} aria-label="Move up" onClick={() => run(() => moveStop(st.id, dayId, -1), { id: st.id, dir: -1 })}>↑</button>
-                <button className={s.iconBtn} disabled={i === view.length - 1 || pending} aria-label="Move down" onClick={() => run(() => moveStop(st.id, dayId, 1), { id: st.id, dir: 1 })}>↓</button>
-              </div>
+      {mode === 'today' && next && (
+        <div className={s.next}>
+          <div className={s.nextTop}>
+            <button className={s.sealBtn} onClick={() => toggle(next)} aria-label={`Mark “${next.title}” done`}><Seal n={nextIdx + 1} state="next" size="lg" /></button>
+            <button className={s.body} onClick={() => open(next)} aria-label={`Edit ${next.title}`}>
+              <span className={s.nextName}>{headline(next.title, next.notes).head}</span>
+              <span className={s.leave}>{next.start_time ? <>Starts {shortTime(next.start_time)}</> : next.label ?? 'Next up'}</span>
+            </button>
+          </div>
+          {prevQuery(nextIdx) && next.map_query && prevQuery(nextIdx) !== next.map_query && (
+            <div className={s.how}><TravelChip from={prevQuery(nextIdx)!} to={next.map_query} city={city} live={hasGoogleMaps} /></div>
+          )}
+          <div className={s.acts}>
+            <a className={s.primary} href={directionsUrl(next.map_query ?? next.title)} target="_blank" rel="noreferrer"><Icon name="nav" size={17} />Directions</a>
+            <button className={s.line} onClick={() => { setLate(true); lateSheet.current?.showModal(); }}><Icon name="clock" size={17} />Running late</button>
+          </div>
+        </div>
+      )}
+      {mode === 'today' && view.some((x) => x.done_at) && (
+        <ul className={s.doneList}>
+          {view.map((st, i) => st.done_at && (
+            <li key={st.id} className={s.doneLine}>
+              <span className={s.time}>{shortTime(st.start_time) || st.label || ''}</span>
+              <button className={s.sealBtn} onClick={() => toggle(st)} aria-label={`Mark “${st.title}” not done`}><Seal n={i + 1} state="done" size="sm" /></button>
+              <span className={s.doneText}>{headline(st.title, st.notes).head} · done {doneAt(st.done_at)}</span>
             </li>
-            </Fragment>
-          );
-        })}
+          ))}
+        </ul>
+      )}
+      <ol className={s.list}>
+        {view.map((st, i) => (mode === 'today' && (st.done_at || i === nextIdx) ? null : row(st, i)))}
       </ol>
-      <button className={s.add} onClick={() => open('new')}>＋ Add a stop</button>
+      {mode === 'today' && !next && view.length > 0 && <p className={s.allDone}>Every stop today is stamped. Nice work.</p>}
+      <button className={s.add} onClick={() => open('new')}><Icon name="plus" size={16} />Add stop</button>
       {error && !editing && <p role="alert" className={s.error}>{error}</p>}
 
       <dialog ref={sheet} className={s.sheet} onClose={() => setEditing(null)} onClick={(e) => e.target === sheet.current && close()}>
         {editing && (
           <form
             key={cur?.id ?? 'new'}
-            className={s.form}
             onSubmit={(e) => {
               e.preventDefault();
               const f = new FormData(e.currentTarget);
@@ -110,34 +152,105 @@ export function StopList({ dayId, city, stops }: { dayId: string; city: string; 
               run(() => saveStop(cur?.id ?? null, dayId, input), undefined, close);
             }}
           >
-            <h2 className={s.sheetTitle}>{cur ? 'Edit stop' : 'New stop'}</h2>
-            <label className={s.label}>Time <span className={s.hint}>like 9:30, 7pm, or a word like Dinner</span>
-              <input name="time" className={s.input} defaultValue={cur?.start_time ?? cur?.label ?? ''} autoComplete="off" />
-            </label>
-            <label className={s.label}>What
-              <input name="title" className={s.input} defaultValue={cur?.title ?? ''} required autoFocus={!cur} />
-            </label>
-            <label className={s.label}>Notes
-              <textarea name="notes" className={s.textarea} rows={5} defaultValue={cur?.notes ?? ''} />
-            </label>
-            {hasGoogleMaps && cur?.map_query && <PlaceCard query={cur.map_query} city={city} />}
-            {error && <p role="alert" className={s.error}>{error}</p>}
-            <div className={s.row}>
+            <div className={s.bar}>
+              <button type="button" className={s.textBtn} onClick={close}>Cancel</button>
+              <h2 className={s.barTitle}>{cur ? 'Edit stop' : 'New stop'}</h2>
+              <button className={s.textBtnBold} disabled={pending}>{pending ? 'Saving…' : 'Done'}</button>
+            </div>
+            <div className={s.sheetBody}>
               {cur && (
-                <button type="button" className={s.danger} disabled={pending}
-                  onClick={() => confirmDelete(cur) && run(() => deleteStop(cur.id), { id: cur.id, remove: true }, close)}>Delete</button>
+                <div className={s.stopHead}>
+                  <Seal n={curIdx + 1} state={seals[curIdx] ?? 'upcoming'} size="lg" />
+                  <p className={s.stopName}>{headline(cur.title, cur.notes).head}</p>
+                </div>
               )}
-              <span className={s.grow} />
-              <button type="button" className={s.ghost} onClick={close}>Cancel</button>
-              <button className={s.primary} disabled={pending}>{pending ? 'Saving…' : 'Save'}</button>
+              <div className={s.group}>
+                <label className={s.field}><span>What</span>
+                  <input name="title" defaultValue={cur?.title ?? ''} required autoFocus={!cur} placeholder="Place or plan" />
+                </label>
+                <label className={s.field}><span>Starts</span>
+                  <input name="time" defaultValue={cur?.start_time ?? cur?.label ?? ''} autoComplete="off" placeholder="9:30, 7pm or Dinner" />
+                </label>
+                <label className={s.field} data-multi><span>Notes</span>
+                  <textarea name="notes" rows={4} defaultValue={cur?.notes ?? ''} />
+                </label>
+              </div>
+              <p className={s.caption}>Changes save for both of you.</p>
+              {hasGoogleMaps && cur?.map_query && <PlaceCard query={cur.map_query} city={city} />}
+              {error && <p role="alert" className={s.error}>{error}</p>}
+              {cur && (
+                <div className={s.group}>
+                  <button type="button" className={s.action} disabled={curIdx <= 0 || pending}
+                    onClick={() => run(() => moveStop(cur.id, dayId, -1), { id: cur.id, dir: -1 }, close)}>Move earlier</button>
+                  <button type="button" className={s.action} disabled={curIdx >= view.length - 1 || pending}
+                    onClick={() => run(() => moveStop(cur.id, dayId, 1), { id: cur.id, dir: 1 }, close)}>Move later</button>
+                  <button type="button" className={s.danger} disabled={pending}
+                    onClick={() => window.confirm(`Remove “${cur.title}” from this day?`) && run(() => deleteStop(cur.id), { id: cur.id, remove: true }, close)}>Remove from this day</button>
+                </div>
+              )}
             </div>
           </form>
         )}
+      </dialog>
+
+      <dialog ref={lateSheet} className={s.sheet} onClose={() => setLate(false)} onClick={(e) => e.target === lateSheet.current && lateSheet.current?.close()}>
+        {late && <RunningLate stops={view} pending={pending} onCancel={() => lateSheet.current?.close()}
+          onApply={(change) => run(() => applyLate(dayId, change), undefined, () => lateSheet.current?.close())} />}
       </dialog>
     </>
   );
 }
 
-function confirmDelete(st: StopView) {
-  return window.confirm(`Delete “${st.title}”?`);
+const AMOUNTS = [15, 30, 45, 60] as const;
+
+function RunningLate({ stops, pending, onCancel, onApply }: {
+  stops: StopView[]; pending: boolean; onCancel: () => void; onApply: (c: { kind: 'push'; minutes: number } | { kind: 'skip' }) => void;
+}) {
+  const [mins, setMins] = useState<number>(30);
+  const [pick, setPick] = useState<'push' | 'skip'>('push');
+  const skip = skipNext(stops);
+  const preview = pick === 'push' ? pushRest(stops, mins) : skip.rest;
+  const warn = pick === 'push' ? pushWarning(stops, mins) : null;
+  const nextName = skip.skipped ? headline(skip.skipped.title, null).head : null;
+  return (
+    <form onSubmit={(e) => { e.preventDefault(); onApply(pick === 'push' ? { kind: 'push', minutes: mins } : { kind: 'skip' }); }}>
+      <div className={s.bar}>
+        <button type="button" className={s.textBtn} onClick={onCancel}>Cancel</button>
+        <h2 className={s.barTitle}>Running late</h2>
+        <span />
+      </div>
+      <div className={s.sheetBody}>
+        <div className={s.segmented} role="radiogroup" aria-label="How late">
+          {AMOUNTS.map((m) => (
+            <button key={m} type="button" role="radio" aria-checked={mins === m} onClick={() => { setMins(m); setPick('push'); }}>
+              {m === 60 ? '1 hour' : `${m} min`}
+            </button>
+          ))}
+        </div>
+        <div className={s.options} role="radiogroup" aria-label="What to do">
+          <button type="button" role="radio" aria-checked={pick === 'push'} className={s.option} onClick={() => setPick('push')}>
+            <span className={s.radio} /><span><b>Push everything {mins === 60 ? '1 hour' : `${mins} min`}</b><small>Every stop left today moves later by the same amount.</small></span>
+          </button>
+          {nextName && (
+            <button type="button" role="radio" aria-checked={pick === 'skip'} className={s.option} onClick={() => setPick('skip')}>
+              <span className={s.radio} /><span><b>Skip {nextName} today</b><small>Moves it to tomorrow as an idea. Everything else keeps its time.</small></span>
+            </button>
+          )}
+        </div>
+        {warn && <p className={s.warn}>{warn}</p>}
+        <h3 className={s.previewHead}>Your day after this</h3>
+        <ul className={s.preview}>
+          {preview.length === 0 && <li className={s.sub}>Nothing else is planned today.</li>}
+          {preview.map((p, i) => (
+            <li key={p.id}>
+              <span className={s.times}>{p.from && p.from !== p.to && <s>{shortTime(p.from)}</s>}<b>{shortTime(p.to) || '—'}</b></span>
+              <Seal n={i + 1} state={i === 0 ? 'next' : 'upcoming'} size="sm" />
+              <span>{headline(p.title, null).head}</span>
+            </li>
+          ))}
+        </ul>
+        <button className={s.cta} disabled={pending || (pick === 'skip' && !skip.skipped)}>{pending ? 'Updating…' : 'Update today'}</button>
+      </div>
+    </form>
+  );
 }

@@ -1,3 +1,6 @@
-.shell{min-height:100dvh;position:relative}
-.map{position:fixed;inset:0;z-index:0;background:light-dark(#ece7df,#14171d)}
-.content{position:relative;z-index:1;padding:max(16px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) 120px max(16px,env(safe-area-inset-left));max-width:1240px;margin:0 auto}
+.shell{min-height:100dvh;position:relative;--gut:20px}
+/* The live map sits behind every tab; only its top half shows between the sky band and the paper sheet. */
+.map{position:fixed;inset:0 0 auto 0;height:58dvh;z-index:0;background:var(--paper);filter:saturate(.85) sepia(.08)}
+.content{position:relative;z-index:1;padding:0 var(--gut);max-width:600px;margin:0 auto}
+/* Paper fade behind the floating tab bar. */
+.shell::after{content:"";position:fixed;left:0;right:0;bottom:0;height:130px;z-index:5;pointer-events:none;background:linear-gradient(180deg,transparent,var(--paper) 50%)}

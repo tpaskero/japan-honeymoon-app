@@ -1,6 +1,7 @@
 'use server';
 import { createServerClient } from '@/lib/supabase/server';
 import { parseStopInput, moveInOrder, insertIndex, type StopInput } from '@/lib/plan/stopInput';
+import { pushRest, skipNext, type LateStop } from '@/lib/plan/late';
 
 type Result = { ok: true } | { ok: false; error: string };
 const UUID = /^[0-9a-f-]{36}$/i;
@@ -61,4 +62,32 @@ export async function setStopDone(id: string, done: boolean): Promise<Result> {
   const c = await db();
   const { error } = await c.from('stops').update({ done_at: done ? new Date().toISOString() : null }).eq('id', id);
   return error ? { ok: false, error: 'Couldn’t save. Check your connection.' } : { ok: true };
+}
+
+/** Running late: push every stop that isn't done later, or move the next stop to the following day's ideas. */
+export async function applyLate(dayId: string, change: { kind: 'push'; minutes: number } | { kind: 'skip' }): Promise<Result> {
+  if (!UUID.test(dayId)) return { ok: false, error: 'Something went wrong.' };
+  if (change.kind === 'push' && ![15, 30, 45, 60].includes(change.minutes)) return { ok: false, error: 'Something went wrong.' };
+  const c = await db();
+  const { data, error } = await c.from('stops').select('id, title, start_time, done_at, position').eq('day_id', dayId).order('position');
+  if (error) return { ok: false, error: 'Couldn’t load the day. Check your connection.' };
+  const stops = data as (LateStop & { position: number })[];
+  if (change.kind === 'push') {
+    const moves = pushRest(stops, change.minutes).filter((p) => p.to && p.to !== p.from);
+    const results = await Promise.all(moves.map((p) => c.from('stops').update({ start_time: p.to, user_edited: true }).eq('id', p.id)));
+    return results.some((r) => r.error) ? { ok: false, error: 'Some times didn’t save. Check your connection.' } : { ok: true };
+  }
+  const { skipped } = skipNext(stops);
+  if (!skipped) return { ok: true };
+  const { data: day } = await c.from('days').select('date').eq('id', dayId).single();
+  const { data: next } = day ? await c.from('days').select('id').gt('date', day.date).order('date').limit(1).maybeSingle() : { data: null };
+  if (!next) {
+    const { error: e } = await c.from('stops').delete().eq('id', skipped.id);
+    return e ? { ok: false, error: 'Couldn’t skip it. Check your connection.' } : { ok: true };
+  }
+  const end = (await dayStops(c, next.id)).length;
+  const { error: e } = await c.from('stops').update({ day_id: next.id, position: end, start_time: null, label: 'Idea', user_edited: true }).eq('id', skipped.id);
+  if (e) return { ok: false, error: 'Couldn’t move it. Check your connection.' };
+  await renumber(c, stops.filter((s) => s.id !== skipped.id).map((s) => s.id));
+  return { ok: true };
 }

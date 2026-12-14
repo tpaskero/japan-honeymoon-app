@@ -1,0 +1,12 @@
+.travel{display:inline-flex;gap:6px;align-items:center;font-size:12px;color:var(--ink3);text-decoration:none;min-height:28px}
+.travel:hover{color:var(--indigo)}
+.place{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:start;padding:12px;border-radius:14px;background:var(--card);border:1px solid var(--rule);font-size:14px}
+.place a{color:var(--indigo);font-weight:700;text-decoration:none}
+.placePhoto{margin:0;width:112px}
+.placePhoto img{width:112px;height:84px;object-fit:cover;border-radius:10px;display:block}
+.placePhoto figcaption{font-size:11px;color:var(--ink3);margin-top:4px}
+.placeText{display:grid;gap:4px;min-width:0}
+.placeRow{display:flex;gap:10px;flex-wrap:wrap}
+.placeMuted{color:var(--ink3);font-size:12px}
+.open{color:var(--moss);font-weight:700}
+.closed{color:var(--ver-ink);font-weight:700}

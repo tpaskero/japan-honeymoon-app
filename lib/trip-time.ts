@@ -14,8 +14,8 @@ export function isTripActive(now: Date): boolean {
   return t >= START && t < END;
 }
 
-export function defaultTab(now: Date): '/today' | '/plan' {
-  return isTripActive(now) ? '/today' : '/plan';
+export function defaultTab(now: Date): '/today' | '/trip' {
+  return isTripActive(now) ? '/today' : '/trip';
 }
 
 /** Stop times are stored as Japan wall-clock HH:MM and shown as-is, never converted. */

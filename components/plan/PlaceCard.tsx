@@ -2,7 +2,7 @@
 import { useEffect, useState } from 'react';
 import { locate, placeInfo, type PlaceInfo } from '@/lib/maps/google';
 import { placeUrl } from '@/lib/maps/links';
-import s from './DayBoard.module.css';
+import s from './travel.module.css';
 
 /** Live Google info for a stop: open now, today's hours, rating and a photo. Fetched fresh each time. */
 export function PlaceCard({ query, city }: { query: string; city: string }) {

@@ -3,7 +3,8 @@ import { useEffect, useState } from 'react';
 import { locate, travel, type Leg } from '@/lib/maps/google';
 import { directionsUrl } from '@/lib/maps/links';
 import { minutesLabel } from '@/lib/maps/travel';
-import s from './DayBoard.module.css';
+import { Icon } from '@/components/print/Icon';
+import s from './travel.module.css';
 
 /** The hop between two stops: how long it takes and which lines, tapping opens Google Maps directions. */
 export function TravelChip({ from, to, city, live }: { from: string; to: string; city: string; live: boolean }) {
@@ -22,12 +23,13 @@ export function TravelChip({ from, to, city, live }: { from: string; to: string;
     };
   }, [from, to, city, live]);
 
+  if (!live) return null;
   const mode = leg?.mode === 'WALKING' ? 'walking' : 'transit';
   const time = leg ? leg.text ?? minutesLabel(leg.ms) : '';
-  const label = leg ? `${leg.mode === 'WALKING' ? '🚶' : '🚇'} ${time}${leg.lines.length ? ` · ${leg.lines.slice(0, 3).join(' → ')}` : ''}` : 'Directions';
+  const label = leg ? `${leg.lines.length ? `${leg.lines.slice(0, 3).join(' → ')} · ` : leg.mode === 'WALKING' ? 'Walk ' : ''}${time}` : 'Directions';
   return (
-    <a className={s.travel} href={directionsUrl(to, { from, mode })} target="_blank" rel="noreferrer" aria-label={`${label} from ${from} to ${to}, open in Google Maps`}>
-      {label} ↗
+    <a className={s.travel} href={directionsUrl(to, { from, mode })} target="_blank" rel="noreferrer" aria-label={`${label}, from ${from} to ${to}. Opens Google Maps`}>
+      <Icon name={leg?.mode === 'WALKING' ? 'walk' : 'train'} size={14} />{label}
     </a>
   );
 }

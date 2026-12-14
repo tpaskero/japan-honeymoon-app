@@ -1,11 +1,23 @@
+/* Modern Woodblock tokens (DESIGN.md). Light and dark follow the phone. */
 :root{color-scheme:light dark;
---bg:light-dark(#f5f5f7,#000);--ink:light-dark(#1d1d1f,#f5f5f7);--mute:light-dark(#6e6e73,#a1a1a6);
---card:light-dark(#fff,#1c1c1e);--line:light-dark(#e5e5ea,#2c2c2e);--fill:light-dark(#f2f2f7,#2c2c2e);
---accent:light-dark(#e5402b,#ff5a45);--blue:light-dark(#0071e3,#2997ff);--pink:light-dark(#ff2d55,#ff375f);--green:light-dark(#28a745,#30d158);--gold:#ffb800}
+--ink:light-dark(#16213a,#ece6da);--ink2:light-dark(#4c5568,#b5b0a6);--ink3:light-dark(#666d7e,#9a968e);
+--paper:light-dark(#f7f4ee,#121722);--card:light-dark(#fffdf9,#1a2130);--rule:light-dark(#e6e0d4,#2b3344);
+--fill:light-dark(#ece6da,#252d3d);--dash:light-dark(#cfc6b4,#3a4254);--grab:light-dark(#d8d1c3,#3a4254);--free:light-dark(#fbf8f2,#161c29);
+--indigo:light-dark(#1f3b66,#9db6e0);--indigo-wash:light-dark(#e8ecf3,#24314a);
+--sky1:light-dark(#1c3d6e,#060d1c);--sky2:light-dark(#4f78a8,#13284a);--dusk:light-dark(#e9b7a3,#3d3556);--peach:light-dark(#f6dcc9,#1d2131);
+--ver:light-dark(#c8361d,#e0583d);--ver-ink:light-dark(#a92b15,#f07a5f);--on-ver:#fff8ef;
+--moss:light-dark(#2f6b4a,#7cc49a);--moss-wash:light-dark(#e4efe6,#1f3a2b);--quest:#7a5410;--quest-wash:#f6e7c8;
+--slip:light-dark(#f8f0e2,#efe5d2);--radio-off:#bdb4a2;--scrim:rgba(14,22,40,.42);
+--city-tokyo:#1f3b66;--city-shibu:#2a7f84;--city-kanazawa:#a8741a;--city-kyoto:#6b3a5a;--city-osaka:#b4532a;--city-hakone:#4a6b3a;
+--gothic:var(--font-gothic),"Zen Kaku Gothic New",-apple-system,system-ui,sans-serif;--mincho:var(--font-mincho),"Shippori Mincho B1",serif;
+/* legacy names still used by older pieces */
+--mute:var(--ink2);--accent:var(--ver);--green:var(--moss);--blue:var(--indigo);--line:var(--rule);--bg:var(--paper)}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
-h1,h2,h3{margin:0;line-height:1.05;letter-spacing:-.022em;font-weight:700}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.45 var(--gothic);font-feature-settings:"tnum" 1;-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2,h3{margin:0;line-height:1.15;font-weight:700}
+a{color:inherit}
 button,input,select,textarea{font:inherit;color:inherit}
 input,select,textarea{font-size:16px}
+:focus-visible{outline:2.5px solid var(--indigo);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
