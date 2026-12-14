@@ -61,7 +61,7 @@ export default function GoogleMap3D({ onFail }: { onFail: () => void }) {
         const pin = new Marker3DInteractiveElement({
           position: { lat: at.lat, lng: at.lng, altitude: 0 },
           altitudeMode: 'CLAMP_TO_GROUND',
-          label: `${i + 1}. ${st.title.slice(0, 28)}`,
+          label: `${i + 1} · ${(st.query || st.title).slice(0, 26)}`,
           title: st.title,
           collisionBehavior: 'OPTIONAL_AND_HIDES_LOWER_PRIORITY',
           collisionPriority: st.done ? 0 : 10,

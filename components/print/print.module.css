@@ -20,3 +20,14 @@
 .seal[data-size=sm]{width:26px;height:26px;font-size:13px;border-radius:6px}
 @media (prefers-reduced-motion:no-preference){.seal[data-state=done]{animation:stamp .32s cubic-bezier(.3,1.4,.5,1)}}
 @keyframes stamp{from{transform:rotate(0) scale(1.25)}to{transform:rotate(-6deg) scale(1)}}
+@media (min-width:1000px){
+  .sky{position:fixed;top:64px;left:0;right:440px;height:300px;margin:0;padding:30px 36px 0;z-index:2;pointer-events:none}
+  body:has([data-rail]) .sky{left:300px}
+  .skyActions,.slip{pointer-events:auto}
+  .place{font-size:40px}
+  .skyLine{font-size:15px}
+  .slip{font-size:26px;padding:14px 10px;margin-top:0}
+  .skyText{padding-top:0}
+  .sheet{margin:0 -28px;padding:26px 28px 40px;border-radius:0;box-shadow:none;min-height:0;background:none}
+  .grab{display:none}
+}

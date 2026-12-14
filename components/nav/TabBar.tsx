@@ -19,6 +19,10 @@ export const TABS: readonly { href: TabHref; label: string; icon: keyof typeof I
   { href: '/money', label: 'Money', icon: 'money' },
 ];
 
+export function TabIcon({ name, size = 22 }: { name: keyof typeof I; size?: number }) {
+  return <svg viewBox="0 0 24 24" width={size} height={size} fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{I[name]}</svg>;
+}
+
 export function TabBar({ active }: { active: TabHref | null }) {
   return (
     <nav className={styles.bar} aria-label="Sections">

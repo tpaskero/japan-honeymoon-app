@@ -10,6 +10,16 @@ import p from '@/components/print/print.module.css';
 import s from './DayBoard.module.css';
 
 const LIVE = ['stops', 'days'];
+function groupByStay<T extends { date: string; base: string | null; city: string }>(days: T[]) {
+  const out: { name: string; days: T[] }[] = [];
+  for (const d of days) {
+    const name = d.base && d.base !== d.city && !d.base.includes('→') ? `${d.city} · ${d.base}` : (d.base ?? d.city);
+    if (out.at(-1)?.name === name) out.at(-1)!.days.push(d);
+    else out.push({ name, days: [d] });
+  }
+  return out;
+}
+
 const dow = (iso: string) => new Date(`${iso}T12:00:00Z`).toLocaleDateString('en-US', { weekday: 'short', timeZone: 'UTC' });
 
 /** One day as a print: Trip shows every day's chips and the full route; Today shows the Next block. */
@@ -39,6 +49,19 @@ export async function DayBoard({ searchParams, mode = 'trip' }: { searchParams: 
       ) : (
         <SkyHead place={base.split('→')[0].trim()} line={`${longDate(date)} · Day ${dayNo} of ${days.length}`} slipPlace={base} slipSub={kanjiNumber(night.n)} />
       )}
+      <nav className={s.rail} aria-label="Trip days by place" data-rail>
+        {groupByStay(days).map((g) => (
+          <div key={g.days[0].date}>
+            <p className={s.cityHead}><i style={{ background: cityColor(g.days[0].city) }} />{g.name}</p>
+            {g.days.map((d) => (
+              <Link key={d.date} href={`/${mode}?${mode === 'trip' ? 'day' : 'preview'}=${d.date}`} className={s.railDay} aria-current={d.date === date ? 'date' : undefined} scroll={false}>
+                <span className={s.railNum}>{Number(d.date.slice(8))}</span>
+                <span><b>{d.title}</b><small>{longDate(d.date)}</small></span>
+              </Link>
+            ))}
+          </div>
+        ))}
+      </nav>
       {mode === 'trip' && (
         <nav className={s.chips} aria-label="Trip days">
           {days.map((d) => (

@@ -15,3 +15,20 @@
 .sleep{margin:16px 0 0;font-size:13px;color:var(--ink2)}
 .dayNote{margin:10px 0 0;padding:12px 14px;border-radius:14px;background:var(--free);border:1.5px dashed var(--dash);font-size:14px;color:var(--ink2)}
 .empty{color:var(--ink2)}
+.rail{display:none}
+@media (min-width:1000px){
+  .chips{display:none}
+  .tripSheet{padding-top:26px}
+  .rail{display:block;position:fixed;top:64px;bottom:0;left:0;width:300px;z-index:3;overflow-y:auto;padding:8px 16px 24px;background:var(--paper);border-right:1px solid var(--rule)}
+  .title{font-size:30px}
+}
+.cityHead{display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:700;color:var(--ink2);margin:16px 6px 6px}
+.cityHead i{width:8px;height:8px;border-radius:50%}
+.railDay{display:flex;align-items:center;gap:12px;padding:8px 10px;border-radius:12px;text-decoration:none;color:var(--ink)}
+.railDay:hover{background:var(--fill)}
+.railDay b{display:block;font-size:14.5px;line-height:1.25}
+.railDay small{font-size:12px;color:var(--ink2)}
+.railNum{width:32px;flex:none;text-align:center;font-family:var(--mincho);font-weight:800;font-size:20px;color:var(--ink2);font-variant-numeric:lining-nums}
+.railDay[aria-current]{background:var(--ink);color:var(--card)}
+.railDay[aria-current] small{color:light-dark(#c9cfdb,#4c5568)}
+.railDay[aria-current] .railNum{color:var(--card)}

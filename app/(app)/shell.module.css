@@ -4,3 +4,9 @@
 .content{position:relative;z-index:1;padding:0 var(--gut);max-width:600px;margin:0 auto}
 /* Paper fade behind the floating tab bar. */
 .shell::after{content:"";position:fixed;left:0;right:0;bottom:0;height:130px;z-index:5;pointer-events:none;background:linear-gradient(180deg,transparent,var(--paper) 50%)}
+@media (min-width:1000px){
+  .map{inset:64px 440px 0 0;height:auto}
+  .shell:has([data-rail]) .map{left:300px}
+  .content{position:fixed;top:64px;right:0;bottom:0;width:440px;max-width:none;margin:0;padding:0 28px;overflow-y:auto;background:var(--paper);border-left:1px solid var(--rule);z-index:2}
+  .shell::after{display:none}
+}
