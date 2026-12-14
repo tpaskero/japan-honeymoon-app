@@ -2,6 +2,7 @@
 import { createServerClient } from '@/lib/supabase/server';
 import { parseStopInput, moveInOrder, insertIndex, type StopInput } from '@/lib/plan/stopInput';
 import { pushRest, skipNext, type LateStop } from '@/lib/plan/late';
+import { KINDS } from '@/lib/plan/kinds';
 
 type Result = { ok: true } | { ok: false; error: string };
 const UUID = /^[0-9a-f-]{36}$/i;
@@ -27,14 +28,17 @@ export async function saveStop(id: string | null, dayId: string, input: StopInpu
   if (!UUID.test(dayId) || (id && !UUID.test(id))) return { ok: false, error: 'Something went wrong. Reload and try again.' };
   const parsed = parseStopInput({ title: String(input.title ?? ''), time: String(input.time ?? ''), notes: String(input.notes ?? '') });
   if (!parsed.ok) return parsed;
+  const extra: { kind?: string | null; map_query?: string | null } = {};
+  if (input.kind !== undefined) extra.kind = (KINDS as readonly string[]).includes(String(input.kind)) ? String(input.kind) : null;
+  if (input.place !== undefined) extra.map_query = String(input.place).trim().slice(0, 200) || (id ? null : parsed.fields.title.slice(0, 200));
   const c = await db();
   if (id) {
-    const { error } = await c.from('stops').update({ ...parsed.fields, user_edited: true }).eq('id', id);
+    const { error } = await c.from('stops').update({ ...parsed.fields, ...extra, user_edited: true }).eq('id', id);
     return error ? { ok: false, error: 'Couldn’t save. Check your connection.' } : { ok: true };
   }
   const stops = await dayStops(c, dayId);
   const at = insertIndex(stops, parsed.fields.start_time);
-  const { data, error } = await c.from('stops').insert({ ...parsed.fields, day_id: dayId, position: at, user_edited: true }).select('id').single();
+  const { data, error } = await c.from('stops').insert({ ...parsed.fields, ...extra, day_id: dayId, position: at, user_edited: true }).select('id').single();
   if (error) return { ok: false, error: 'Couldn’t add it. Check your connection.' };
   const ids = stops.map((s) => s.id);
   ids.splice(at, 0, data.id);

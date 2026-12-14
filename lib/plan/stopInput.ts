@@ -1,4 +1,4 @@
-export type StopInput = { title: string; time: string; notes: string };
+export type StopInput = { title: string; time: string; notes: string; kind?: string; place?: string };
 export type StopFields = { title: string; start_time: string | null; label: string | null; notes: string | null };
 
 /** Turns what was typed in the edit sheet into database fields. "9:30", "09:30" → time; "Dinner" → label. */

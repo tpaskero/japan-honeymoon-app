@@ -2,8 +2,8 @@
 import { useSyncExternalStore } from 'react';
 
 /** What the map should show: the open day's city and stops, and which stop is picked. Shared between the plan and the map behind it. */
-export type FocusStop = { id: string; title: string; query: string; done: boolean };
-export type Focus = { city: string; stops: FocusStop[]; selected: string | null };
+export type FocusStop = { id: string; title: string; query: string; done: boolean; kind?: string | null };
+export type Focus = { city: string; stops: FocusStop[]; selected: string | null; selectedBy?: 'map' | 'list' };
 
 let current: Focus | null = null;
 const subs = new Set<() => void>();
@@ -15,9 +15,9 @@ export function setFocus(next: Omit<Focus, 'selected'> & { selected?: string | n
   emit();
 }
 
-export function selectStop(id: string | null) {
-  if (!current || current.selected === id) return;
-  current = { ...current, selected: id };
+export function selectStop(id: string | null, by: 'map' | 'list' = 'list') {
+  if (!current || (current.selected === id && current.selectedBy === by)) return;
+  current = { ...current, selected: id, selectedBy: by };
   emit();
 }
 
@@ -27,3 +27,13 @@ const subscribe = (f: () => void) => {
 };
 
 export const useFocus = () => useSyncExternalStore(subscribe, () => current, () => null);
+
+/** "Play the day": the map flies stop to stop along the route. */
+let plays = 0;
+const playSubs = new Set<() => void>();
+export function playDay() {
+  plays++;
+  playSubs.forEach((f) => f());
+}
+export const usePlays = () =>
+  useSyncExternalStore((f) => (playSubs.add(f), () => void playSubs.delete(f)), () => plays, () => 0);

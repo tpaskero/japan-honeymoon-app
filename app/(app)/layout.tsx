@@ -8,7 +8,7 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
   return (
     <div className={styles.shell}>
       <TopBar />
-      <div className={styles.map} aria-hidden="true"><MapBackground /></div>
+      <div className={styles.map} role="region" aria-label="Map"><MapBackground /></div>
       <main className={styles.content}>{children}</main>
       <ActiveTabBar />
       <OfflineReady />

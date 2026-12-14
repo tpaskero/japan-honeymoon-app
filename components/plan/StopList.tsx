@@ -4,17 +4,20 @@ import { useRouter } from 'next/navigation';
 import { saveStop, deleteStop, moveStop, setStopDone, applyLate } from '@/app/(app)/trip/actions';
 import { headline } from './headline';
 import { PlaceCard } from './PlaceCard';
+import { KindTag } from './KindTag';
+import { SwapList } from './SwapList';
+import { KINDS, KIND_INFO, kindOf } from '@/lib/plan/kinds';
 import { TravelChip } from './TravelChip';
 import { Seal } from '@/components/print/Seal';
 import { Icon } from '@/components/print/Icon';
 import { hasGoogleMaps } from '@/lib/maps/config';
 import { directionsUrl } from '@/lib/maps/links';
-import { selectStop, setFocus } from '@/lib/maps/focus';
+import { selectStop, setFocus, useFocus } from '@/lib/maps/focus';
 import { sealStates, shortTime } from '@/lib/plan/print';
 import { pushRest, skipNext, pushWarning } from '@/lib/plan/late';
 import s from './StopList.module.css';
 
-export type StopView = { id: string; title: string; notes: string | null; start_time: string | null; label: string | null; done_at: string | null; map_query: string | null };
+export type StopView = { id: string; title: string; notes: string | null; start_time: string | null; label: string | null; done_at: string | null; map_query: string | null; kind?: string | null };
 type Change = { id: string; done?: boolean; dir?: -1 | 1; remove?: boolean };
 type Mode = 'trip' | 'today';
 
@@ -57,11 +60,18 @@ export function StopList({ dayId, city, stops, mode = 'trip' }: { dayId: string;
     });
 
   // Tell the map behind the plan which stops to pin.
-  const focusKey = view.map((x) => `${x.id}|${x.title}|${x.map_query}|${Boolean(x.done_at)}`).join(',');
+  const focusKey = view.map((x) => `${x.id}|${x.title}|${x.map_query}|${Boolean(x.done_at)}|${x.kind}`).join(',');
   useEffect(() => {
-    setFocus({ city, stops: view.map((x) => ({ id: x.id, title: x.title, query: x.map_query ?? '', done: Boolean(x.done_at) })) });
+    setFocus({ city, stops: view.map((x) => ({ id: x.id, title: x.title, query: x.map_query ?? '', done: Boolean(x.done_at), kind: kindOf(x) })) });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [city, focusKey]);
+
+  // A tapped map pin scrolls its stop into view and marks it.
+  const focus = useFocus();
+  const picked = focus?.selectedBy === 'map' ? focus.selected : null;
+  useEffect(() => {
+    if (picked) document.querySelector(`[data-stop="${picked}"]`)?.scrollIntoView({ block: 'center', behavior: 'smooth' });
+  }, [picked]);
 
   const open = (st: StopView | 'new') => {
     setError('');
@@ -88,7 +98,7 @@ export function StopList({ dayId, city, stops, mode = 'trip' }: { dayId: string;
         {mode === 'trip' && prev && st.map_query && prev !== st.map_query && (
           <li className={s.leg}><TravelChip from={prev} to={st.map_query} city={city} live={hasGoogleMaps} /></li>
         )}
-        <li className={s.row} data-state={state}>
+        <li className={s.row} data-state={state} data-stop={st.id} data-picked={picked === st.id || undefined}>
           <span className={s.time}>{shortTime(st.start_time) || st.label || ''}</span>
           <button className={s.sealBtn} onClick={() => toggle(st)} aria-pressed={state === 'done'}
             aria-label={state === 'done' ? `Mark “${head}” not done` : `Mark “${head}” done`}>
@@ -96,7 +106,7 @@ export function StopList({ dayId, city, stops, mode = 'trip' }: { dayId: string;
           </button>
           <button className={s.body} onClick={() => open(st)} aria-label={`Edit ${head}`}>
             <span className={s.title}>{head}</span>
-            {rest && <span className={s.sub}>{rest}</span>}
+            <span className={s.sub}><KindTag kind={kindOf(st)} />{rest}</span>
           </button>
         </li>
       </Fragment>
@@ -106,7 +116,7 @@ export function StopList({ dayId, city, stops, mode = 'trip' }: { dayId: string;
   return (
     <>
       {mode === 'today' && next && (
-        <div className={s.next}>
+        <div className={s.next} data-stop={next.id} data-picked={picked === next.id || undefined}>
           <div className={s.nextTop}>
             <button className={s.sealBtn} onClick={() => toggle(next)} aria-label={`Mark “${next.title}” done`}><Seal n={nextIdx + 1} state="next" size="lg" /></button>
             <button className={s.body} onClick={() => open(next)} aria-label={`Edit ${next.title}`}>
@@ -148,7 +158,7 @@ export function StopList({ dayId, city, stops, mode = 'trip' }: { dayId: string;
             onSubmit={(e) => {
               e.preventDefault();
               const f = new FormData(e.currentTarget);
-              const input = { title: String(f.get('title')), time: String(f.get('time')), notes: String(f.get('notes')) };
+              const input = { title: String(f.get('title')), time: String(f.get('time')), notes: String(f.get('notes')), kind: String(f.get('kind') ?? ''), place: String(f.get('place') ?? '') };
               run(() => saveStop(cur?.id ?? null, dayId, input), undefined, close);
             }}
           >
@@ -171,12 +181,28 @@ export function StopList({ dayId, city, stops, mode = 'trip' }: { dayId: string;
                 <label className={s.field}><span>Starts</span>
                   <input name="time" defaultValue={cur?.start_time ?? cur?.label ?? ''} autoComplete="off" placeholder="9:30, 7pm or Dinner" />
                 </label>
+                <label className={s.field}><span>Kind</span>
+                  <select name="kind" defaultValue={cur?.kind ?? ''}>
+                    <option value="">{cur && kindOf({ ...cur, kind: null }) ? `Guess: ${KIND_INFO[kindOf({ ...cur, kind: null })!].label}` : 'Not sure'}</option>
+                    {KINDS.map((k) => <option key={k} value={k}>{KIND_INFO[k].glyph} {KIND_INFO[k].label}</option>)}
+                  </select>
+                </label>
+                <label className={s.field}><span>On map</span>
+                  <input name="place" defaultValue={cur?.map_query ?? ''} autoComplete="off" placeholder="Place name for the map" />
+                </label>
                 <label className={s.field} data-multi><span>Notes</span>
                   <textarea name="notes" rows={4} defaultValue={cur?.notes ?? ''} />
                 </label>
               </div>
               <p className={s.caption}>Changes save for both of you.</p>
               {hasGoogleMaps && cur?.map_query && <PlaceCard query={cur.map_query} city={city} />}
+              {hasGoogleMaps && cur?.map_query && kindOf(cur) && kindOf(cur) !== 'transport' && kindOf(cur) !== 'hotel' && (
+                <SwapList query={cur.map_query} city={city} kind={kindOf(cur)!} pending={pending}
+                  onSwap={(a) => run(() => saveStop(cur.id, dayId, {
+                    title: a.name, time: cur.start_time ?? cur.label ?? '', kind: kindOf(cur)!, place: a.name,
+                    notes: [`Swapped in for ${headline(cur.title, null).head}.`, cur.notes].filter(Boolean).join('\n\n'),
+                  }), undefined, close)} />
+              )}
               {error && <p role="alert" className={s.error}>{error}</p>}
               {cur && (
                 <div className={s.group}>

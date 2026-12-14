@@ -20,11 +20,4 @@ export function SkyHead({ place, line, slipPlace, slipSub, actions, tall }: {
   );
 }
 
-export function Sheet({ children, grab = true, className }: { children: React.ReactNode; grab?: boolean; className?: string }) {
-  return (
-    <section className={className ? `${s.sheet} ${className}` : s.sheet}>
-      {grab && <div className={s.grab} aria-hidden="true" />}
-      {children}
-    </section>
-  );
-}
+export { Sheet } from './Sheet';

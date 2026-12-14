@@ -98,7 +98,7 @@ export async function placeInfo(placeId: string): Promise<PlaceInfo | null> {
   }
 }
 
-export type Leg = { mode: 'WALKING' | 'TRANSIT'; ms: number | null; text: string | null; lines: string[] };
+export type Leg = { mode: 'WALKING' | 'TRANSIT'; ms: number | null; text: string | null; lines: string[]; meters: number; path: { lat: number; lng: number }[] | null };
 const legCache = new Map<string, Promise<Leg | null>>();
 
 /** Travel time between two found places: walking for short hops, trains otherwise (falls back to walking if Google has no train route). */
@@ -117,20 +117,50 @@ export function travel(a: Located, b: Located): Promise<Leg | null> {
             origin: { lat: a.lat, lng: a.lng },
             destination: { lat: b.lat, lng: b.lng },
             travelMode: mode,
-            fields: mode === 'TRANSIT' ? ['durationMillis', 'localizedValues', 'legs'] : ['durationMillis', 'localizedValues'],
+            fields: mode === 'TRANSIT' ? ['durationMillis', 'localizedValues', 'legs', 'path', 'distanceMeters'] : ['durationMillis', 'localizedValues', 'path', 'distanceMeters'],
           });
           const r = routes?.[0];
           if (!r) continue;
           const lines = mode === 'TRANSIT'
             ? (r.legs ?? []).flatMap((l) => l.steps ?? []).map((st) => st.transitDetails?.transitLine?.shortName || st.transitDetails?.transitLine?.name || '').filter(Boolean)
             : [];
-          return { mode, ms: r.durationMillis ?? null, text: r.localizedValues?.duration ?? null, lines: [...new Set(lines)] };
+          const path = r.path?.map((p) => ({ lat: p.lat, lng: p.lng })) ?? null;
+          return { mode, ms: r.durationMillis ?? null, text: r.localizedValues?.duration ?? null, lines: [...new Set(lines)], meters: r.distanceMeters ?? meters, path };
         } catch {
           /* try the next mode */
         }
       }
-      return first === 'TRANSIT' ? { mode: 'TRANSIT', ms: null, text: null, lines: [] } : null;
+      return first === 'TRANSIT' ? { mode: 'TRANSIT', ms: null, text: null, lines: [], meters, path: null } : null;
     })());
   }
   return legCache.get(key)!;
+}
+
+export type Alternative = { placeId: string; name: string; type: string | null; rating: number | null; ratings: number | null; meters: number; lat: number; lng: number };
+
+/** Popular places of the same kind within a short walk of a stop, best first. Fetched fresh (never stored). */
+export async function alternativesNear(at: Located, types: string[], radius = 900): Promise<Alternative[]> {
+  try {
+    const { Place } = await lib('places');
+    const { places } = await Place.searchNearby({
+      locationRestriction: { center: { lat: at.lat, lng: at.lng }, radius },
+      includedPrimaryTypes: types,
+      maxResultCount: 12,
+      rankPreference: 'POPULARITY',
+      fields: ['id', 'displayName', 'primaryTypeDisplayName', 'rating', 'userRatingCount', 'location'],
+      region: 'jp',
+    });
+    return places
+      .filter((p) => p.id !== at.placeId && p.location)
+      .map((p) => {
+        const lat = p.location!.lat();
+        const lng = p.location!.lng();
+        return { placeId: p.id, name: p.displayName ?? '', type: p.primaryTypeDisplayName ?? null, rating: p.rating ?? null, ratings: p.userRatingCount ?? null, meters: metersBetween(at, { lat, lng }), lat, lng };
+      })
+      .filter((p) => p.name && (p.ratings ?? 0) >= 30)
+      .sort((a, b) => (b.rating ?? 0) - (a.rating ?? 0) || a.meters - b.meters)
+      .slice(0, 6);
+  } catch {
+    return [];
+  }
 }

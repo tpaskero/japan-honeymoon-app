@@ -6,6 +6,7 @@ import { Icon } from '@/components/print/Icon';
 import { cityColor, kanjiNumber, longDate, nightInPlace } from '@/lib/plan/print';
 import { StopList } from './StopList';
 import { LiveRefresh } from './LiveRefresh';
+import { PlayDay } from './PlayDay';
 import p from '@/components/print/print.module.css';
 import s from './DayBoard.module.css';
 
@@ -62,7 +63,7 @@ export async function DayBoard({ searchParams, mode = 'trip' }: { searchParams: 
           </div>
         ))}
       </nav>
-      {mode === 'trip' && (
+      <Sheet header={mode === 'trip' ? (
         <nav className={s.chips} aria-label="Trip days">
           {days.map((d) => (
             <Link key={d.date} href={`/trip?day=${d.date}`} className={s.chip} aria-current={d.date === date ? 'date' : undefined} scroll={false}
@@ -73,13 +74,15 @@ export async function DayBoard({ searchParams, mode = 'trip' }: { searchParams: 
             </Link>
           ))}
         </nav>
-      )}
-      <Sheet className={mode === 'trip' ? s.tripSheet : undefined} grab={mode === 'today'}>
+      ) : undefined}>
         {current ? (
           <>
             <div className={s.titleRow}>
               <h2 className={s.title}>{current.day.title}</h2>
-              {mode === 'today' && <Link href={`/trip?day=${date}`} className={s.edit}>Edit</Link>}
+              <span className={s.titleActs}>
+                <PlayDay />
+                {mode === 'today' && <Link href={`/trip?day=${date}`} className={s.edit}>Edit</Link>}
+              </span>
             </div>
             <p className={s.meta}>
               {mode === 'trip'
@@ -87,7 +90,7 @@ export async function DayBoard({ searchParams, mode = 'trip' }: { searchParams: 
                 : `Day ${dayNo} of ${days.length} · ${done} of ${stops.length} stops done`}
             </p>
             <StopList mode={mode} dayId={current.day.id} city={current.day.city}
-              stops={stops.map((x) => ({ id: x.id, title: x.title, notes: x.notes, start_time: x.start_time, label: x.label, done_at: x.done_at ?? null, map_query: x.map_query }))} />
+              stops={stops.map((x) => ({ id: x.id, title: x.title, notes: x.notes, start_time: x.start_time, label: x.label, done_at: x.done_at ?? null, map_query: x.map_query, kind: x.kind ?? null }))} />
             {current.day.sleep && <p className={s.sleep}>Sleep: {current.day.sleep}</p>}
             {current.day.notes && <p className={s.dayNote}>{current.day.notes}</p>}
           </>
