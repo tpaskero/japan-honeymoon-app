@@ -26,7 +26,7 @@ export function TravelChip({ from, to, city, live }: { from: string; to: string;
   if (!live) return null;
   const mode = leg?.mode === 'WALKING' ? 'walking' : 'transit';
   const time = leg ? leg.text ?? minutesLabel(leg.ms) : '';
-  const label = leg ? `${leg.lines.length ? `${leg.lines.slice(0, 3).join(' → ')} · ` : leg.mode === 'WALKING' ? 'Walk ' : ''}${time}` : 'Directions';
+  const label = leg && !time ? 'Train route in Google Maps' : leg ? `${leg.lines.length ? `${leg.lines.slice(0, 3).join(' → ')} · ` : leg.mode === 'WALKING' ? 'Walk ' : ''}${time}` : 'Directions';
   return (
     <a className={s.travel} href={directionsUrl(to, { from, mode })} target="_blank" rel="noreferrer" aria-label={`${label}, from ${from} to ${to}. Opens Google Maps`}>
       <Icon name={leg?.mode === 'WALKING' ? 'walk' : 'train'} size={14} />{label}

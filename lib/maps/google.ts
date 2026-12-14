@@ -107,8 +107,11 @@ export function travel(a: Located, b: Located): Promise<Leg | null> {
   if (!legCache.has(key)) {
     legCache.set(key, (async () => {
       const { Route } = await lib('routes');
-      const first = preferredMode(metersBetween(a, b));
-      for (const mode of first === 'TRANSIT' ? (['TRANSIT', 'WALKING'] as const) : (['WALKING'] as const)) {
+      const meters = metersBetween(a, b);
+      const first = preferredMode(meters);
+      // Google's API has no train routes in Japan (checked 2026-12-14), so long hops link out to the Google Maps app instead.
+      const modes = first === 'TRANSIT' ? (meters < 2500 ? (['TRANSIT', 'WALKING'] as const) : (['TRANSIT'] as const)) : (['WALKING'] as const);
+      for (const mode of modes) {
         try {
           const { routes } = await Route.computeRoutes({
             origin: { lat: a.lat, lng: a.lng },
@@ -126,7 +129,7 @@ export function travel(a: Located, b: Located): Promise<Leg | null> {
           /* try the next mode */
         }
       }
-      return null;
+      return first === 'TRANSIT' ? { mode: 'TRANSIT', ms: null, text: null, lines: [] } : null;
     })());
   }
   return legCache.get(key)!;
