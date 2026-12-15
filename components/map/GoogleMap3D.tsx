@@ -108,7 +108,7 @@ export default function GoogleMap3D({ onFail }: { onFail: () => void }) {
           const pin = new Marker3DInteractiveElement({
             position: { lat: at.lat, lng: at.lng, altitude: 0 },
             altitudeMode: 'CLAMP_TO_GROUND',
-            label: places ? st.title.slice(0, 28) : `${i + 1} · ${(st.query || st.title).slice(0, 26)}`,
+            label: `${i + 1} · ${(places ? st.title : st.query || st.title).slice(0, 26)}`,
             title: st.title,
             collisionBehavior: 'OPTIONAL_AND_HIDES_LOWER_PRIORITY',
             collisionPriority: st.done ? 0 : 10,
@@ -117,7 +117,7 @@ export default function GoogleMap3D({ onFail }: { onFail: () => void }) {
           const k = st.kind ? KIND_INFO[st.kind as Kind] : null;
           if (PinElement) {
             try {
-              pin.append(new PinElement({ background: st.done ? VER : k?.color ?? '#16213a', borderColor: '#fff8ef', glyphText: places ? k?.glyph ?? '•' : String(i + 1), glyphColor: '#fff8ef', scale: 1.1 }));
+              pin.append(new PinElement({ background: st.done ? VER : k?.color ?? '#16213a', borderColor: '#fff8ef', glyphText: String(i + 1), glyphColor: '#fff8ef', scale: 1.1 }));
             } catch (e) {
               warn('pin colour', e);
             }

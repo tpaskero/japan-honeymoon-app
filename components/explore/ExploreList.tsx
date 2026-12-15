@@ -31,7 +31,7 @@ const FILTERS: { id: Filter; label: string }[] = [
 const DO: string[] = ['sight', 'show', 'experience'];
 const matches = (f: Filter, k: string) => f === 'all' || (f === 'do' ? DO.includes(k) : k === f);
 const kindOk = (k: string): Kind | null => ((KINDS as readonly string[]).includes(k) ? (k as Kind) : null);
-const PINS = 40;
+const PINS = 60;
 
 /** Run jobs a few at a time (Google rate limits). */
 async function pool<T>(items: T[], n: number, job: (x: T) => Promise<void>, alive: () => boolean) {
@@ -167,6 +167,7 @@ export function ExploreList({ places, members, me, cities, city: startCity, days
       <div className={s.bar}>
         <p className={s.count}>
           {list.length} {list.length === 1 ? 'place' : 'places'}
+          {list.length > PINS ? ` · first ${PINS} on the map` : ''}
           {sort === 'near' && anchor ? ` · nearest ${anchor.label === 'you' ? 'to you' : `to ${anchor.label}`}` : ' · best first'}
           {finding && ` · measuring ${finding.done}/${finding.of}`}
         </p>
@@ -179,11 +180,14 @@ export function ExploreList({ places, members, me, cities, city: startCity, days
       {error && !cur && <p role="alert" className={sl.error}>{error}</p>}
 
       <ul className={s.list}>
-        {list.map((p) => {
+        {list.map((p, i) => {
           const kind = kindOk(p.category);
+          const pinned = i < PINS;
           const mine = p.hearts.includes(me);
           return (
             <li key={p.id} className={s.row} data-place={p.id} data-picked={picked === p.id || undefined}>
+              <span className={s.num} data-off={!pinned || undefined} style={{ '--k': kind ? KIND_INFO[kind].color : '#16213a' } as React.CSSProperties}
+                title={pinned ? `Pin ${i + 1} on the map` : 'Not pinned on the map'}>{i + 1}</span>
               <button className={s.body} onClick={() => open(p)}>
                 <span className={s.name}>{p.star && <span className={s.star} aria-label="Top pick">★</span>}{p.name}</span>
                 <span className={s.meta}>

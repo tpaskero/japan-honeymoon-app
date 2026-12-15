@@ -28,3 +28,5 @@
 .addBtn:disabled{opacity:.6}
 .heartWide{height:46px;border-radius:999px;border:1.5px solid var(--ink);background:none;color:var(--ink);font-size:15px;font-weight:700;cursor:pointer}
 .heartWide[aria-pressed=true]{border-color:var(--indigo);color:var(--indigo)}
+.num{flex:none;display:grid;place-items:center;min-width:28px;height:28px;padding:0 5px;margin-top:-2px;border-radius:999px;background:var(--k);color:#fff8ef;border:2px solid #fff8ef;box-shadow:0 0 0 1px var(--rule);font-size:12.5px;font-weight:700;font-variant-numeric:tabular-nums}
+.num[data-off]{background:none;color:var(--ink3);border-color:transparent;box-shadow:none}
