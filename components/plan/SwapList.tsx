@@ -17,7 +17,7 @@ export function SwapList({ query, city, kind, onSwap, pending }: { query: string
     return <button type="button" className={s.swapOpen} onClick={load}>⇄ Swap for {KIND_INFO[kind].label.toLowerCase()} nearby</button>;
   return (
     <div className={s.group}>
-      <p className={s.swapHead}>{list === 'loading' ? 'Finding places nearby…' : list.length ? `${KIND_INFO[kind].label} within a short walk` : 'Nothing close by with good reviews.'}</p>
+      <p className={s.swapHead}>{list === 'loading' ? 'Finding places nearby…' : list.length ? `${KIND_INFO[kind].label} within a short walk` : 'Nothing close by with good reviews'}</p>
       {Array.isArray(list) && list.map((a) => (
         <div key={a.placeId} className={s.swapRow}>
           <span className={s.swapText}>

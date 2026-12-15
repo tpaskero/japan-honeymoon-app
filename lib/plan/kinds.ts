@@ -1,16 +1,17 @@
+import type { IconName } from '@/components/print/Icon';
 /** Kinds of stop, each with its own colour and icon, so a day reads at a glance. */
 export const KINDS = ['food', 'drink', 'sight', 'shopping', 'show', 'experience', 'hotel', 'transport'] as const;
 export type Kind = (typeof KINDS)[number];
 
-export const KIND_INFO: Record<Kind, { label: string; color: string; glyph: string; placeTypes: string[] }> = {
-  food: { label: 'Food', color: '#b3641b', glyph: '🍜', placeTypes: ['restaurant'] },
-  drink: { label: 'Drinks', color: '#7b3b6a', glyph: '🍶', placeTypes: ['bar', 'cafe'] },
-  sight: { label: 'Sights', color: '#1f3b66', glyph: '⛩', placeTypes: ['tourist_attraction'] },
-  shopping: { label: 'Shopping', color: '#2a7f84', glyph: '🛍', placeTypes: ['store'] },
-  show: { label: 'Shows & fun', color: '#8c3b2e', glyph: '🎭', placeTypes: ['performing_arts_theater', 'amusement_park', 'amusement_center'] },
-  experience: { label: 'Experiences', color: '#2f6b4a', glyph: '♨', placeTypes: ['spa', 'tourist_attraction'] },
-  hotel: { label: 'Hotel', color: '#4c5568', glyph: '🛏', placeTypes: ['lodging'] },
-  transport: { label: 'Getting around', color: '#666d7e', glyph: '🚆', placeTypes: ['train_station'] },
+export const KIND_INFO: Record<Kind, { label: string; color: string; icon: IconName; placeTypes: string[] }> = {
+  food: { label: 'Food', color: '#b3641b', icon: 'bowl', placeTypes: ['restaurant'] },
+  drink: { label: 'Drinks', color: '#7b3b6a', icon: 'cup', placeTypes: ['bar', 'cafe'] },
+  sight: { label: 'Sights', color: '#1f3b66', icon: 'torii', placeTypes: ['tourist_attraction'] },
+  shopping: { label: 'Shopping', color: '#2a7f84', icon: 'bag', placeTypes: ['store'] },
+  show: { label: 'Shows & fun', color: '#8c3b2e', icon: 'ticket', placeTypes: ['performing_arts_theater', 'amusement_park', 'amusement_center'] },
+  experience: { label: 'Experiences', color: '#2f6b4a', icon: 'onsen', placeTypes: ['spa', 'tourist_attraction'] },
+  hotel: { label: 'Hotel', color: '#4c5568', icon: 'bed', placeTypes: ['lodging'] },
+  transport: { label: 'Getting around', color: '#666d7e', icon: 'train', placeTypes: ['train_station'] },
 };
 
 // Checked in order; the first match wins. Words are matched on the title first, then the notes.

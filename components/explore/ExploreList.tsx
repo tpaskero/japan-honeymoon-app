@@ -2,7 +2,7 @@
 import { useEffect, useMemo, useRef, useState, useTransition } from 'react';
 import { useRouter } from 'next/navigation';
 import { Sheet } from '@/components/print/Sheet';
-import { Icon } from '@/components/print/Icon';
+import { Icon, type IconName } from '@/components/print/Icon';
 import { KindTag } from '@/components/plan/KindTag';
 import { PlaceCard } from '@/components/plan/PlaceCard';
 import { KIND_INFO, KINDS, type Kind } from '@/lib/plan/kinds';
@@ -21,12 +21,12 @@ import s from './Explore.module.css';
 type Day = { id: string; date: string; city: string; title: string };
 type Near = { date: string; title: string; city: string; queries: string[] } | null;
 type Filter = 'all' | 'food' | 'drink' | 'do' | 'shopping';
-const FILTERS: { id: Filter; label: string }[] = [
+const FILTERS: { id: Filter; label: string; icon?: IconName }[] = [
   { id: 'all', label: 'All' },
-  { id: 'food', label: `${KIND_INFO.food.glyph} Food` },
-  { id: 'drink', label: `${KIND_INFO.drink.glyph} Drinks` },
-  { id: 'do', label: `${KIND_INFO.sight.glyph} Do` },
-  { id: 'shopping', label: `${KIND_INFO.shopping.glyph} Shop` },
+  { id: 'food', label: 'Food', icon: KIND_INFO.food.icon },
+  { id: 'drink', label: 'Drinks', icon: KIND_INFO.drink.icon },
+  { id: 'do', label: 'Do', icon: KIND_INFO.sight.icon },
+  { id: 'shopping', label: 'Shop', icon: KIND_INFO.shopping.icon },
 ];
 const DO: string[] = ['sight', 'show', 'experience'];
 const matches = (f: Filter, k: string) => f === 'all' || (f === 'do' ? DO.includes(k) : k === f);
@@ -158,16 +158,16 @@ export function ExploreList({ places, members, me, cities, city: startCity, days
         </nav>
         <nav className={s.chips} aria-label="Kind">
           {FILTERS.map((f) => (
-            <button key={f.id} className={s.chip} aria-pressed={f.id === filter} onClick={() => setFilter(f.id)}>{f.label}</button>
+            <button key={f.id} className={s.chip} aria-pressed={f.id === filter} onClick={() => setFilter(f.id)}>{f.icon && <Icon name={f.icon} size={16} />}{f.label}</button>
           ))}
-          <button className={s.chip} aria-pressed={ours} onClick={() => setOurs(!ours)}>♥ Ours</button>
+          <button className={s.chip} aria-pressed={ours} onClick={() => setOurs(!ours)}>{ours ? '♥' : '♡'} Ours</button>
         </nav>
       </div>
     }>
       <div className={s.bar}>
         <p className={s.count}>
           {list.length} {list.length === 1 ? 'place' : 'places'}
-          {list.length > PINS ? ` · first ${PINS} on the map` : ''}
+          {list.length > PINS ? ` · ${PINS} pinned` : ''}
           {sort === 'near' && anchor ? ` · nearest ${anchor.label === 'you' ? 'to you' : `to ${anchor.label}`}` : ' · best first'}
           {finding && ` · measuring ${finding.done}/${finding.of}`}
         </p>
@@ -205,7 +205,7 @@ export function ExploreList({ places, members, me, cities, city: startCity, days
           );
         })}
       </ul>
-      {list.length === 0 && <p className={s.empty}>{ours ? 'Nothing hearted here yet. Tap ♡ on a place you both want.' : 'Nothing saved here yet.'}</p>}
+      {list.length === 0 && <p className={s.empty}>{ours ? 'Nothing hearted here yet. Tap ♡ on a place you both want.' : 'Nothing saved here yet'}</p>}
       <button className={sl.add} style={{ marginLeft: 0 }} onClick={() => { setAdding(true); form.current?.showModal(); }}><Icon name="plus" size={16} />Save a place</button>
 
       <dialog ref={sheet} className={sl.sheet} onClose={() => setOpenId(null)} onClick={(e) => e.target === sheet.current && sheet.current?.close()}>
@@ -274,13 +274,13 @@ export function ExploreList({ places, members, me, cities, city: startCity, days
                 </label>
                 <label className={sl.field}><span>Kind</span>
                   <select name="kind" defaultValue={filter === 'all' || filter === 'do' ? (filter === 'do' ? 'sight' : 'food') : filter}>
-                    {KINDS.map((k) => <option key={k} value={k}>{KIND_INFO[k].glyph} {KIND_INFO[k].label}</option>)}
+                    {KINDS.map((k) => <option key={k} value={k}>{KIND_INFO[k].label}</option>)}
                   </select>
                 </label>
                 <label className={sl.field}><span>Area</span><input name="area" autoComplete="off" placeholder="Ginza, Gion…" /></label>
                 <label className={sl.field} data-multi><span>Notes</span><textarea name="notes" rows={3} placeholder="Why we want to go, what to order" /></label>
               </div>
-              <p className={sl.caption}>Saves for both of you.</p>
+              <p className={sl.caption}>Saves for both of you</p>
               {error && <p role="alert" className={sl.error}>{error}</p>}
             </div>
           </form>

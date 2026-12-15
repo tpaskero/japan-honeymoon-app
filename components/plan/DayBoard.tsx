@@ -96,7 +96,7 @@ export async function DayBoard({ searchParams, mode = 'trip' }: { searchParams: 
             {current.day.notes && <p className={s.dayNote}>{current.day.notes}</p>}
           </>
         ) : (
-          <p className={s.empty}>No plan for this day yet.</p>
+          <p className={s.empty}>No plan for this day yet</p>
         )}
       </Sheet>
     </>

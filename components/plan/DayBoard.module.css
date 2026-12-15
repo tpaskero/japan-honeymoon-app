@@ -1,32 +1,32 @@
 .chips{display:flex;gap:8px;overflow-x:auto;overscroll-behavior-x:contain;touch-action:pan-x;margin:0 calc(-1 * var(--gut));padding:2px var(--gut) 12px;scrollbar-width:none;scroll-snap-type:x proximity}
 .chips::-webkit-scrollbar{display:none}
-.chip{flex:none;scroll-snap-align:start;width:50px;padding:6px 0 7px;border-radius:14px;background:var(--card);border:1px solid var(--rule);
-  display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;font-weight:700;color:var(--ink2);text-decoration:none}
+.chip{flex:none;scroll-snap-align:start;width:50px;padding:8px 0 8px;border-radius:14px;background:var(--card);border:1px solid var(--rule);
+  display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;font-weight:500;color:var(--ink2);text-decoration:none}
 .chip[aria-current]{background:var(--ink);border-color:var(--ink);color:light-dark(#c9cfdb,#4c5568)}
-.num{font-family:var(--mincho);font-weight:800;font-size:19px;line-height:1.1;color:var(--ink);font-variant-numeric:lining-nums}
+.num{font-family:var(--mincho);font-weight:700;font-size:20px;line-height:1.1;color:var(--ink);font-variant-numeric:lining-nums}
 .chip[aria-current] .num{color:var(--card)}
-.dot{width:7px;height:7px;border-radius:50%;margin-top:3px}
+.dot{width:7px;height:7px;border-radius:50%;margin-top:4px}
 .dow{line-height:1.2}
 .titleRow{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
-.title{font-family:var(--mincho);font-weight:800;font-size:25px;line-height:1.15;letter-spacing:-.01em}
+.title{font-family:var(--mincho);font-weight:700;font-size:24px;line-height:1.15;letter-spacing:-.01em}
 .edit{font-size:15px;font-weight:700;color:var(--indigo);text-decoration:none;padding-top:4px;white-space:nowrap}
 .meta{margin:4px 0 0;font-size:13px;font-weight:500;color:var(--ink2)}
 .sleep{margin:16px 0 0;font-size:13px;color:var(--ink2)}
-.dayNote{margin:10px 0 0;padding:12px 14px;border-radius:14px;background:var(--free);border:1.5px dashed var(--dash);font-size:14px;color:var(--ink2)}
+.dayNote{margin:12px 0 0;padding:12px 16px;border-radius:14px;background:var(--free);border:1.5px dashed var(--dash);font-size:14px;color:var(--ink2)}
 .empty{color:var(--ink2)}
 .rail{display:none}
 @media (min-width:1000px){
   .chips{display:none}
   .rail{display:block;position:fixed;top:64px;bottom:0;left:0;width:300px;z-index:3;overflow-y:auto;padding:8px 16px 24px;background:var(--paper);border-right:1px solid var(--rule)}
-  .title{font-size:30px}
+  .title{font-size:32px}
 }
-.cityHead{display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:700;color:var(--ink2);margin:16px 6px 6px}
+.cityHead{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:500;color:var(--ink2);margin:16px 8px 8px}
 .cityHead i{width:8px;height:8px;border-radius:50%}
-.railDay{display:flex;align-items:center;gap:12px;padding:8px 10px;border-radius:12px;text-decoration:none;color:var(--ink)}
+.railDay{display:flex;align-items:center;gap:12px;padding:8px 12px;border-radius:12px;text-decoration:none;color:var(--ink)}
 .railDay:hover{background:var(--fill)}
-.railDay b{display:block;font-size:14.5px;line-height:1.25}
+.railDay b{display:block;font-size:15px;line-height:1.25}
 .railDay small{font-size:12px;color:var(--ink2)}
-.railNum{width:32px;flex:none;text-align:center;font-family:var(--mincho);font-weight:800;font-size:20px;color:var(--ink2);font-variant-numeric:lining-nums}
+.railNum{width:32px;flex:none;text-align:center;font-family:var(--mincho);font-weight:700;font-size:20px;color:var(--ink2);font-variant-numeric:lining-nums}
 .railDay[aria-current]{background:var(--ink);color:var(--card)}
 .railDay[aria-current] small{color:light-dark(#c9cfdb,#4c5568)}
 .railDay[aria-current] .railNum{color:var(--card)}

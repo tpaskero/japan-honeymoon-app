@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from 'next';
 import { Shippori_Mincho_B1, Zen_Kaku_Gothic_New } from 'next/font/google';
 import './globals.css';
 
-const mincho = Shippori_Mincho_B1({ weight: ['600', '800'], subsets: ['latin'], variable: '--font-mincho', display: 'swap', preload: false });
+const mincho = Shippori_Mincho_B1({ weight: ['600', '700'], subsets: ['latin'], variable: '--font-mincho', display: 'swap', preload: false });
 const gothic = Zen_Kaku_Gothic_New({ weight: ['400', '500', '700'], subsets: ['latin'], variable: '--font-gothic', display: 'swap' });
 
 export const metadata: Metadata = {

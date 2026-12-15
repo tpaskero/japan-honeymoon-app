@@ -184,7 +184,7 @@ export function StopList({ dayId, city, stops, mode = 'trip' }: { dayId: string;
                 <label className={s.field}><span>Kind</span>
                   <select name="kind" defaultValue={cur?.kind ?? ''}>
                     <option value="">{cur && kindOf({ ...cur, kind: null }) ? `Guess: ${KIND_INFO[kindOf({ ...cur, kind: null })!].label}` : 'Not sure'}</option>
-                    {KINDS.map((k) => <option key={k} value={k}>{KIND_INFO[k].glyph} {KIND_INFO[k].label}</option>)}
+                    {KINDS.map((k) => <option key={k} value={k}>{KIND_INFO[k].label}</option>)}
                   </select>
                 </label>
                 <label className={s.field}><span>On map</span>
@@ -194,7 +194,7 @@ export function StopList({ dayId, city, stops, mode = 'trip' }: { dayId: string;
                   <textarea name="notes" rows={4} defaultValue={cur?.notes ?? ''} />
                 </label>
               </div>
-              <p className={s.caption}>Changes save for both of you.</p>
+              <p className={s.caption}>Changes save for both of you</p>
               {hasGoogleMaps && cur?.map_query && <PlaceCard query={cur.map_query} city={city} />}
               {hasGoogleMaps && cur?.map_query && kindOf(cur) && kindOf(cur) !== 'transport' && kindOf(cur) !== 'hotel' && (
                 <SwapList query={cur.map_query} city={city} kind={kindOf(cur)!} pending={pending}
@@ -266,7 +266,7 @@ function RunningLate({ stops, pending, onCancel, onApply }: {
         {warn && <p className={s.warn}>{warn}</p>}
         <h3 className={s.previewHead}>Your day after this</h3>
         <ul className={s.preview}>
-          {preview.length === 0 && <li className={s.sub}>Nothing else is planned today.</li>}
+          {preview.length === 0 && <li className={s.sub}>Nothing else is planned today</li>}
           {preview.map((p, i) => (
             <li key={p.id}>
               <span className={s.times}>{p.from && p.from !== p.to && <s>{shortTime(p.from)}</s>}<b>{shortTime(p.to) || '—'}</b></span>
