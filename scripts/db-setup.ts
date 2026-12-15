@@ -11,6 +11,35 @@ import { createClient } from '@supabase/supabase-js';
 import { pendingMigrations, memberList, stripSslMode } from '../lib/setup/plan';
 import legacy from '../seed/legacy.json';
 import { transform, type Legacy } from '../seed/transform';
+import savedPlaces from '../seed/places.json';
+import { guessKind } from '../lib/plan/kinds';
+
+type SavedPlace = { name: string; city: string; area: string | null; score: number | null; star: boolean; ratings: string | null; hours: string | null; what: string | null; tip: string | null; section: string; kind: string | null };
+
+/** Loads the places from our scouting lists, only into an empty places table. */
+async function seedPlacesIfEmpty(db: Client) {
+  const { rows } = await db.query<{ n: number }>('select count(*)::int as n from public.places');
+  if (rows[0].n > 0) return;
+  const list = savedPlaces as SavedPlace[];
+  await db.query('begin');
+  try {
+    for (const p of list) {
+      const guess = guessKind(p.name, `${p.what ?? ''} ${p.tip ?? ''}`);
+      // "Things to do" are sights, shows or experiences, even when the name mentions a street of shops.
+      const kind = p.kind ?? (p.section === 'Things to do' ? (guess === 'show' || guess === 'experience' ? guess : 'sight') : guess ?? 'food');
+      const notes = [p.what, p.tip].filter(Boolean).join(' · ') || null;
+      await db.query(
+        'insert into public.places (name, category, city, area, neighborhood, score, star, ratings, hours, notes, map_query, source) values ($1,$2,$3,$4,$4,$5,$6,$7,$8,$9,$10,$11)',
+        [p.name, kind, p.city, p.area, p.score, p.star, p.ratings, p.hours, notes, `${p.name}${p.area ? `, ${p.area.split('(')[0].trim()}` : ''}`, 'scouting list'],
+      );
+    }
+    await db.query('commit');
+    console.log(`[db-setup] Imported ${list.length} saved places`);
+  } catch (e) {
+    await db.query('rollback');
+    throw e;
+  }
+}
 
 /** Loads the trip from the old site, only into an empty database, so edits are never overwritten. */
 async function seedIfEmpty(db: Client) {
@@ -79,6 +108,7 @@ async function main() {
     }
 
     await seedIfEmpty(db);
+    await seedPlacesIfEmpty(db);
 
     const members = memberList(process.env.ALLOWED_EMAILS, process.env.MEMBER_NAMES);
     const url = process.env.SUPABASE_URL ?? process.env.NEXT_PUBLIC_SUPABASE_URL;

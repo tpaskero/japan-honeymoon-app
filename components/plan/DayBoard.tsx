@@ -91,6 +91,7 @@ export async function DayBoard({ searchParams, mode = 'trip' }: { searchParams: 
             </p>
             <StopList mode={mode} dayId={current.day.id} city={current.day.city}
               stops={stops.map((x) => ({ id: x.id, title: x.title, notes: x.notes, start_time: x.start_time, label: x.label, done_at: x.done_at ?? null, map_query: x.map_query, kind: x.kind ?? null }))} />
+            <Link href={`/explore?near=${date}`} className={s.nearby}>Free time? Saved places near this day’s stops →</Link>
             {current.day.sleep && <p className={s.sleep}>Sleep: {current.day.sleep}</p>}
             {current.day.notes && <p className={s.dayNote}>{current.day.notes}</p>}
           </>

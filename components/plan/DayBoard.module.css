@@ -31,3 +31,4 @@
 .railDay[aria-current] small{color:light-dark(#c9cfdb,#4c5568)}
 .railDay[aria-current] .railNum{color:var(--card)}
 .titleActs{display:flex;align-items:center;gap:12px;flex:none}
+.nearby{display:block;margin:16px 0 0;font-size:14px;font-weight:700;color:var(--indigo);text-decoration:none}

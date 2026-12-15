@@ -37,3 +37,34 @@ export async function getQuests(c?: Client): Promise<(QuestRow & { id: string })
   if (error) throw error;
   return (data ?? []) as (QuestRow & { id: string })[];
 }
+
+export type Place = {
+  id: string; name: string; category: string; city: string | null; area: string | null; score: number | null; star: boolean;
+  ratings: string | null; hours: string | null; notes: string | null; map_query: string | null; hearts: string[];
+};
+
+/** Every saved place, with the members who hearted it (by user id). */
+export async function getPlaces(c?: Client): Promise<Place[]> {
+  const db = await client(c);
+  const [{ data, error }, { data: hearts, error: e2 }] = await Promise.all([
+    db.from('places').select('id, name, category, city, area, score, star, ratings, hours, notes, map_query').order('score', { ascending: false, nullsFirst: false }),
+    db.from('hearts').select('place_id, user_id'),
+  ]);
+  if (error) throw error;
+  if (e2) throw e2;
+  const by = new Map<string, string[]>();
+  for (const h of hearts ?? []) by.set(h.place_id, [...(by.get(h.place_id) ?? []), h.user_id]);
+  return (data ?? []).map((p) => ({ ...p, score: p.score == null ? null : Number(p.score), hearts: by.get(p.id) ?? [] })) as Place[];
+}
+
+export async function getMembers(c?: Client): Promise<{ user_id: string; name: string }[]> {
+  const { data, error } = await (await client(c)).from('members').select('user_id, name').order('name');
+  if (error) throw error;
+  return data ?? [];
+}
+
+/** Map queries of one day's stops (for "near this day"). */
+export async function getDayQueries(date: string, c?: Client): Promise<string[]> {
+  const d = await getDay(date, c);
+  return (d?.stops ?? []).map((s) => s.map_query).filter((q): q is string => Boolean(q));
+}

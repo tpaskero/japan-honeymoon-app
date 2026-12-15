@@ -3,7 +3,8 @@ import { useSyncExternalStore } from 'react';
 
 /** What the map should show: the open day's city and stops, and which stop is picked. Shared between the plan and the map behind it. */
 export type FocusStop = { id: string; title: string; query: string; done: boolean; kind?: string | null };
-export type Focus = { city: string; stops: FocusStop[]; selected: string | null; selectedBy?: 'map' | 'list' };
+/** mode 'day' draws numbered pins and route lines; 'places' (Explore) draws kind pins only. */
+export type Focus = { city: string; stops: FocusStop[]; selected: string | null; selectedBy?: 'map' | 'list'; mode?: 'day' | 'places' };
 
 let current: Focus | null = null;
 const subs = new Set<() => void>();

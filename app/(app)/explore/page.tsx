@@ -1,8 +1,13 @@
-import { Placeholder } from '@/components/print/Placeholder';
+import { Suspense } from 'react';
+import { SkyHead } from '@/components/print/SkyHead';
+import { ExploreBoard } from '@/components/explore/ExploreBoard';
 
 export const metadata = { title: 'Explore · Honeymoon' };
 
-export default function Page() {
-  return <Placeholder place="Explore" line="Food, things to do and shops" title="Saved places, coming next"
-    body="Everything you've saved to eat, see and shop, filtered by what's close and open, with + Add to drop one into a free gap." />;
+export default function Page({ searchParams }: { searchParams: Promise<{ city?: string; near?: string }> }) {
+  return (
+    <Suspense fallback={<SkyHead place="Explore" line="Saved places" />}>
+      <ExploreBoard searchParams={searchParams} />
+    </Suspense>
+  );
 }

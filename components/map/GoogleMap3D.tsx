@@ -81,7 +81,7 @@ export default function GoogleMap3D({ onFail }: { onFail: () => void }) {
   }, [onFail]);
 
   // Pins and route lines for the open day.
-  const stopsKey = focus ? `${focus.city}|${focus.stops.map((x) => `${x.id}:${x.query}:${x.done}:${x.kind}`).join(',')}` : '';
+  const stopsKey = focus ? `${focus.mode ?? 'day'}|${focus.city}|${focus.stops.map((x) => `${x.id}:${x.query}:${x.done}:${x.kind}`).join(',')}` : '';
   useEffect(() => {
     const m = map.current;
     if (!ready || !m || !focus) return;
@@ -95,6 +95,7 @@ export default function GoogleMap3D({ onFail }: { onFail: () => void }) {
       } catch (e) {
         warn('pin colours unavailable', e);
       }
+      const places = focus.mode === 'places';
       const spots = await Promise.all(focus.stops.map(async (st) => ({ st, at: st.query ? await locate(st.query, focus.city) : null })));
       if (dead) return;
       layer.current.forEach((p) => p.remove());
@@ -107,7 +108,7 @@ export default function GoogleMap3D({ onFail }: { onFail: () => void }) {
           const pin = new Marker3DInteractiveElement({
             position: { lat: at.lat, lng: at.lng, altitude: 0 },
             altitudeMode: 'CLAMP_TO_GROUND',
-            label: `${i + 1} · ${(st.query || st.title).slice(0, 26)}`,
+            label: places ? st.title.slice(0, 28) : `${i + 1} · ${(st.query || st.title).slice(0, 26)}`,
             title: st.title,
             collisionBehavior: 'OPTIONAL_AND_HIDES_LOWER_PRIORITY',
             collisionPriority: st.done ? 0 : 10,
@@ -116,7 +117,7 @@ export default function GoogleMap3D({ onFail }: { onFail: () => void }) {
           const k = st.kind ? KIND_INFO[st.kind as Kind] : null;
           if (PinElement) {
             try {
-              pin.append(new PinElement({ background: st.done ? VER : k?.color ?? '#16213a', borderColor: '#fff8ef', glyphText: String(i + 1), glyphColor: '#fff8ef', scale: 1.1 }));
+              pin.append(new PinElement({ background: st.done ? VER : k?.color ?? '#16213a', borderColor: '#fff8ef', glyphText: places ? k?.glyph ?? '•' : String(i + 1), glyphColor: '#fff8ef', scale: 1.1 }));
             } catch (e) {
               warn('pin colour', e);
             }
@@ -135,6 +136,7 @@ export default function GoogleMap3D({ onFail }: { onFail: () => void }) {
       const spread = pts.length > 1 ? Math.max(...pts.map((p) => Math.hypot(p.lat - c.lat, (p.lng - c.lng) * 0.82))) * 111000 : 0;
       m.flyCameraTo({ endCamera: { center: { ...c, altitude: 0 }, ...CAMERA, range: Math.min(12000, Math.max(1500, spread * 2.8)) }, durationMillis: reduced() ? 0 : 1800 });
 
+      if (places) return;
       // Route lines. Each one is drawn straight away as an arc between the two pins, so a line
       // shows even if Google has no route; walks are then redrawn along the streets.
       const legs: { a: Located; b: Located; line: google.maps.maps3d.Polyline3DElement; path: P[] }[] = [];
