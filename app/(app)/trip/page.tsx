@@ -6,7 +6,7 @@ export const metadata = { title: 'Trip · Honeymoon' };
 
 export default function Page({ searchParams }: { searchParams: Promise<{ day?: string }> }) {
   return (
-    <Suspense fallback={<SkyHead place="Our trip" line="Dec 10 – 26" />}>
+    <Suspense fallback={<SkyHead place="Our trip" line="Dec 12 – 28" />}>
       <DayBoard searchParams={searchParams} />
     </Suspense>
   );

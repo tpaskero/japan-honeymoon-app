@@ -22,7 +22,7 @@ export async function TodayView({ searchParams }: { searchParams: Promise<{ prev
   const next = upcomingBookings(await getBookings());
   return (
     <>
-      <SkyHead place="Japan" line="Dec 10 – 26, 2027 · our honeymoon" slipPlace="日本" />
+      <SkyHead place="Japan" line="Dec 12 – 28, 2027 · our honeymoon" slipPlace="日本" />
       <Sheet>
         <h2 className={s.title}>{left > 0 ? `${left.toLocaleString()} days until we fly` : 'Welcome home'}</h2>
         <p className={s.meta}>{left > 0 ? 'Denver to Tokyo, Thu Dec 9, 2027' : 'The trip is over. The plan stays here.'}</p>

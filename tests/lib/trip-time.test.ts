@@ -1,7 +1,7 @@
 import { TRIP, japanDate, isTripActive, defaultTab, formatStopTime } from '@/lib/trip-time';
 
 test('trip dates', () => {
-  expect(TRIP).toEqual({ start: '2027-12-10', end: '2027-12-26', leaveDenver: '2027-12-09' });
+  expect(TRIP).toEqual({ start: '2027-12-12', end: '2027-12-28', leaveDenver: '2027-12-10' });
 });
 
 test('Denver evening Dec 12 is already Dec 13 in Japan', () => {
@@ -9,10 +9,10 @@ test('Denver evening Dec 12 is already Dec 13 in Japan', () => {
 });
 
 test('trip active window', () => {
-  expect(isTripActive(new Date('2027-12-08T23:59:00-07:00'))).toBe(false);
-  expect(isTripActive(new Date('2027-12-09T00:01:00-07:00'))).toBe(true);
-  expect(isTripActive(new Date('2027-12-26T23:59:00+09:00'))).toBe(true);
-  expect(isTripActive(new Date('2027-12-27T00:01:00+09:00'))).toBe(false);
+  expect(isTripActive(new Date('2027-12-09T23:59:00-07:00'))).toBe(false);
+  expect(isTripActive(new Date('2027-12-10T00:01:00-07:00'))).toBe(true);
+  expect(isTripActive(new Date('2027-12-28T23:59:00+09:00'))).toBe(true);
+  expect(isTripActive(new Date('2027-12-29T00:01:00+09:00'))).toBe(false);
 });
 
 test('default tab', () => {
